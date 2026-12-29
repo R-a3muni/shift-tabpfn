@@ -6,7 +6,11 @@
 
 We chose Poland to show a reversal. Across all 64 transfer scenarios, **micro won 24 times and the median result was a €1.70 loss** against Standard. In 12 cases they ran the machine at exactly the same hours. Only the cost of the model changed.
 
-[Download the 99-second film (MP4, 14 MB)](https://github.com/R-a3muni/shift-tabpfn/raw/refs/heads/main/docs/SHIFT.mp4) · [One-page brief](docs/SHIFT.pdf) · [Deutsch](docs/SHIFT-DE.pdf) · [Check the numbers](shift/README.md)
+https://github.com/user-attachments/assets/6e30956b-d27e-4bb9-81c7-06a4664632a8
+
+[Download in 1080p (99 s, 15 MB)](https://github.com/R-a3muni/shift-tabpfn/raw/refs/heads/main/docs/SHIFT.mp4) · [Subtitles](docs/README.md) · [One-page brief](docs/SHIFT.pdf) · [Deutsch](docs/SHIFT-DE.pdf) · [Check the numbers](shift/README.md)
+
+The opening press and voice are AI-generated. The controls and results come from the working demo.
 
 **Try it.** Download the repository with **Code → Download ZIP**, extract it and open [docs/Start.html](docs/Start.html) or [Start-DE.html](docs/Start-DE.html) in a browser. Switch from **€80** to **€100**. Select a bar to see what happened in that hour. The demo runs offline.
 
@@ -99,7 +103,7 @@ Look for `verified_rows` of `[64, 32]`. The field `transfer.passed` is deliberat
 
 The quick check starts with weekly measurements. The full hourly check needs nine external price files and the 51,744 saved predictions included here. Neither check authenticates the original API calls. The separate SDK example requires authorized access and can incur charges. The historical tests assume an interruptible machine, no start-up costs and no minimum output.
 
-Polish price examples come from the ENTSO-E Transparency Platform. The French example comes from EPEX-FR via the ENTSO-E Transparency Platform and Lago et al. Reference prices come from Bundesnetzagentur | SMARD.de via Energy-Charts. [Sources, processing and licenses](shift/README.md#sources-and-scope-of-reproduction).
+Hourly prices shown here and in the film are selected from [Bundesnetzagentur | SMARD.de](https://www.smard.de/home/datennutzung), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). SHIFT converted timestamps to UTC and calculated the factory bills. [Price sources and reuse](SOURCES.md).
 
 ## License
 
