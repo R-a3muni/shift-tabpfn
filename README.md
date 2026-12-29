@@ -6,6 +6,8 @@
 
 We chose Poland to show a reversal. Across all 64 transfer scenarios, **micro won 24 times and the median result was a €1.70 loss** against Standard. In 12 cases they ran the machine at exactly the same hours. Only the cost of the model changed.
 
+## Watch the 99-second film
+
 https://github.com/user-attachments/assets/276042be-1bbb-402d-93cb-0b68b8297ff6
 
 [Download in 1080p (99 s, 15 MB)](https://github.com/R-a3muni/shift-tabpfn/raw/refs/heads/main/docs/SHIFT.mp4) · [English subtitles](docs/SHIFT.en.srt) · [Deutsche Untertitel](docs/SHIFT.de.srt) · [One-page brief](docs/SHIFT.pdf) · [Deutsch](docs/SHIFT-DE.pdf) · [Check the numbers](shift/README.md)
