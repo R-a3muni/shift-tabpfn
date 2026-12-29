@@ -181,7 +181,11 @@ class AuditTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         page = (root / "docs" / name).read_text(encoding="utf-8")
         links = set(re.findall(r'<a\b[^>]*\bhref="([^"]+)"', page))
-        for href in links:
+        credits = {"https://www.smard.de/home/datennutzung",
+                   "https://creativecommons.org/licenses/by/4.0/"}
+        if name in {"Start.html", "Start-DE.html", "Value.html"}:
+            self.assertTrue(credits <= links, name)
+        for href in links - credits:
             target = (root / "docs" / href.split("#")[0]).resolve()
             self.assertTrue(target.is_relative_to(root) and target.is_file(), (name, href))
         fragments = re.findall(rf'<script type="application/json" id="{block}">(.*?)</script>',
