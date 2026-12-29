@@ -59,9 +59,11 @@ def grouped_budget(jobs: Iterable[tuple[str, float, float]]) -> dict:
         flips += int(plus > 0 and minus > 0)
         gains.append(max(0, math.fsum(values)))
     free = math.fsum(max(0, d) for values in groups.values() for d in values)/n
+    best_fixed = max(0, math.fsum(d for values in groups.values() for d in values)/n)
     limited = math.fsum(gains)/n
     return {"groups": len(groups), "groups_with_both_winners": flips,
             "jobs": n, "max_correct": correct, "grouped_over_standard": limited,
+            "grouped_over_best_fixed": limited-best_fixed,
             "unrestricted_over_standard": free, "lost_opportunity": free-limited}
 
 

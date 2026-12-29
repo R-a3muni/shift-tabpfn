@@ -9,8 +9,8 @@ kommt es auf den Auftrag an.
 
 3
 00:00:06,870 --> 00:00:11,280
-Wir testeten TabPFN-4
-mit echten Strompreisen.
+TabPFN-4 im Test mit echten Strompreisen.
+[DE-LU-Prognosen für Polen angepasst]
 
 4
 00:00:11,380 --> 00:00:13,280
@@ -74,8 +74,8 @@ Konnten wir den Sieger vorhersagen?
 
 18
 00:00:50,100 --> 00:00:53,210
-Unsere Regel lag
-in 35 von 64 Fällen richtig.
+Die Regel traf 35 von 64 Mal.
+[8 Märkte × 8 Aufträge]
 
 19
 00:00:53,310 --> 00:00:56,070
@@ -112,8 +112,8 @@ Strompreisen für jede Tagesstunde.
 
 26
 00:01:20,560 --> 00:01:24,490
-In 28 von 32 Fällen
-schlug er alle Modelle.
+28 von 32 Mal schlug er alle Modelle.
+[4 Märkte × 8 Aufträge]
 
 27
 00:01:24,590 --> 00:01:27,670

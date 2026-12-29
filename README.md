@@ -48,6 +48,8 @@ python -B shift/hourly.py prices --only FR
 
 **Our rule failed.** It used 12 weeks of past results to choose a mode for each summer order. It chose correctly 35 times out of 64. Always picking Standard got 40 right. After charging for the trial, the rule earned **€18.69 less per order** than Standard on average. The uncertainty range includes zero.
 
+We checked two objections after scoring. Charging the full trial bill as the hurdle to buy micro changed **none** of the 64 choices. Using only earlier spring weeks to predict later ones changed 18 choices. This stricter check got 33 right and lost €29.66 per order against Standard. It also left fewer weeks to score. [See the timing and cost checks](shift/README.md#two-checks-on-the-trial).
+
 The winning mode changed with the order in all eight markets. Even knowing the outcomes, a buyer limited to one mode per market could get at most **44 of 64** right. A buyer able to choose separately for every order could add at most **€44.78 per order** over the best fixed mode. That is a ceiling on this history, not a forecast.
 
 ## What if each market gets its own model?
@@ -69,12 +71,16 @@ The median weekly prediction took **6.48 seconds for micro and 6.81 for medium**
 
 ![Error, elapsed time, token use and cost of 16 TabPFN-4 fits across France, Nord Pool, Belgium and PJM](docs/tradeoff.svg)
 
-The strongest check was cheap. A schedule based on past average prices for each hour beat all four modes after fees in **28 of 32 orders**. In 18 cases all five chose identical hours. The schedule saved the entire model bill. Only the French €60 order gave a Thinking mode the edge over Standard, the schedule, running continuously and staying off. [Inspect all 32 rows](shift/data/native.csv).
+A schedule based on past average prices for each hour beat all four modes after fees in **28 of 32 orders**. It earned more before fees in nine. In the other 19, it tied the best gross result and saved the model bill. In 18 cases all five chose identical hours.
+
+Only the French €60 order gave a Thinking mode the edge over Standard, the schedule, running continuously and staying off. All three Thinking modes earned the same gross amount there. Medium had the lowest bill of the three and finished €175.19 ahead of Standard. [Inspect all 32 rows](shift/data/native.csv).
+
+**The simple choices can also fail.** At €40 in France, the hourly schedule lost €38,161.97. Even the best model lost €2,299.50. Staying off earned zero. At €60 in Spain, adjusting the German–Luxembourg Standard forecast cut earnings from €21,927.75 to €2,766.90. Check the adjustment itself before paying to change models.
 
 ## Before spending money on a switch
 
 1. Replay your last jobs using a simple schedule and Standard. If the schedule wins, keep it as a benchmark.
-2. On paired historical forecasts, mark the hours where Thinking changes the action. Add up what those changes earned or lost. Include model fees and waiting time.
+2. If you already have paired historical forecasts, mark the hours where Thinking changes the action. Add up what those changes earned or lost. Include model fees and waiting time. Without pairs, price a small trial first. Collecting both sets of forecasts can cost more than the switch saves.
 3. Check how much perfect advice could have earned. If the cost of choosing already exceeds that amount, even a perfect rule would have lost money on those jobs. Test any promising rule on later orders before relying on it.
 
 Run the calculator and the arithmetic checks from the repository root with Python 3.13. No installation, account or network is required.

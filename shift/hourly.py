@@ -10,10 +10,10 @@ import re
 from statistics import mean
 import sys
 
-from aggregate import ARMS, MARKETS, ZONES, correction, folds, require, summarize
+from aggregate import ARMS, MARKETS, VALUES, ZONES, correction, folds, require, summarize
 from targets import panels
 from value import ValueCurve
-from verify import checked, usage
+from verify import checked, choose, transfer_row, usage
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "experiments"))
@@ -21,7 +21,7 @@ from paired import prices
 
 HASHES = {
     "forecasts.csv": "618b2371df76c96ff3f7f4a402f357bc4824e1abd55078014784692304bef49e",
-    "spring.csv": "bdb5298edfbda42544dc3e75fe9ce691785a0de6c183dcf8860e43b97d17cafe",
+    "reference.csv": "9618c63034dec1badb25430961d6dc312fe00742ddfaeedb1bdca0fa8a322ba5",
 }
 
 
@@ -91,6 +91,41 @@ def grid(name, profile, bills, s, t, y):
     print(f"{name:15}  micro wins {wins:5} of 15001 values, {len(runs)-1} changes of winner")
 
 
+def forward_folds(reference, local, predictions):
+    """Three initial weeks, then three non-overlapping three-week evaluations."""
+    gains = {str(v): [] for v in VALUES}
+    for stop in (504, 1008, 1512):
+        test = slice(stop, stop+504)
+        p = correction(reference[:stop], local[:stop], {k:a[test] for k,a in predictions.items()})
+        for v in VALUES:
+            total = math.fsum(((t<v)-(s<v))*(v-y) for s,t,y in
+                              zip(p["cal_s"], p["cal_t"], local[test], strict=True))
+            gains[str(v)].append(round(total, 8))
+    return gains
+
+
+def stress_test(zone, site, forward, bills):
+    """Keep the original pilot charges when changing only the spring votes."""
+    totals = usage(bills)
+    for v in VALUES:
+        original, _, _ = transfer_row(zone, v, site, bills, totals)
+        later, _, _ = transfer_row(zone, v, dict(site, folds=forward), bills, totals)
+        higher = choose(site["folds"][str(v)], original["pilot_both"])
+        best = "micro" if later["thinking_net"] > later["standard_net"] else "standard"
+        yield (higher != original["advance_choice"],
+               later["advance_choice"] != original["advance_choice"],
+               later["advance_choice"] == "micro", later["advance_choice"] == best,
+               later["rule_net"] - later["standard_net"])
+
+
+def stress_report(results):
+    higher, changes, bought, right, net = zip(*results)
+    summary = (sum(higher), sum(changes), sum(bought), sum(right), round(mean(net), 2))
+    require(len(results) == 64 and summary == (0,18,13,33,-29.66), "Pilot stress test changed")
+    print("Higher threshold changed %d choices. Forward check changed %d, bought micro %d times,"
+          " got %d right, and earned %+.2f EUR per order vs Standard." % summary)
+
+
 def replay(folder, markets, transfer):
     evidence = json.loads(checked("weeks.json"))
     html = (HERE.parent/"docs/Value.html").read_text(encoding="utf-8")
@@ -111,11 +146,13 @@ def replay(folder, markets, transfer):
         grid(name, profiles[name], bills, signal["standard"], signal["micro"], y)
         curves += 1
     if transfer:
+        results = []
         spring, summer = panels(folder)
-        references = load("spring.csv")
+        references = load("reference.csv")
         early = [r["utc"] for r in spring]
         later = [r["utc"] for r in summer]
-        for ref, rows in references.items():
+        for ref, history in references.items():
+            rows = [r for r in history if early[0] <= r["utc"] <= early[-1]]
             require([r["utc"] for r in rows] == early, "Spring timestamps differ")
             x = [float(r["eur_per_mwh"]) for r in rows]
             prior = match(forecasts[ref][:len(early)], early, ARMS[:2])
@@ -126,10 +163,13 @@ def replay(folder, markets, transfer):
                 adjusted = correction(x, local, raw)
                 rebuilt = {"folds": folds(x, local, prior), **summarize(raw | adjusted, y)}
                 require(rebuilt == evidence["sites"][zone], zone+" weekly mismatch")
+                results.extend(stress_test(zone, rebuilt, forward_folds(x, local, prior),
+                                           evidence["reference"][ref]))
                 name = "local-"+zone
                 grid(name, profiles[name], evidence["reference"][ref],
                      adjusted["cal_s"], adjusted["cal_t"], y)
                 curves += 1
+        stress_report(results)
     require(curves == len(markets) + 8*transfer, "Missing market")
     print(f"Matched {curves*8} scenarios and checked {curves*15001:,} grid points.")
 

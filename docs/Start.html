@@ -68,6 +68,8 @@ h3{font-size:20px;line-height:1.32}
 .walk button:hover{color:white;background:var(--ink)}
 .walk button:disabled{opacity:.34;cursor:default}
 .walk b{text-align:center;font-size:15px}
+.reset-hour{display:block;margin:12px auto 0;color:var(--ink);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+.reset-hour:disabled{color:var(--muted);cursor:default;text-decoration:none}
 .account{gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding:9px 0;font-size:16px}
 .account strong{white-space:nowrap}
 .bill{margin:22px 0 12px}
@@ -125,7 +127,7 @@ footer{padding-block:21px 34px;border-top:1px solid var(--line);gap:16px;flex-wr
   </g>
   <path fill="#EDAE12" d="M257 108H354L374 65H498V110H402L382 153H257Z"/>
 </svg><small>TabPFN-4 &nbsp; / &nbsp; 08</small></div>
- <div class="language"><a href="Jury.html"><span lang="de">Alle 64 Fälle</span><span lang="en">All 64 cases</span> ↗</a>
+ <div class="language"><a href="Jury.html" hreflang="en"><span lang="de">64 Fälle (EN)</span><span lang="en">All 64 cases</span> ↗</a>
  <button id="en" lang="en-US" type="button" aria-label="English">EN</button><button id="de" lang="de-DE" type="button" aria-label="Deutsch">DE</button></div>
 </nav>
 <main>
@@ -144,7 +146,7 @@ footer{padding-block:21px 34px;border-top:1px solid var(--line);gap:16px;flex-wr
   </div>
   <figure class="panel">
    <div class="machine" data-on="false">
-    <div class="line"><span class="time"><span lang="de">20. Juli · 05 Uhr UTC</span><span lang="en">July 20 · 05:00 UTC</span></span><b class="state" id="power">OFF</b></div>
+    <div class="line"><time class="time" id="machine-hour" datetime="2025-07-20T05:00Z">20 Jul · 05:00 UTC</time><b class="state" id="power">OFF</b></div>
     <div aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 180" fill="none" stroke="#511929" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
   <path d="M7 170.5h54m12 .4h175m11-.3 71-.1M23 174h18m85 1h93m57-1h27" stroke-width="1.3"/>
   <path d="M25 143h10v22h5v5H20v-5h5zm271 0h10v22h5v5h-20v-5h5z" fill="#dcbf92"/>
@@ -275,6 +277,7 @@ footer{padding-block:21px 34px;border-top:1px solid var(--line);gap:16px;flex-wr
    <figcaption class="small" style="margin-top:13px"><span lang="de">Jeder Balken steht für eine Stunde mit unterschiedlicher Entscheidung. Die Stunden stehen in zeitlicher Reihenfolge. Zum Nachrechnen einen Balken wählen.</span><span lang="en">Each bar shows one hour when the modes disagreed, in time order. Choose a bar to check the arithmetic.</span></figcaption>
    <div class="walk"><button id="prev" type="button">←</button><b id="when"></b><button id="next" type="button">→</button></div>
    <p id="why" aria-live="polite"></p>
+   <button id="reset-hour" class="reset-hour" type="button"><span lang="de">Zum Beispiel vom 20. Juli</span><span lang="en">Show the July 20 example</span></button>
   </figure>
  </section>
  <section class="buyer">
@@ -323,7 +326,7 @@ footer{padding-block:21px 34px;border-top:1px solid var(--line);gap:16px;flex-wr
   <div class="links" style="margin-top:22px">
    <a href="SHIFT.mp4"><span lang="de">Film ansehen · 99 Sekunden</span><span lang="en">Watch the 99-second film</span> ▶</a>
    <a href="Value.html"><span lang="de">Was ein Cent ändert (EN)</span><span lang="en">What one cent changes</span> ↗</a>
-   <a href="Jury.html"><span lang="de">Alle Rechnungen prüfen</span><span lang="en">Check every contract</span> ↗</a>
+   <a href="Jury.html" hreflang="en"><span lang="de">Alle Rechnungen prüfen (EN)</span><span lang="en">Check every contract</span> ↗</a>
    <a href="../shift/data/contracts.csv" download>CSV ↓</a>
    <a href="../shift/README.md"><span lang="de">Methode und Quellen</span><span lang="en">Methods and sources</span> ↗</a>
    <a href="tradeoff.svg">Standard · micro · mini · medium ↗</a>
@@ -339,7 +342,7 @@ footer{padding-block:21px 34px;border-top:1px solid var(--line);gap:16px;flex-wr
 const el=id=>document.getElementById(id),put=(id,str)=>el(id).textContent=str;
 const study=JSON.parse(el("data").textContent),vals=[0,20,40,60,80,100,120,150];
 const countries=[["Polen","Poland"],["Frankreich","France"],["Spanien","Spain"],["Norditalien","N. Italy"],["Estland","Estonia"],["Finnland","Finland"],["Litauen","Lithuania"],["Lettland","Latvia"]];
-let german=false,value=80,ix=0;
+let german=false,value=80,selectedDate=study.example.date;
 const words=(de,en)=>german?de:en;
 const money=(n,d=2)=>new Intl.NumberFormat(words("de-DE","en-IE"),{style:"currency",currency:"EUR",minimumFractionDigits:d,maximumFractionDigits:d}).format(n).replaceAll("\u00a0"," ").replace("-","−");
 const signed=n=>(n>0?"+":"")+money(n);
@@ -347,16 +350,42 @@ const stamp=e=>new Intl.DateTimeFormat(words("de-DE","en-GB"),{day:"numeric",mon
 const order=n=>n<value?words("an","run"):words("aus","stop");
 const nice=n=>money(n,Math.round(n*100)===value*100?3:2);
 function paintHour(){
- const events=study.cases[value].events,e=events[ix];
+ // The chart only includes disagreements. The July 20 example belongs to
+ // both orders, even though it has no bar at €100.
+ const events=study.cases[value].events,ix=events.findIndex(e=>e.date===selectedDate);
+ const e=ix<0?study.example:events[ix];
+ const runS=e.s<value,runT=e.t<value,profit=value-e.price;
+ const outcome=money(Math.abs(profit)),amount=money(value,0);
+ const previous=events.findLast(item=>item.date<e.date),next=events.find(item=>item.date>e.date);
+ el("machine-hour").dateTime=e.date;
+ put("machine-hour",stamp(e));
+ document.querySelector(".machine").dataset.on=runT;
+ put("power","Thinking · "+order(e.t));
+ put("std",nice(e.s)+" → "+order(e.s));
+ put("think",nice(e.t)+" → "+order(e.t));put("actual",money(e.price));
  Array.from(el("bars").children).forEach((b,i)=>b.setAttribute("aria-pressed",i===ix));
- put("when",(ix+1)+" / "+events.length+" · "+stamp(e));
- for(const [id,title,disabled] of [["prev",words("Vorige Stunde","Previous hour"),ix===0],["next",words("Nächste Stunde","Next hour"),ix===events.length-1]]){
-  el(id).disabled=disabled;el(id).setAttribute("aria-label",title);
+ put("when",(ix<0?"":(ix+1)+" / "+events.length+" · ")+stamp(e));
+ el("reset-hour").disabled=e.date===study.example.date;
+ for(const [id,title,target] of [["prev",words("Voriger Balken","Previous bar"),previous],["next",words("Nächster Balken","Next bar"),next]]){
+  el(id).disabled=!target;el(id).setAttribute("aria-label",title);
+  el(id).onclick=target?()=>showHour(target):null;
  }
- const run=e.s<value?"Standard":"Thinking",profit=value-e.price;
+ if(runS===runT){
+  put("one",words("Beide würden einschalten und je "+outcome+" verlieren. Der Unterschied über 13 Wochen entsteht in anderen Stunden und durch die Modellkosten.",
+   "Both would run the machine and lose "+outcome+". The 13-week difference comes from other hours and the model fees."));
+  put("why",words("Bei "+amount+" schalten beide ein und verlieren je "+outcome+". Diese Stunde hat deshalb keinen Balken. Mit den Pfeilen siehst du die Stunden, in denen sich die Entscheidungen unterschieden.",
+   "At "+amount+" both run and lose "+outcome+" each. This hour has no bar because the decisions match. Use the arrows to see where they differed."));
+  return;
+ }
+ const run=runS?"Standard":"Thinking",winner=e.gain>0?"Thinking":"Standard";
+ put("one",profit<0?words(run+" würde einschalten. "+winner+" lässt die Maschine aus und verhindert in dieser Stunde "+outcome+" Verlust.",
+  run+" would run the machine. "+winner+" leaves it off and avoids a "+outcome+" loss this hour."):
+  words("Nur mit "+run+" läuft die Maschine und macht in dieser Stunde "+outcome+" Gewinn.",
+  "Only "+run+" would run the machine and earn "+outcome+" in profit this hour."));
  put("why",words("Standard schätzte "+nice(e.s)+", Thinking "+nice(e.t)+". Nur mit "+run+" wäre die Maschine gelaufen. Der Strom kostete "+money(e.price)+". Das ergibt "+money(Math.abs(profit))+(profit<0?" Verlust.":" Gewinn."),
  "Standard estimated "+nice(e.s)+" and Thinking "+nice(e.t)+". Only "+run+" would run the machine. Power cost "+money(e.price)+", for a "+money(Math.abs(profit))+(profit<0?" loss.":" profit.")));
 }
+function showHour(e){selectedDate=e.date;paintHour()}
 function grid(){
  const root=el("grid");root.replaceChildren();root.setAttribute("role","table");
  root.setAttribute("aria-label",words("Besserer Modus je Markt und Erlös","Better mode by market and production value"));
@@ -380,38 +409,30 @@ function grid(){
 }
 function render(){
  document.documentElement.lang=german?"de":"en";
- const c=study.cases[value],e=study.example,on=e.t<value,n=c.events.length,positive=c.net>0;
+ const c=study.cases[value],n=c.events.length,positive=c.net>0;
  for(const [id,pressed] of [["en",!german],["de",german],["v80",value===80],["v100",value===100]])el(id).setAttribute("aria-pressed",pressed);
  put("v80",money(80,0));put("v100",money(100,0));
  put("delta",money(Math.abs(c.net))+(positive?words(" mehr"," more"):words(" weniger"," less")));
  el("delta").className="price-output "+(positive?"gain":"loss");
- document.querySelector(".machine").dataset.on=on;
- put("power","Thinking · "+order(e.t));put("std",money(e.s)+" → "+order(e.s));
- put("think",money(e.t)+" → "+order(e.t));put("actual",money(e.price));
- const loss=money(e.price-value);
  put("after-pilot",words("Die Rechnung oben vergleicht den direkten Kauf. Bezahlt die Fabrik in Polen auch den Vorversuch, bleiben bei "+money(value,0)+" pro Stunde "+money(Math.abs(c.paid))+(c.paid>0?" mehr":" weniger")+" als mit Standard.",
  "The comparison above buys each mode directly. If the Polish factory also pays for the pilot, the difference at "+money(value,0)+" per hour becomes "+signed(c.paid)+" compared with Standard."));
- put("one",on?words("Beide würden einschalten und je "+loss+" verlieren. Der Unterschied über 13 Wochen entsteht in anderen Stunden und durch die Modellkosten.",
- "Both would run the machine and lose "+loss+". The 13-week difference comes from other hours and the model fees."):
- words("Standard würde einschalten. Thinking lässt die Maschine aus und verhindert in dieser Stunde "+loss+" Verlust.",
- "Standard would run the machine. Thinking leaves it off and avoids a "+loss+" loss this hour."));
  put("changed",words("Nur "+n+" Stunden entscheiden den Vergleich.","Only "+n+" hours make a difference."));
  const k=c.events.filter(x=>x.gain>0).length;
  put("agreement",words("In "+(2184-n).toLocaleString("de-DE")+" von 2.184 Stunden treffen beide dieselbe Entscheidung. Von den übrigen "+n+" gewinnt Thinking "+k+" und Standard "+(n-k)+".",
  "The two modes agree in "+(2184-n).toLocaleString("en-GB")+" of 2,184 hours. Of the remaining "+n+", Thinking wins "+k+" and Standard wins "+(n-k)+"."));
  put("gross",signed(c.gross));put("fee",money(-c.fee));put("net",signed(c.net));
  const bars=el("bars");bars.replaceChildren();
- c.events.forEach((item,index)=>{
+ c.events.forEach(item=>{
   const b=document.createElement("button"),mark=document.createElement("i");
   b.className=item.gain>0?"gain":"loss";b.type="button";
   b.title=stamp(item)+" · Thinking "+signed(item.gain);b.setAttribute("aria-label",b.title);
   mark.style.height=(50*Math.abs(item.gain)/30)+"%";b.append(mark);
-  b.addEventListener("click",()=>{ix=index;paintHour()});bars.append(b);
+  b.addEventListener("click",()=>showHour(item));bars.append(b);
  });
  grid();paintHour();
 }
 function select(v,l){
- if(v!==value)ix=0;
+ if(v!==value)selectedDate=study.example.date;
  value=v;german=l;
  const hash="#"+(l?"de":"en")+"-"+v;
  if(location.hash!==hash)location.hash=hash;
@@ -420,11 +441,10 @@ function select(v,l){
 function restore(){
  const m=/^#(en|de)-(80|100)$/.exec(location.hash);
  const choice=m?Number(m[2]):80;
- if(value!==choice)ix=0;
+ if(value!==choice)selectedDate=study.example.date;
  german=m?m[1]==="de":document.documentElement.dataset.start==="de";value=choice;render();
 }
-el("prev").onclick=()=>{ix--;paintHour()};
-el("next").onclick=()=>{ix++;paintHour()};
+el("reset-hour").onclick=()=>showHour(study.example);
 el("v80").onclick=()=>select(80,german);el("v100").onclick=()=>select(100,german);
 el("de").onclick=()=>select(value,true);el("en").onclick=()=>select(value,false);
 window.addEventListener("hashchange",restore);restore();

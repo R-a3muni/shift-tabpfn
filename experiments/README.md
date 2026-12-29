@@ -13,7 +13,7 @@ Use the [pinned benchmark files](https://github.com/jgitr/electricity_price_fore
 | BE.csv | 2013-08-26 | 2014-09-29 to 2014-12-28 | EUR/MWh | medium, Standard, micro, mini |
 | PJM.csv | 2014-08-25 | 2015-09-28 to 2015-12-27 | USD/MWh | medium, Standard, micro, mini |
 
-From this directory, use Python 3.11+ with only its standard library.
+From this directory, use Python 3.13 with only its standard library.
 
 ```sh
 python -B test_paired.py -v
@@ -27,6 +27,24 @@ The checker verifies SHA-256 fingerprints of the 11,760 selected prices, the tra
 
 Four weeks supply lagged inputs, 52 weeks train the model (8,736 rows), one week separates training and evaluation. Every Monday-to-Sunday forecast uses prices available strictly before the preceding Saturday at 00:00. Later weeks can use prices realized since the fit. The model stays fixed.
 
+## Check the two reference markets
+
+These two commands use the included [reference observations](../shift/reference.csv).
+They run offline and check the training and prediction inputs against
+fingerprints from the paired Standard and micro runs.
+
+```sh
+python -B paired.py DE-LU ../shift/reference.csv
+python -B paired.py DK2 ../shift/reference.csv
+```
+
+Training starts January 1, 2024 and ends March 28, 2025 at 23:00 UTC
+(10,872 hourly rows). Each fit is reused for twelve spring weeks from
+March 31 and thirteen summer weeks from June 30. June 23–29 sits between
+the scoring windows. The same lag and Saturday cutoff rules apply.
+The transfer study uses these predictions and local price histories.
+No new fit on the eight local markets was made.
+
 ## Collect a new run with an authorized client
 
 This optional step uploads features and training labels and may incur charges. Use an existing approved environment with pandas and [the Prior Labs client](https://github.com/PriorLabs/tabpfn-client/blob/b6dc3c0b4f89bf535feb14afbe96deb20d1ae437/src/tabpfn_client/estimator.py) configured for [TabPFN-4 Thinking](https://docs.priorlabs.ai/capabilities/thinking-mode). Check permissions and quota for four fits and 52 predictions per market. Save this example as a separate script next to `paired.py` and review it before running.
@@ -34,12 +52,17 @@ This optional step uploads features and training labels and may incur charges. U
 ```python
 import json
 import pandas as pd
-from tabpfn_client import TabPFNRegressor
-from paired import run
+from tabpfn_client import TabPFNRegressor, get_access_token
+from tabpfn_client.client import ServiceClient
+from paired import counters, run
+
+def read_usage():
+    return counters(ServiceClient.get_api_usage(get_access_token()))
 
 market = "FR"
+source = "../shift/reference.csv" if market in ("DE-LU", "DK2") else f"{market}.csv"
 with open(f"{market}-new.jsonl", "x", encoding="utf-8") as out:
-    for event in run(market, f"{market}.csv", TabPFNRegressor, pd.DataFrame, pd.Series):
+    for event in run(market, source, TabPFNRegressor, pd.DataFrame, pd.Series, meter=read_usage):
         out.write(json.dumps(event, allow_nan=False) + "\n")
         out.flush()
 ```
@@ -48,8 +71,8 @@ Change `market` for each file. Record client version and run date. The example u
 
 ## Read the results
 
-Each mode starts with a fit (week 0), followed by 13 predictions. Each prediction contains 168 triples of hour, actual price and forecast, plus weekly MAE and RMSE. Pool squared hourly errors before taking the square root for a full-period RMSE. Elapsed seconds cover each SDK call, excluding table construction and metering. Server fit seconds appear when available.
+Each mode starts with a fit (week 0), followed by 13 direct or 25 reference predictions. Each reference market uses two fits and 50 predictions. Each prediction contains 168 triples of hour, actual price and forecast, plus weekly MAE and RMSE. Pool squared hourly errors before taking the square root for a full-period RMSE. Elapsed seconds cover each SDK call, excluding table construction and metering. Server fit seconds appear when available.
 
-If your authorized environment exposes cumulative token usage, pass `meter=read_usage` to `run`. It must return two integers `(daily_used, monthly_used)` from an isolated account. The deltas must agree. Without this meter, tokens and fees remain unknown. Check usage before restarting after a failed call.
+Use an isolated account. The example uses the pinned client's [usage response](https://github.com/PriorLabs/tabpfn-client/blob/b6dc3c0b4f89bf535feb14afbe96deb20d1ae437/src/tabpfn_client/client.py#L2971-L2984). Its internal interface may change. The [public convenience function](https://github.com/PriorLabs/tabpfn-client/blob/b6dc3c0b4f89bf535feb14afbe96deb20d1ae437/src/tabpfn_client/config.py#L151-L159) returns formatted text. The example rejects missing counters and mismatched daily and monthly deltas. Without a meter, tokens and fees remain unknown. Check usage before restarting after a failed call.
 
 For a one-MWh load, operate when the forecast is strictly below the contract value `v`. Sum `v - actual` over operating hours and subtract one fit fee plus all 13 prediction fees. The scenario values one million tokens and one hour at 10 local currency units each. These are assumptions. Evaluate each of 0, 20, 40, 60, 80, 100, 120 and 150 separately and keep EUR and USD apart.

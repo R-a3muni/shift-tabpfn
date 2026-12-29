@@ -51,7 +51,8 @@ the gain available by choosing one mode for everyone. Subtract any *additional*
 flat selection cost once per job. At €45 even perfect advice loses €0.22
 per contract here. The grouped summary excludes that flat cost. It sums
 positive **group totals** before dividing by the total number of jobs.
-It separately counts how many decisions a majority vote could get right.
+The output shows the gain over Standard and over the better fixed mode
+separately. It also counts how many decisions a majority vote could get right.
 The two best assignments can differ. These ceilings describe recorded
 alternatives and cannot forecast a future contract.
 
@@ -159,13 +160,34 @@ after fees in 28 cases. The operating rule was tested retrospectively on
 previously studied markets. Always on and always off were added later.
 PJM uses USD. The other three use EUR. Money is never pooled across them.
 
+## Two checks on the trial
+
+The original rule asked whether the gain on the spring folds covered the
+difference between the two spring bills (€1.72 or €1.73). This is a
+selection threshold. The accounting always deducted **both** bills
+(€4.72 or €4.74), plus the summer calls from the selected fit. Changing
+the selection threshold to the sum of both bills left all 64 choices intact.
+
+When checking a spring block the original rule used both remaining blocks,
+including later spring weeks for the first two checks. All those weeks had
+ended before the summer decision. This was not a simulation of repeated
+purchases during spring.
+
+In a second check, we used weeks 1–3 to adjust forecasts for weeks 4–6,
+weeks 1–6 for weeks 7–9 and weeks 1–9 for weeks 10–12. Fees and the voting
+rule stayed fixed. The rule changed 18 choices, bought micro 13 times,
+got 33 of 64 right and lost €29.66 per order against adjusted Standard.
+This tests nine weeks instead of twelve and changes the amount of calibration
+data. Neither check was planned before scoring. The hourly replay runs both.
+
 ## Rebuild from hourly prices
 
 The [forecast file](forecasts.csv) contains 34,944 predictions for four
 direct markets and 16,800 predictions for the two reference markets.
 Reference runs used only Standard and micro, so their mini and medium
-columns are empty. The [spring reference prices](spring.csv) let you refit
-the local adjustment. No account, external package or model call is needed.
+columns are empty. The [reference prices](reference.csv) let you rebuild
+the training inputs and refit the local adjustment. No account, external
+package or model call is needed.
 
 Save these files locally in a folder named `prices` in the repository root.
 Use **Raw** to save CSVs from GitHub. Keep their original names.
@@ -199,8 +221,8 @@ The included inputs let a reader audit all calculations downstream of
 weekly totals. The original measurements covered 100 reference batches
 and 208 direct batches. The archive reduction also checked paired feature
 hashes, fit identity and meter changes. The archive includes hourly model
-outputs, individual price examples and a reference calibration slice.
-It excludes the full market tables and private service receipts.
+outputs, individual price examples and the two licensed reference series.
+It excludes full target and direct market price tables and private service receipts.
 The hashes detect local file changes. They cannot date or authenticate
 the original calls. Durations and token counts are recorded inputs.
 
@@ -218,11 +240,13 @@ the original calls. Durations and token counts are recorded inputs.
 * **Reference markets.** Historical prices came from Energy-Charts,
   [DE-LU](https://api.energy-charts.info/price?bzn=DE-LU&start=2023-12-01&end=2025-09-29)
   and [DK2](https://api.energy-charts.info/price?bzn=DK2&start=2023-12-01&end=2025-09-29).
-  The 4,032 spring observations in `spring.csv` are from
+  The 32,064 hourly observations in `reference.csv` are from
   Bundesnetzagentur | SMARD.de via Energy-Charts under
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-  SHIFT selected March 31 through June 22, 2025, converted timestamps to
-  UTC and reshaped the two series into one table.
+  SHIFT selected December 1, 2023 through September 28, 2025, converted
+  timestamps to UTC and reshaped both series into one table. The spring
+  adjustment uses March 31 through June 22, 2025. The [input checks](../experiments/README.md)
+  rebuild both original reference feature tables and all forecast weeks.
 * **Target markets.** ENTSO-E Transparency Platform for France, Spain,
   Northern Italy and Poland, Elering for Estonia, Finland, Lithuania
   and Latvia. Take only `zone,hour_utc,price` from the

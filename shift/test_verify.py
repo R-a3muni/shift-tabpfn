@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 
 from aggregate import VALUES, correction, summarize
 from before_budget import budget, grouped_budget, read_pairs
-from hourly import load, match, one_extra_hour
+from hourly import forward_folds, load, match, one_extra_hour
 from targets import panels
 from verify import check_table, checked, choose, direct_row, fee, rmse, verify
 
@@ -81,6 +81,7 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(round(sum(micro)-sum(medium),2),61.43)
 
     def test_budget_and_ties(self):
+        self.assertEqual(grouped_budget([("a",0,10), ("b",2,0)])["grouped_over_best_fixed"], 1)
         self.assertEqual(budget([(5, 5), (1, 3), (6, 2)], 1)["ties"], 1)
         self.assertAlmostEqual(budget([(2, 8), (9, 5)], 1)["max_after_selection_cost_vs_best_fixed"], 1)
         self.assertEqual(grouped_budget([("a", 1, 1), ("a", 2, 1)])["max_correct"], 2)
@@ -103,9 +104,20 @@ class AuditTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "out of order"):
                 match(rows, stamps[::-1], ["standard"])
         self.assertEqual(set(forecasts), {"DK2","DE-LU","FR","NP","BE","PJM"})
-        for market, rows in load("spring.csv").items():
+        for market, history in load("reference.csv").items():
+            rows = [r for r in history if "2025-03-31" <= r["utc"] < "2025-06-23"]
             self.assertEqual([r["utc"] for r in rows],
                              [r["stamp"] for r in forecasts[market][:2016]])
+
+    def test_forward_first_vote_ignores_later_spring_prices(self):
+        x = [float(i%90) for i in range(2016)]
+        predictions = {"standard": [50]*2016, "micro": [70]*2016}
+        changed = x[:1008] + [10_000.0]*1008
+        first = forward_folds(x, x, predictions)["60"]
+        second = forward_folds(x, changed, predictions)["60"]
+        self.assertNotEqual(first[0],0)
+        self.assertEqual(first[0],second[0])
+        self.assertNotEqual(first[1],second[1])
 
     def test_only_micro_starts_an_extra_hour(self):
         self.assertEqual(one_extra_hour([65.81], [65.80], [874.01]), 0)

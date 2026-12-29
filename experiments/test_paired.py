@@ -2,9 +2,23 @@
 
 import unittest
 from datetime import datetime, timedelta
+from pathlib import Path
 from unittest.mock import Mock, call, patch
 
 import paired
+
+
+class ReferenceTests(unittest.TestCase):
+    def test_reference_features_against_recorded_training_and_prediction_hashes(self):
+        source = Path(__file__).resolve().parents[1] / "shift" / "reference.csv"
+        for market in ("DE-LU", "DK2"):
+            train, test = paired.prepare(market, source)
+            self.assertEqual(len(train), 10872)
+            self.assertEqual(train[-1][0], "2025-03-28T23")
+            self.assertEqual(len(test), 25)
+            self.assertEqual(test[0][0][0], "2025-03-31T00")
+            self.assertEqual(test[12][0][0], "2025-06-30T00")
+            self.assertEqual(test[-1][-1][0], "2025-09-28T23")
 
 
 class Study(unittest.TestCase):
@@ -45,6 +59,10 @@ class Study(unittest.TestCase):
             self.assertAlmostEqual(r["fee"], 0.001 + 10 / 3600)
 
     def test_unavailable_and_inconsistent_usage(self):
+        self.assertEqual(paired.counters({"daily_tokens_used": 3, "monthly_tokens_used": 89}), (3,89))
+        for response in ("7 credits", {}, {"daily_tokens_used": -1, "monthly_tokens_used": 9}):
+            with self.assertRaises(ValueError):
+                paired.counters(response)
         record = next(self.events())
         self.assertIsNone(record["tokens"])
         self.assertIsNone(record["fee"])

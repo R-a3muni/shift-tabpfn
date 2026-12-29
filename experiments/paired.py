@@ -13,7 +13,12 @@ from statistics import mean, median, pstdev
 MODES = ("standard", "micro", "mini", "medium")
 ORDER = {"FR": MODES, "NP": MODES[::-1],
          "BE": ("medium", "standard", "micro", "mini"),
-         "PJM": ("medium", "standard", "micro", "mini")}
+         "PJM": ("medium", "standard", "micro", "mini"),
+         "DE-LU": MODES[:2], "DK2": MODES[:2]}
+REFERENCE = {
+    "DE-LU": "6a35561f046ea82fc49d638c8ce3346d2e849ab2cf38039faafbeba264c4e804",
+    "DK2": "b306a9de4cf555b89c8240e63db274670d39a6d5f4f26c507d36cf52be015785",
+}
 START = {"FR": "2015-08-24", "NP": "2017-08-21", "BE": "2013-08-26", "PJM": "2014-08-25"}
 COLUMNS = ("hour dow month weekend sin_hour cos_hour sin_year cos_year "
            "p14 p21 p28 median profile level spread").split()
@@ -71,22 +76,58 @@ def week(panel, number):
         yield t.isoformat(timespec="hours"), tuple(round(a, 7) for a in x), y
 
 
-def prepare(market, path):
-    panel = prices(market, path)
-    train = [r for w in range(4, 56) for r in week(panel, w)]
-    batches = [list(week(panel, w)) for w in range(57, 70)]
+def reference_panel(market, path):
+    """Keep 28 days of lags before the first training Monday, in UTC."""
+    first = datetime(2023, 12, 4)
+    panel = []
+    with Path(path).open(encoding="ascii", newline="") as src:
+        for row in csv.DictReader(src):
+            if row["market"] != market:
+                continue
+            stamp = datetime.strptime(row["utc"], "%Y-%m-%dT%HZ")
+            if stamp >= first:
+                if stamp != first + timedelta(hours=len(panel)):
+                    raise ValueError(f"{market}: unexpected reference timestamp")
+                panel.append((stamp, float(row["eur_per_mwh"])))
+    if len(panel) != 95*168:
+        raise ValueError("Incomplete reference source")
+    return panel
 
-    def fingerprint(rows, labels=False):
-        text = ",".join(COLUMNS) + "\n"
-        text += "".join(",".join(map(str, x)) + "\n" for _, x, _ in rows)
-        if labels:
-            text += "target\n" + "".join(f"{y}\n" for _, _, y in rows)
-        return digest(text)
+
+def fingerprint(rows, labels=False):
+    text = ",".join(COLUMNS) + "\n"
+    text += "".join(",".join(map(str, x)) + "\n" for _, x, _ in rows)
+    if labels:
+        text += "target\n" + "".join(f"{y}\n" for _, _, y in rows)
+    return digest(text)
+
+
+def prepare(market, path):
+    if market in REFERENCE:
+        panel = reference_panel(market, path)
+        # Stop on Friday, March 28. Leave a week between the two study windows.
+        train = [r for w in range(4, 69) for r in week(panel, w)][:-48]
+        batches = [list(week(panel, w)) for w in (*range(69,81), *range(82,95))]
+        expected = REFERENCE[market]
+    else:
+        panel = prices(market, path)
+        train = [r for w in range(4, 56) for r in week(panel, w)]
+        batches = [list(week(panel, w)) for w in range(57, 70)]
+        expected = CHECKS[market][1]
 
     hashes = [fingerprint(train, True), *(fingerprint(b) for b in batches)]
-    if digest("|".join(hashes)) != CHECKS[market][1]:
+    if digest("|".join(hashes)) != expected:
         raise ValueError("Training or forecast inputs differ from the original study")
     return train, batches
+
+
+def counters(usage):
+    """Extract consistent integer counters from a client usage response."""
+    names = ("daily_tokens_used", "monthly_tokens_used")
+    if not isinstance(usage, dict) or any(type(usage.get(k)) is not int or usage[k] < 0
+                                          for k in names):
+        raise ValueError("This account does not expose daily and monthly token counters")
+    return tuple(usage[k] for k in names)
 
 
 def measured(call, meter):
@@ -98,14 +139,15 @@ def measured(call, meter):
     if meter:
         daily, monthly = meter()
         tokens = daily - before[0]
-        if type(tokens) is not int or tokens < 0 or monthly - before[1] != tokens:
+        if (any(type(x) is not int or x < 0 for x in (*before, daily, monthly))
+                or tokens < 0 or monthly - before[1] != tokens):
             raise ValueError("Usage counters disagree or reset. Inspect this call before retrying.")
     fee = None if tokens is None else 10 * (tokens / 1e6 + elapsed / 3600)
     return value, {"seconds": elapsed, "tokens": tokens, "fee": fee}
 
 
 def run(market, path, regressor, frame, series, meter=None):
-    """Yield one fit record and 13 prediction records per mode. No automatic retries."""
+    """Yield one fit and 13 direct or 25 reference predictions per mode."""
     train, batches = prepare(market, path)
 
     def features(rows):
@@ -136,7 +178,7 @@ def run(market, path, regressor, frame, series, meter=None):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description="Verify a local market CSV without any model calls.")
-    cli.add_argument("market", choices=START)
+    cli.add_argument("market", choices=ORDER)
     cli.add_argument("csv", type=Path)
     args = cli.parse_args()
     training, test = prepare(args.market, args.csv)

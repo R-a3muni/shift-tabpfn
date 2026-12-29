@@ -9,8 +9,8 @@ changes with the order.
 
 3
 00:00:06,870 --> 00:00:11,280
-We tested TabPFN-4
-on real electricity prices.
+We tested TabPFN-4 on real power prices.
+[DE-LU forecasts adapted for Poland]
 
 4
 00:00:11,380 --> 00:00:13,280
@@ -63,7 +63,7 @@ Same forecasts.
 
 16
 00:00:43,700 --> 00:00:47,340
-This time, Thinking loses €136.
+This time, Thinking loses by €136.
 
 17
 00:00:47,620 --> 00:00:50,000
@@ -71,7 +71,8 @@ Could we pick the winner in advance?
 
 18
 00:00:50,100 --> 00:00:53,210
-Our rule got 35 out of 64 right.
+Our rule got 35 of 64 right.
+[8 markets × 8 orders]
 
 19
 00:00:53,310 --> 00:00:56,070
@@ -108,6 +109,7 @@ past prices for each hour of the day.
 26
 00:01:20,560 --> 00:01:24,490
 It beat every model in 28 of 32 cases.
+[4 markets × 8 orders]
 
 27
 00:01:24,590 --> 00:01:27,670

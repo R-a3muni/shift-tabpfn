@@ -2,6 +2,8 @@
 
 Download and extract the repository to keep all links working. Open [Start.html](Start.html) in a browser. Pick the hourly production value, then select an hour to see its forecasts, the actual power bill and the effect on profit. [Start-DE.html](Start-DE.html) opens in German. [Jury.html](Jury.html) lets you compare the 64 orders. [Value.html](Value.html) adds the French one-cent test and the full range of order values.
 
+The film covers two studies. For Poland, we adjusted German–Luxembourg forecasts using twelve weeks of Polish prices. Eight markets with eight orders each gave 64 scenarios. At 00:56 the film switches to a separate study with four modes fitted directly in four markets and eight orders each, giving 32 scenarios. Brackets in the subtitles add context.
+
 | Film | Question |
 |---|---|
 | 00:00 | Why might one machine need two different forecasts? |
