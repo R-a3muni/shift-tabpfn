@@ -82,6 +82,10 @@ def grid(name, profile, bills, s, t, y):
     require(runs == profile["runs"] and wins == profile["wins"], f"Grid mismatch: {name}")
     if name == "fit-FR":
         require(biggest[1] == 6581, "Largest change moved")
+        require(all(not 60 <= p < 60.01 for seq in (s,t) for p in seq), "Unexpected switch at 60")
+        gains = [round(net, 2) for *_, net in curve.evaluate([60,60.01])]
+        require(gains == [174.77,174.65], "French comparison at 60 changed")
+        print("  No switch from 60 to 60.01. Micro's leads:", *gains)
         changed = one_extra_hour(s, t, y)
         print(f"  One new operating hour. Its bill was {y[changed]:.2f} EUR.")
     print(f"{name:15}  micro wins {wins:5} of 15001 values, {len(runs)-1} changes of winner")

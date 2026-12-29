@@ -2,7 +2,9 @@
 
 # When does TabPFN-4 Thinking pay for itself?
 
-**At €80 an hour, Thinking earned €83.17 more than Standard. At €100, it earned €136.12 less.** Same simulated machine, same real electricity prices, same forecasts. Only the value of an hour of production changed.
+**At €80 an hour, Thinking micro earned €83.17 more than Standard. At €100, it earned €136.12 less.** Same simulated machine in Poland, same real electricity prices, same forecasts. Only the value of an hour of production changed.
+
+We chose Poland to show a reversal. Across all 64 transfer scenarios, **micro won 24 times and the median result was a €1.70 loss** against Standard. In 12 cases they ran the machine at exactly the same hours. Only the cost of the model changed.
 
 [Watch the 99-second film](docs/SHIFT.mp4) · [One-page brief](docs/SHIFT.pdf) · [Deutsch](docs/SHIFT-DE.pdf) · [Check the numbers](shift/README.md)
 
@@ -23,7 +25,7 @@ We picked this Polish example after scoring. Both forecasts came from the German
 
 ## How far apart do the orders have to be?
 
-**Sometimes just one cent.** We repriced every order from 0 to 150 in one-cent steps. In the direct French test the largest jump came at €65.81. Thinking micro switched on for one extra hour. Electricity that hour cost €874.01.
+**Sometimes just one cent.** In a separate French experiment, moving from €60 to €60.01 kept all decisions unchanged. Micro's lead slipped from €174.77 to €174.65. We then checked every cent from 0 to 150. The largest French jump came at €65.81. Micro switched on for one extra hour. Electricity that hour cost €874.01.
 
 | Hourly production value | Standard, 13 weeks | Micro, 13 weeks | Micro minus Standard |
 |---|---:|---:|---:|
@@ -61,7 +63,9 @@ We also tested Standard, micro, mini and medium on the same training rows and fo
 
 ¹ Root mean squared error, lower is better. ² Scenario rates of €10 per million tokens and €10 per hour of waiting. These are illustrative costs. The PJM comparison uses dollars separately.
 
-**The larger budget finished sooner here.** In France, medium took 91.44 seconds less than micro overall. Its reported fit worker used 96.83 of 3,600 available seconds. None of the 12 Thinking fits exhausted its allowance. One timing per fit cannot establish which mode will finish first next time.
+**The larger budget finished sooner here.** In France, medium took 91.44 seconds less than micro overall. Its reported fit worker used 96.83 of 3,600 available seconds. None of the 12 Thinking fits exhausted its allowance.
+
+The median weekly prediction took **6.48 seconds for micro and 6.81 for medium**. How did medium finish sooner overall? Four slow micro requests took 90.10 seconds together. Those four weeks alone account for 62.45 seconds of medium's 61.43-second advantage in prediction time. The other nine weeks slightly favoured micro in total. Each fit ran once and each week had different inputs. Timing can change on a repeat run.
 
 ![Error, elapsed time, token use and cost of 16 TabPFN-4 fits across France, Nord Pool, Belgium and PJM](docs/tradeoff.svg)
 

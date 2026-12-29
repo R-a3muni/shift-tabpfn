@@ -8,6 +8,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from itertools import product
 from pathlib import Path
+from statistics import median
 from tempfile import TemporaryDirectory
 
 from aggregate import VALUES, correction, summarize
@@ -65,6 +66,19 @@ class AuditTests(unittest.TestCase):
         self.assertAlmostEqual(d["markets"]["FR"]["rmse"]["micro"], 37.02586554169)
         row = direct_row("PJM", self.data["direct"]["PJM"], 100)
         self.assertEqual(row["currency"], "USD")
+
+    def test_transfer_median_and_french_prediction_times(self):
+        cases = list(csv.DictReader(io.StringIO(checked("contracts.csv"))))
+        gains = [float(r["thinking_net"])-float(r["standard_net"]) for r in cases]
+        self.assertEqual(round(median(gains),2), -1.70)
+        self.assertEqual(sum(r["corrected_changed_hours"]=="0" for r in cases), 12)
+        bills = self.data["direct"]["FR"]["bills"]
+        micro, medium = ([r["seconds"] for r in bills[k]["predict"]] for k in ("micro","medium"))
+        self.assertEqual([round(median(x),2) for x in (micro,medium)], [6.48,6.81])
+        slow = sorted(range(13), key=micro.__getitem__)[-4:]
+        self.assertEqual(round(sum(micro[i] for i in slow),2),90.10)
+        self.assertEqual(round(sum(micro[i]-medium[i] for i in slow),2),62.45)
+        self.assertEqual(round(sum(micro)-sum(medium),2),61.43)
 
     def test_budget_and_ties(self):
         self.assertEqual(budget([(5, 5), (1, 3), (6, 2)], 1)["ties"], 1)
