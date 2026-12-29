@@ -27,9 +27,9 @@ We chose Poland to show a reversal. Across all 64 transfer scenarios, **micro wo
 
 https://github.com/user-attachments/assets/276042be-1bbb-402d-93cb-0b68b8297ff6
 
-[Download in 1080p (99 s, 15 MB)](https://github.com/R-a3muni/shift-tabpfn/raw/refs/heads/main/docs/SHIFT.mp4) · [English subtitles](docs/SHIFT.en.srt) · [Deutsche Untertitel](docs/SHIFT.de.srt) · [Two-page brief](docs/SHIFT.pdf) · [Deutsch](docs/SHIFT-DE.pdf) · [Check the numbers](shift/README.md)
+[Download the extended cut in 1080p (122 s, 17 MB)](https://github.com/R-a3muni/shift-tabpfn/raw/refs/heads/main/docs/SHIFT.mp4) · [English subtitles](docs/SHIFT.en.srt) · [Deutsche Untertitel](docs/SHIFT.de.srt) · [Two-page brief](docs/SHIFT.pdf) · [Deutsch](docs/SHIFT-DE.pdf) · [Check the numbers](shift/README.md)
 
-**At 0:56 the experiment changes.** First we adapted forecasts to eight markets (8 × 8 orders = 64). Then we fitted four modes directly in four markets (4 × 8 = 32). In France, three distinct Thinking errors round to 37.026. Each fit ran once. The five-market check below came later. [Film notes and sources](docs/README.md). The opening press and voice are AI-generated.
+**The download is 23 seconds longer than the player above.** From 1:31 it shows the hour counter in Nord Pool and PJM. The subtitles follow the download. **At 0:56 the experiment changes.** First we adapted forecasts to eight markets (8 × 8 orders = 64). Then we fitted four modes directly in four markets (4 × 8 = 32). In France, three distinct Thinking errors round to 37.026. Each fit ran once. The five-market check below came later. [Film notes and sources](docs/README.md). The opening press and voice are AI-generated.
 
 ## Can skipping Thinking cost more?
 

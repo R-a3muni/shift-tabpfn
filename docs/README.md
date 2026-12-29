@@ -2,7 +2,7 @@
 
 Download and extract the repository to keep all links working. Open [Start.html](Start.html) in a browser. Pick the hourly production value, then select an hour to see its forecasts, the actual power bill and the effect on profit. [Start-DE.html](Start-DE.html) opens in German. [Jury.html](Jury.html) lets you compare the 64 orders. [Value.html](Value.html) adds the French one-cent test and the full range of order values.
 
-The film covers two studies. For Poland, we adjusted German–Luxembourg forecasts using twelve weeks of Polish prices. Eight markets with eight orders each gave 64 scenarios. At 00:56 the film switches to a separate study with four modes fitted directly in four markets and eight orders each, giving 32 scenarios. Brackets in the subtitles add context.
+The film covers three studies. For Poland, we adjusted German–Luxembourg forecasts using twelve weeks of Polish prices. Eight markets with eight orders each gave 64 scenarios. At 00:56 the film switches to a separate study with four modes fitted directly in four markets and eight orders each, giving 32 scenarios. At 01:31 it adds the time arms on those four markets: one extra column that counts the hours, with and without Thinking. Brackets in the subtitles add context.
 
 | Film | Question |
 |---|---|
@@ -13,7 +13,8 @@ The film covers two studies. For Poland, we adjusted German–Luxembourg forecas
 | 00:47 | Did the advance rule beat Standard? |
 | 00:56 | What happened in the four markets with their own fits? |
 | 01:15 | Could an hourly average beat all four models? |
-| 01:31 | What should you measure first? |
+| 01:31 | Does one extra column do more than Thinking? |
+| 01:54 | What should you measure first? |
 
 [Film, 1080p](SHIFT.mp4) · [English subtitles](SHIFT.en.srt) · [Deutsche Untertitel](SHIFT.de.srt) · [English brief](SHIFT.pdf) · [Deutsche Kurzfassung](SHIFT-DE.pdf)
 

@@ -121,13 +121,50 @@ the very same hours.
 The schedule saved the entire model bill.
 
 29
-00:01:31,450 --> 00:01:33,480
-Before you pay for more thinking,
+00:01:31,350 --> 00:01:32,410
+One more test.
 
 30
-00:01:33,580 --> 00:01:35,730
-check which decisions would change.
+00:01:32,910 --> 00:01:36,350
+We never told the model that
+these rows are ordered in time.
 
 31
-00:01:35,830 --> 00:01:38,410
+00:01:36,630 --> 00:01:38,980
+So we added one column
+that counts the hours.
+
+32
+00:01:39,490 --> 00:01:42,850
+In Nord Pool, the forecast error
+of Standard fell by a quarter.
+
+33
+00:01:43,370 --> 00:01:44,210
+Same tokens.
+
+34
+00:01:44,480 --> 00:01:45,330
+Twelve seconds.
+
+35
+00:01:46,270 --> 00:01:48,620
+Thinking with the same column
+did no better.
+
+36
+00:01:49,200 --> 00:01:52,990
+Only in PJM did telling Thinking
+the time help more.
+
+37
+00:01:54,450 --> 00:01:56,480
+Before you pay for more thinking,
+
+38
+00:01:56,580 --> 00:01:58,730
+check which decisions would change.
+
+39
+00:01:58,830 --> 00:02:01,410
 Then put a price on each one.
