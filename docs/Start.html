@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SHIFT · TabPFN-4 Thinking</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#511929;--green:#4d5a1f;--rust:#a33715;--bg:#fbf8ef;--line:#d6cab7;--muted:#65554b;--soft:#f2e7d0;--paper:#fffefa;--mint:#f5b91f}
+body{margin:0;color:var(--ink);font:17px/1.49 "Segoe UI",system-ui,sans-serif;background:var(--bg);font-variant-numeric:tabular-nums}
+html[lang=de] [lang=en],html[lang=en] [lang=de]{display:none}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+a{color:inherit;text-underline-offset:.24em;text-decoration-thickness:1px}
+button,select{cursor:pointer;color:inherit;font:inherit}
+button{background:none;border:none;padding:0}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #9d5510;outline-offset:3px}
+.wrap{width:min(1140px,91%);margin:auto}
+nav,nav div,.line,.walk,.account,footer,.numbers,.language{display:flex;align-items:center}
+nav,footer,.line,.account{justify-content:space-between}
+nav{height:74px;border-bottom:1px solid var(--line);font-size:14px}
+.wordmark{font-weight:860;font-size:23px;letter-spacing:-.05em;gap:8px}
+.wordmark svg{width:119px;height:auto}
+.wordmark small{font-weight:500;letter-spacing:.01em;font-size:14px;border-left:1px solid #b3a68e;padding-left:17px;margin-left:10px}
+.language{gap:20px;font-weight:600}.language a{margin-right:12px}
+.language button{min-width:36px;height:40px;color:var(--muted)}
+.language button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+section{padding-block:58px}.hero{display:grid;grid-template-columns:1fr .94fr;gap:7%;align-items:center;padding-block:clamp(34px,4vw,60px)}
+.over{font-size:12px;font-weight:700;letter-spacing:.105em;text-transform:uppercase}
+h1,h2,.big,.price-output{font:400 1em/1.03 Georgia,"Times New Roman",serif;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(44px,4.7vw,67px);margin:14px 0 20px}
+h2{font-size:clamp(34px,3.54vw,49px);margin:10px 0 18px}
+h3{font-size:20px;line-height:1.32}
+.intro{max-width:49ch;font-size:18px;line-height:1.47}
+.choose{font-size:15px;font-weight:650;margin-top:24px}
+.switch{display:flex;gap:2px;border:1.5px solid var(--ink);border-radius:8px;padding:3px;width:min(100%,324px);margin:9px 0 6px}
+.switch button{flex:1;padding:8px 20px;border-radius:5px;font-weight:680;font-size:19px;min-height:44px}
+.switch button[aria-pressed=true]{color:white;background:var(--ink)}
+.switch button[aria-pressed=false]:hover{background:#f2e4c9}
+.price-output{font-size:clamp(42px,4.35vw,62px);display:block;margin:10px 0 5px}
+.gain{color:var(--green)}.loss{color:var(--rust)}
+.small{font-size:14px;line-height:1.45;color:var(--muted)}
+.total{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
+.panel{border-radius:5px;background:#f4e8d2;overflow:hidden;border:1px solid #dbcdb6}
+.machine{padding:21px 26px 8px;background:radial-gradient(#b5a68e69 .8px,transparent 1px) 0 0/14px 14px}
+.machine svg{width:100%;height:auto;max-height:236px;display:block;margin:18px auto 10px}
+.machine[data-on="false"] .running,.machine[data-on="true"] .stopped{display:none}
+.machine[data-on="false"] .stopped{display:inline}
+.time{background:#f4e8d2;font-size:14px;font-weight:600;line-height:1.4;padding-right:4px}
+.machine .line{flex-wrap:wrap;gap:6px}.state{white-space:nowrap}
+.state{color:white;background:var(--ink);text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:.055em;padding:6px 10px;border-radius:3px}
+.machine[data-on="true"] .state{background:var(--green)}
+.example{background:var(--paper);padding:19px 25px 22px;border-top:1px solid #dbcdb6}
+.example .line{padding-block:6px;font-size:15px;gap:10px}
+.example .line span:first-child{color:var(--muted)}
+.example p{border-top:1px solid var(--line);font-size:16px;padding-top:12px;margin-top:9px}
+.disclose{border-bottom:1px solid var(--line);padding:0 0 22px}
+.split{display:grid;grid-template-columns: .87fr 1.13fr;gap:7%;align-items:start}
+.bars{height:164px;display:flex;align-items:stretch;gap:3px;position:relative;margin:18px 0 7px;background:linear-gradient(to bottom,transparent 49.5%,#bca98c 49.5%,#bca98c 50.5%,transparent 50.5%)}
+.bars button{flex:1;position:relative;min-width:0;border-radius:2px}
+.bars button[aria-pressed=true]{background:#ebdcc4;box-shadow:0 0 0 1px #744256}
+.bars button:hover{background:#eee4d0}
+.bars i{position:absolute;background:currentColor;width:73%;left:13%;min-height:1px}
+.bars .gain i{bottom:50%}.bars .loss i{top:50%}
+.axis{font-size:14px;font-weight:600}
+.walk{margin:14px 0 10px;justify-content:space-between;gap:8px}
+.walk button{height:42px;width:50px;border:1px solid var(--ink);border-radius:4px;font-size:22px}
+.walk button:hover{color:white;background:var(--ink)}
+.walk button:disabled{opacity:.34;cursor:default}
+.walk b{text-align:center;font-size:15px}
+.account{gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding:9px 0;font-size:16px}
+.account strong{white-space:nowrap}
+.bill{margin:22px 0 12px}
+.buyer{background:var(--ink);color:var(--bg)}
+.buyer .over,.buyer .small{color:#edd6b8}
+.buyer p+p,.prose p+p{margin-top:14px}
+.buyer .wrap{grid-template-columns:.94fr 1.06fr;gap:6%}
+.buyer .over{margin-top:4px}
+.matrix{display:grid;grid-template-columns:1.7fr repeat(8,1fr);gap:4px;align-items:center;margin-bottom:14px}
+.matrix span{font-size:14px;font-weight:600}
+.matrix .v{text-align:center;font-size:13px;font-weight:500;padding-bottom:5px;color:#edd6b8}
+.matrix b{display:grid;place-items:center;min-height:34px;background:#68283b;color:#fbf1dd;border-radius:2px;font-size:16px;font-weight:550}
+.matrix b.t{background:var(--mint);color:var(--ink);font-weight:760}
+.matrix .picked{outline:2px solid #ffba8d;outline-offset:0}
+.key{color:var(--mint);font-size:15px;margin-bottom:16px;font-weight:650}
+.prose{padding-bottom:32px}.prose h3{margin:20px 0 7px}
+.prose summary{font-weight:650;cursor:pointer;padding:15px 0}
+details{border-block:1px solid var(--line);margin-top:24px;font-size:16px}
+details p{margin-bottom:15px}.links{display:flex;flex-wrap:wrap;gap:12px 24px;font-weight:650;font-size:15px}
+footer{padding-block:21px 34px;border-top:1px solid var(--line);gap:16px;flex-wrap:wrap;font-size:14px}
+.story{max-width:65ch}
+.check{padding-top:27px;border-top:1px solid var(--line);margin-top:32px}.check h3{margin:0 0 10px}
+.press-note{font-size:13px;font-weight:600;margin-bottom:4px}
+@media(max-width:980px){
+ .hero,.split,.buyer .wrap{gap:4%}.wrap{width:93%}.intro{font-size:17px}
+ .hero{grid-template-columns:1fr 1fr}.machine{padding:17px 18px 8px}.example{padding:15px 18px}
+ .matrix span,.matrix .v{font-size:12px}
+}
+@media(max-width:800px){
+ .wrap{width:min(90%,590px)}nav{height:62px}.wordmark small{display:none}.wordmark svg{width:98px}.language{gap:6px}.language a{font-size:13px}
+ .hero,.split,.buyer .wrap{display:flex;flex-direction:column;gap:28px;align-items:stretch}
+ section,.hero{padding-block:35px}h1{font-size:clamp(37px,8.7vw,54px);margin:11px 0 16px}
+ .intro{font-size:17px}.choose{margin-top:19px}.switch{width:100%}.total{margin-top:20px;padding-top:16px}
+ .machine svg{max-height:200px;margin-block:11px}.price-output{font-size:45px}
+ .time{font-size:12px}.example .line{font-size:14px}.example p{font-size:15px}
+ .matrix{gap:3px;grid-template-columns:2.1fr repeat(8,1fr)}.matrix .v{font-size:11px}.matrix b{font-size:14px;min-height:30px}
+ .matrix span{font-size:11px;overflow-wrap:anywhere}.over{font-size:11px}
+ .bars{gap:1px;height:138px}.walk b{font-size:13px}
+}
+@media(max-width:370px){.wordmark{font-size:19px}.language a{display:none}.matrix .v{font-size:10px}.matrix span{font-size:10px}.example .line{font-size:13px}.machine{padding:12px}.example{padding:12px}}
+@media print{body{font-size:12pt;background:white}nav,.walk,.links,footer,.switch button[aria-pressed=false]{display:none}
+ .hero,.split,.panel,.matrix,section{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<nav class="wrap">
+ <div class="wordmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1044 224" role="img" aria-label="SHIFT">
+  <g fill="#511929">
+    <path d="M71 0H232Q242 0 242 10V53Q242 62 233 62H86C73 62 73 81 86 81H170C215 81 245 110 245 152S214 224 171 224H9Q0 224 0 215V169Q0 160 9 160H158C171 160 171 141 158 141H71C27 141 0 111 0 70Q0 6 71 0Z"/>
+    <rect x="257" width="77" height="224" rx="4"/>
+    <rect x="420" width="78" height="224" rx="4"/>
+    <rect x="515" width="78" height="224" rx="4"/>
+    <path d="M615 0H812Q816 0 816 4V56Q816 60 812 60H688V87H797V146H688V220Q688 224 684 224H615Q610 224 610 220V4Q610 0 615 0Z"/>
+    <path d="M831 0H1040Q1044 0 1044 4V56Q1044 60 1040 60H975V220Q975 224 971 224H900Q896 224 896 220V60H831Q827 60 827 56V4Q827 0 831 0Z"/>
+  </g>
+  <path fill="#EDAE12" d="M257 108H354L374 65H498V110H402L382 153H257Z"/>
+</svg><small>TabPFN-4 &nbsp; / &nbsp; 08</small></div>
+ <div class="language"><a href="Jury.html"><span lang="de">Alle 64 Fälle</span><span lang="en">All 64 cases</span> ↗</a>
+ <button id="en" lang="en-US" type="button" aria-label="English">EN</button><button id="de" lang="de-DE" type="button" aria-label="Deutsch">DE</button></div>
+</nav>
+<main>
+ <section class="hero wrap">
+  <div>
+   <div class="over"><span lang="de">Polen · Sommer 2025 · Rechenbeispiel</span><span lang="en">Poland · Summer 2025 · Simulated factory</span></div>
+   <h1><span lang="de">Lohnt sich Thinking für diese Maschine?</span><span lang="en">Is Thinking worth it for this machine?</span></h1>
+   <p class="intro"><span lang="de">Die Fabrik plant eine Woche im Voraus. Die Maschine soll nur laufen, wenn sie mehr einbringt, als der Strom kostet. TabPFN-4 schätzt den Preis. Im Modus Thinking hat es dafür mehr Zeit.</span><span lang="en">The factory plans a week ahead. The machine should run only when it earns more than the electricity costs. TabPFN-4 forecasts the price. Thinking gives it more time to do so.</span></p>
+   <p class="choose" id="choice"><span lang="de">Wie viel verdient die Maschine pro Stunde vor Stromkosten?</span><span lang="en">What does one hour of production earn before power costs?</span></p>
+   <div class="switch" role="group" aria-labelledby="choice"><button id="v80" type="button">€80</button><button id="v100" type="button">€100</button></div>
+   <div class="total" aria-live="polite">
+    <div><span lang="de">Mit Thinking bleiben nach 13 Wochen</span><span lang="en">Over 13 weeks, Thinking earns the factory</span></div>
+    <strong class="price-output" id="delta">€83.17 more</strong>
+    <p class="small"><span lang="de">Verglichen mit Standard, nach Strom- und Modellkosten.</span><span lang="en">Compared with Standard, after electricity and model fees.</span></p>
+   </div>
+  </div>
+  <figure class="panel">
+   <div class="machine" data-on="false">
+    <div class="line"><span class="time"><span lang="de">20. Juli · 05 Uhr UTC</span><span lang="en">July 20 · 05:00 UTC</span></span><b class="state" id="power">OFF</b></div>
+    <div aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 180" fill="none" stroke="#511929" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M7 170.5h54m12 .4h175m11-.3 71-.1M23 174h18m85 1h93m57-1h27" stroke-width="1.3"/>
+  <path d="M25 143h10v22h5v5H20v-5h5zm271 0h10v22h5v5h-20v-5h5z" fill="#dcbf92"/>
+  <path d="M35 162l21-19h10l-25 23m255-4-21-19h-10l26 23" fill="#94384b"/>
+  <path d="M104 153V44l13-17h115l11 17v101l-12 13-27-1V67h-72v87z" fill="#94384b"/>
+  <path d="M121 60l11-6v74l-11 5m103-74 13-5v70l-13 6" fill="#511929"/>
+  <path d="M87 154v-12l7-21V48l11-24q2-6 10-6h90q7 0 10 5l13 22v73l7 21v17h-32l-4-21V78q0-12-13-12h-48q-14 0-14 13v57l-6 18z" fill="#dcbf92"/>
+  <path d="M100 121V60l8 6v45l-4 10zm108 0V64l9-8v65z" fill="#94384b" stroke-width="1.5"/>
+  <path d="M99 129h17m91 0h17M90 151h140" stroke-width="2.9"/>
+  <path d="M97 148l5-5h130l7 4v14l-11 7H97z" fill="#94384b"/>
+  <path d="M96 148h133v17H96z" fill="#dcbf92"/>
+  <path d="M91 164h142l3 6H89z" fill="#94384b"/>
+  <path d="M107 154v5m6-5v5m6-5v5m86-5v5m6-5v5m6-5v5" stroke-width="1.8"/>
+  <path d="M138 148h46v16h-46z" fill="#94384b"/>
+  <path d="M144 153h35m-35 5h19" stroke="#dcbf92" stroke-width="1.4"/>
+  <path d="M85 34V22h15v32H84V43H73v-9z" fill="#94384b"/>
+  <path d="M56 31q0-6 6-6h24q7 0 7 11v9q0 10-7 10H61q-6 0-6-7z" fill="#dcbf92"/>
+  <path d="M62 25q-7 3-7 15t7 15m3-30q6 4 6 15t-6 15m13-24v18m6-18v18" stroke-width="1.7"/>
+  <path d="M55 34h-6v12h6m5-12v11m5-11v11" fill="#94384b" stroke-width="1.7"/>
+  <path d="M77 55v10q0 7 8 7h8m-23-17v13q0 11 13 11h10" stroke-width="1.8"/>
+  <path d="M94 42l10-17h112l7 19v13l-11 6H101l-7-8z" fill="#94384b"/>
+  <path d="M101 26l9-10h100l9 10z" fill="#dcbf92"/>
+  <path d="M96 21l10-10h104l12 10z" fill="#94384b"/>
+  <path d="M96 21h126v6H96z" fill="#dcbf92"/>
+  <path d="M120 16V9h6v7m62 0V9h6v7" fill="#f8f6ee"/>
+  <path d="M107 35h23m-23 6h21m-21 6h21m65-12h15m-15 6h17m-17 6h18" stroke="#dcbf92" stroke-width="1.9"/>
+  <path d="M100 56h31m58 0h15" stroke="#511929" stroke-width="2.3"/>
+  <path d="M133 26h54v36l-7 9h-41l-6-9z" fill="#dcbf92"/>
+  <path d="M141 66v10h37V66" fill="#94384b"/>
+  <path d="M131 71h57v7h-57z" fill="#dcbf92"/>
+  <path d="M135 82v28m51-28v28" stroke-width="3.3"/>
+  <path d="M129 80h9v7h-9zm53 0h9v7h-9z" fill="#94384b"/>
+  <path d="M129 110h9v5h-9zm53 0h9v5h-9z" fill="#dcbf92"/>
+  <circle cx="160" cy="45" r="20" fill="#94384b"/>
+  <circle cx="160" cy="45" r="15" fill="#dcbf92"/>
+  <path d="M153 41l7-4 7 4v8l-7 4-7-4z" fill="#f8f6ee"/>
+  <path d="M160 61v-4m-12-14h-1m26 0h-1" stroke-width="2.6"/>
+  <circle cx="239" cy="43" r="36" fill="#94384b"/>
+  <circle cx="232" cy="43" r="36" fill="#dcbf92"/>
+  <circle cx="232" cy="43" r="29" fill="#511929"/>
+  <path d="M228 14h8l-1 22 20-11 4 7-20 11 20 11-4 7-20-11 1 22h-8l1-22-20 11-4-7 20-11-20-11 4-7 20 11z" fill="#dcbf92" stroke-width="1.4"/>
+  <path d="M266 27l5 4m-3 6 6 4m-6 6 6 3m-9 6 5 3m-11 6 5 2" stroke-width="1.3"/>
+  <circle cx="232" cy="43" r="12" fill="#94384b"/>
+  <circle cx="232" cy="43" r="7" fill="#f5b91f"/>
+  <path d="M230 43h4M203 31q7-15 24-19" stroke="#f8f6ee" stroke-width="1.6"/>
+  <path d="M222 82h14l6 5v21l-5 5h-15z" fill="#94384b"/>
+  <path d="M217 86h19v27h-19z" fill="#dcbf92"/>
+  <path d="M222 108h9" stroke-width="1.5"/>
+  <path d="M90 87h12v17H90z" fill="#94384b"/>
+  <path d="M17 133l13-8h291q11 0 11 8l-10 11z" fill="#dcbf92"/>
+  <path d="M17 132h299q9 0 9 8t-9 8H17q-9 0-9-8t9-8z" fill="#94384b"/>
+  <path d="M18 132h298" stroke-width="2.9"/>
+  <path d="M38 131l8-5m25 5 8-5m23 5 8-5m24 5 8-5m27 5 8-5m26 5 8-5m21 5 8-5m26 5 8-5m24 5 8-5" stroke-width="1.3"/>
+  <g fill="#f8f6ee" stroke-width="1.6">
+    <circle cx="18" cy="140" r="5.6"/><circle cx="35" cy="140" r="5.6"/>
+    <circle cx="53" cy="140" r="5.6"/><circle cx="70" cy="140" r="5.6"/>
+    <circle cx="88" cy="140" r="5.6"/><circle cx="105" cy="140" r="5.6"/>
+    <circle cx="123" cy="140" r="5.6"/><circle cx="140" cy="140" r="5.6"/>
+    <circle cx="158" cy="140" r="5.6"/><circle cx="175" cy="140" r="5.6"/>
+    <circle cx="193" cy="140" r="5.6"/><circle cx="210" cy="140" r="5.6"/>
+    <circle cx="228" cy="140" r="5.6"/><circle cx="245" cy="140" r="5.6"/>
+    <circle cx="263" cy="140" r="5.6"/><circle cx="280" cy="140" r="5.6"/>
+    <circle cx="298" cy="140" r="5.6"/><circle cx="315" cy="140" r="5.6"/>
+  </g>
+  <path d="M18 140h.2m16.8 0h.2m17.8 0h.2m16.8 0h.2m17.8 0h.2m16.8 0h.2m17.8 0h.2m16.8 0h.2m17.8 0h.2m16.8 0h.2m17.8 0h.2m16.8 0h.2m17.8 0h.2m16.8 0h.2m17.8 0h.2m16.8 0h.2m17.8 0h.2m16.8 0h.2" stroke-width="3"/>
+  <path d="M23 114l9-6h27v16l-9 6H23zm46 0 9-6h27v16l-9 6H69z" fill="#f5b91f"/>
+  <path d="M23 114h27l9-6m-9 6v16m19-16h27l9-6m-9 6v16" stroke-width="1.7"/>
+  <path d="M28 119h10m36 0h10" stroke="#f8f6ee" stroke-width="1.7"/>
+  <path d="M289 123l8-6h25v7l-8 6h-25z" fill="#f5b91f"/>
+  <path d="M289 123h25l8-6m-8 6v6" stroke-width="1.5"/>
+  <g class="stopped" display="none">
+    <path d="M146 78h28v12h-28z" fill="#f8f6ee"/>
+    <path d="M166 78h8v12h-8z" fill="#94384b"/>
+    <path d="M128 88h64v10h-64z" fill="#dcbf92"/>
+    <path d="M137 98h46v5h-46z" fill="#511929"/>
+    <path d="M135 93h7m36 0h7" stroke-width="2.8"/>
+    <path d="M137 114l10-6h31v16l-10 6h-31z" fill="#f5b91f"/>
+    <path d="M137 114h31l10-6m-10 6v16" stroke-width="1.6"/>
+    <path d="M142 119h12" stroke="#f8f6ee" stroke-width="1.7"/>
+    <path d="M228 97l36-20" stroke-width="5"/>
+    <circle cx="265" cy="76" r="7.5" fill="#f5b91f"/>
+    <circle cx="227" cy="97" r="5.5" fill="#f8f6ee"/>
+    <circle cx="96" cy="95" r="3.8" fill="#f8f6ee"/>
+  </g>
+  <g class="running">
+    <path d="M141 123l9-6h32v7l-9 6h-32zm102 0 9-6h25v7l-9 6h-25z" fill="#f5b91f"/>
+    <path d="M141 123h32l9-6m-9 6v6m70-6h25l9-6m-9 6v6" stroke-width="1.5"/>
+    <path d="M146 78h28v30h-28z" fill="#f8f6ee"/>
+    <path d="M166 78h8v30h-8z" fill="#94384b"/>
+    <path d="M151 83v17" stroke="#dcbf92" stroke-width="3"/>
+    <path d="M128 106h64v10h-64z" fill="#dcbf92"/>
+    <path d="M137 116h46v6h-46z" fill="#511929"/>
+    <path d="M135 111h7m36 0h7" stroke-width="2.8"/>
+    <path d="M228 97l36 10" stroke-width="5"/>
+    <circle cx="265" cy="107" r="7.5" fill="#f5b91f"/>
+    <circle cx="227" cy="97" r="5.5" fill="#f8f6ee"/>
+    <circle cx="96" cy="95" r="3.8" fill="#f5b91f"/>
+    <path d="M280 38q3 13-4 25m11-19q0 7-2 12M211 6q-8 3-13 10" stroke-width="1.8"/>
+    <path d="M124 116l-6-5m5 10h-8m80-5 6-5m-5 10h7" stroke="#f5b91f" stroke-width="2.5"/>
+  </g>
+</svg></div>
+   </div>
+   <figcaption class="example">
+    <div class="press-note"><span lang="de">Geschätzte Stromkosten für diese Stunde</span><span lang="en">Forecast electricity cost for this hour</span></div>
+    <div class="line"><span>Standard</span><strong id="std"></strong></div>
+    <div class="line"><span>Thinking micro</span><strong id="think"></strong></div>
+    <div class="line"><span lang="de">Tatsächliche Stromkosten</span><span lang="en">Actual electricity cost</span><strong id="actual"></strong></div>
+    <p id="one" aria-live="polite"></p>
+   </figcaption>
+  </figure>
+ </section>
+ <div class="wrap disclose small"><span lang="de">Echte polnische Strompreise, erfundene Aufträge. Wir haben beide Prognosen für Deutschland und Luxemburg mit früheren Preisen aus Polen angepasst. Nur der Erlös pro Stunde ändert sich.</span><span lang="en">Real Polish prices, simulated orders. We adjusted both German–Luxembourg forecasts using past Polish prices. Only the value of an hour of production changes.</span></div>
+ <section class="wrap split" id="hours">
+  <div>
+   <div class="over"><span lang="de">Die Abrechnung</span><span lang="en">The bill</span></div>
+   <h2 id="changed"></h2>
+   <p id="agreement"></p>
+   <div class="bill">
+    <div class="account"><span lang="de">Andere Betriebszeiten</span><span lang="en">Change in operating profit</span><strong id="gross"></strong></div>
+    <div class="account"><span lang="de">Mehrkosten für Thinking</span><span lang="en">Extra model cost</span><strong id="fee"></strong></div>
+    <div class="account"><b><span lang="de">Unterm Strich</span><span lang="en">Net change</span></b><strong id="net"></strong></div>
+   </div>
+  </div>
+  <figure>
+   <div class="line axis"><span class="gain"><span lang="de">↑ Thinking bringt mehr</span><span lang="en">↑ Thinking earns more</span></span><span>+30 €</span></div>
+   <div id="bars" class="bars"></div>
+   <div class="line axis"><span class="loss"><span lang="de">↓ Standard bringt mehr</span><span lang="en">↓ Standard earns more</span></span><span>−30 €</span></div>
+   <figcaption class="small" style="margin-top:13px"><span lang="de">Jeder Balken steht für eine Stunde mit unterschiedlicher Entscheidung. Die Stunden stehen in zeitlicher Reihenfolge. Zum Nachrechnen einen Balken wählen.</span><span lang="en">Each bar shows one hour when the modes disagreed, in time order. Choose a bar to check the arithmetic.</span></figcaption>
+   <div class="walk"><button id="prev" type="button">←</button><b id="when"></b><button id="next" type="button">→</button></div>
+   <p id="why" aria-live="polite"></p>
+  </figure>
+ </section>
+ <section class="buyer">
+  <div class="wrap split">
+   <div>
+    <div class="over"><span lang="de">Acht Strommärkte · acht Aufträge je Markt</span><span lang="en">Eight markets · eight contracts each</span></div>
+    <h2><span lang="de">In jedem Markt wechselt der Sieger.</span><span lang="en">The winner changes in every market.</span></h2>
+    <p><span lang="de">In Polen gewinnt Thinking fünfmal und Standard dreimal. Wer für ganz Polen Thinking empfiehlt, liegt also dreimal falsch. Selbst die beste einheitliche Empfehlung je Markt trifft höchstens <b>44 von 64</b> Entscheidungen richtig.</span><span lang="en">In Poland, Thinking wins five times and Standard wins three. Recommend Thinking for all of Poland and you get three calls wrong. Even with hindsight, choosing one mode per market gets at most <b>44 of 64</b> decisions right.</span></p>
+    <p><span lang="de">Die fehlende Frage lautet „Was bringt die Maschine ein, wenn sie läuft?“</span><span lang="en">Ask the operator how much an hour of production is worth.</span></p>
+   </div>
+   <figure>
+    <figcaption class="key"><span lang="de">T = Thinking bringt mehr &nbsp; · &nbsp; S = Standard bringt mehr</span><span lang="en">T = Thinking earns more &nbsp; · &nbsp; S = Standard earns more</span></figcaption>
+    <div id="grid" class="matrix"></div>
+    <p class="small"><span lang="de">Oben steht der Erlös pro Stunde in Euro. Jede Zeile verwendet dieselben Vorhersagen für alle acht Aufträge. Die Umrandung zeigt deine Auswahl in Polen.</span><span lang="en">Columns show earnings per hour in euros before electricity. Each row uses one pair of forecasts for all eight contracts. The outline marks your choice in Poland.</span></p>
+   </figure>
+  </div>
+ </section>
+ <section class="wrap prose">
+  <div class="split">
+   <div><div class="over"><span lang="de">Vor dem nächsten Aufruf</span><span lang="en">Before the next call</span></div>
+    <h2><span lang="de">Was würde ich anders entscheiden?</span><span lang="en">What would you actually do differently?</span></h2>
+   </div>
+   <div>
+    <p><span lang="de">Nimm vergangene Aufträge. Vergleiche zuerst Standard mit einem einfachen Plan nach Uhrzeit. Prüfe dann, wann Thinking die Maschine anders geschaltet hätte. Deckt der zusätzliche Gewinn auch die Kosten für Training und Wartezeit?</span><span lang="en">Replay past orders. Compare Standard with a simple schedule by time of day first. Then mark the hours when Thinking would have switched the machine on or off. Would the extra profit cover training and waiting time?</span></p>
+    <p><span lang="de"><b>Unsere eigene Kaufregel scheiterte.</b> Sie kannte den Erlös und die Ergebnisse aus zwölf Wochen im Frühjahr. Von 19 Käufen lohnten sich sieben. Über alle 64 Aufträge brachte die Regel im Mittel 18,69 € weniger als durchgehend Standard.</span><span lang="en"><b>Our own buying rule failed.</b> It knew the value of production and had twelve weeks of history. Only seven of its 19 purchases paid off. Across all 64 contracts it earned €18.69 less on average than always using Standard.</span></p>
+    <p id="after-pilot"></p>
+   </div>
+  </div>
+  <div class="split check">
+   <div><div class="over"><span lang="de">Gegenprobe · vier weitere Preisreihen</span><span lang="en">A separate check · four other price series</span></div>
+    <h2><span lang="de">Wann lohnt sich sogar der einfachste Plan?</span><span lang="en">Could a clock do the job?</span></h2></div>
+   <div>
+    <p><span lang="de">Wir haben die vier Modellvarianten auch direkt mit Preisen des jeweiligen Marktes trainiert. Ein einfacher Plan nutzt nur den früheren Durchschnittspreis jeder Tagesstunde. In <b>28 von 32 Fällen</b> brachte er nach Kosten mehr als alle vier Varianten. In 18 Fällen schalteten alle fünf genau gleich. Dann sparte der Plan die Modellkosten.</span><span lang="en">We also trained four modes directly on each market’s own prices. A simple schedule used only the past average price for each hour of the day. It earned more after fees than all four modes in <b>28 of 32 cases</b>. In 18 cases all five made exactly the same decisions. The schedule saved the model bill.</span></p>
+    <p><span lang="de">Thinking schlug Standard sechsmal. Wir haben danach auch geprüft, ob es besser gewesen wäre, die Maschine immer laufen zu lassen oder gar nicht einzuschalten. Nur bei einem Auftrag schlug Thinking alle Alternativen. In Frankreich bei 60 € pro Stunde brachte micro <b>174,77 € mehr</b> als Standard.</span><span lang="en">Thinking beat Standard six times. We then checked the simple schedule, running every hour and staying off. Thinking beat all those alternatives just once. At €60 an hour in France, micro earned <b>€174.77 more</b> than Standard.</span></p>
+    <p class="small"><span lang="de">Diesen Fall haben wir erst im Rückblick erkannt.</span><span lang="en">We identified that case in hindsight.</span> <a href="../shift/data/native.csv" download><span lang="de">Alle 32 Fälle</span><span lang="en">All 32 cases</span> ↓</a></p>
+   </div>
+  </div>
+  <details>
+   <summary><span lang="de">Woher kommen die Preise, und wie sicher ist das Ergebnis?</span><span lang="en">Where did the prices come from, and how certain is the result?</span></summary>
+   <div class="story">
+   <p><span lang="de">Wir haben frühere TabPFN-4-Prognosen für Deutschland/Luxemburg und Ostdänemark verwendet. Für beide Varianten haben wir aus zwölf Wochen gelernt, wie die Preise im Zielmarkt zu jeder Tagesstunde vom Referenzmarkt abwichen. Die Maschine verbraucht eine Megawattstunde pro Betriebsstunde und darf stündlich anhalten. Die Erlöse sind Annahmen.</span><span lang="en">We reused our own TabPFN-4 forecasts for Germany/Luxembourg and eastern Denmark. Twelve weeks of local prices taught us how to adjust both forecasts for each market and hour of the day. The machine uses one megawatt-hour each hour it runs. It can stop every hour. Production values are assumptions.</span></p>
+   <p><span lang="de">Die Sommerpreise dieser acht Märkte hatten wir vor der Entscheidung noch nicht ausgewertet. Die früheren Prognosen kannten wir. Es gab keinen neuen Modellaufruf in diesen acht Märkten. Die 64 Fälle teilen dieselben Wochen. Daraus folgt keine Vorhersage für den nächsten Sommer.</span><span lang="en">We recorded the choices before scoring the eight markets’ summer prices. We had already seen the reference forecasts. There were no new model calls on the eight local markets. All 64 cases share the same weeks. They cannot tell us what will happen next summer.</span></p>
+   <p><span lang="de">Die erste Rechnung vergleicht den direkten Kauf beider Varianten. Jede bezahlt einmal Training und 13 Wochenprognosen. Der Vorversuch der Kaufregel kostet zusätzlich Geld. Wir setzen je 10 € pro Million Tokens und pro Stunde Wartezeit an. Die Gebühren sind Beispielpreise.</span><span lang="en">The first comparison buys either mode directly. Each pays for training once and 13 weekly forecasts. The buying rule also pays for its pilot. We assumed €10 per million tokens and €10 per hour of waiting. These are illustrative fees.</span></p>
+   </div>
+  </details>
+  <div class="links" style="margin-top:22px"><a href="Jury.html"><span lang="de">Alle Rechnungen prüfen</span><span lang="en">Check every contract</span> ↗</a><a href="../shift/data/contracts.csv" download>CSV ↓</a><a href="../shift/README.md"><span lang="de">Methode und Quellen</span><span lang="en">Methods and sources</span> ↗</a><a href="tradeoff.svg">Standard · micro · mini · medium ↗</a></div>
+ </section>
+</main>
+<footer class="wrap"><b>SHIFT &nbsp; / &nbsp; TabPFN-4</b><span lang="de">Beispiel Polen · 30. Juni bis 28. September 2025 · 2.184 Stunden</span><span lang="en">Poland example · June 30 – September 28, 2025 · 2,184 hours</span>
+<small>ENTSO-E Transparency Platform · Bundesnetzagentur | SMARD.de via Energy-Charts (CC BY 4.0) · <a href="../shift/README.md#sources-and-scope-of-reproduction"><span lang="de">Quellen und Berechnung</span><span lang="en">Sources and calculations</span></a></small></footer>
+<noscript>In Poland, Thinking earned €83.17 more at €80 per hour and €136.12 less at €100 per hour. Open <a href="../shift/data/contracts.csv">contracts.csv</a> to check every outcome.</noscript>
+<script type="application/json" id="data">{"cases":{"80":{"events":[{"date":"2025-07-02T07:00Z","s":80.56993924606626,"t":79.8027844865866,"price":90.28,"gain":-10.280000000000001},{"date":"2025-07-05T05:00Z","s":80.75822835996922,"t":77.51687884910655,"price":102.12,"gain":-22.120000000000005},{"date":"2025-07-11T07:00Z","s":79.06552734004947,"t":80.11514864271085,"price":92.35,"gain":12.349999999999994},{"date":"2025-07-15T07:00Z","s":80.98149927959435,"t":79.30761703894018,"price":90.27,"gain":-10.269999999999996},{"date":"2025-07-16T07:00Z","s":79.81593566930431,"t":80.30531397608164,"price":103.22,"gain":23.22},{"date":"2025-07-18T07:00Z","s":78.91168175764636,"t":80.27946905376504,"price":97.8,"gain":17.799999999999997},{"date":"2025-07-20T05:00Z","s":79.18606180391626,"t":84.64266125099269,"price":107.65,"gain":27.650000000000006},{"date":"2025-07-24T14:00Z","s":77.91162529298816,"t":81.24335322062078,"price":83.76,"gain":3.760000000000005},{"date":"2025-07-30T14:00Z","s":81.03040119687688,"t":79.20086718821406,"price":59.58,"gain":20.42},{"date":"2025-08-01T14:00Z","s":79.84250441639546,"t":82.75600184122521,"price":83.98,"gain":3.980000000000004},{"date":"2025-08-02T06:00Z","s":77.76690622045555,"t":86.57245710283475,"price":105.12,"gain":25.120000000000005},{"date":"2025-08-08T14:00Z","s":79.27118015701018,"t":82.96848119176789,"price":84.83,"gain":4.829999999999998},{"date":"2025-08-11T14:00Z","s":82.14908053177646,"t":79.18993354813853,"price":70.84,"gain":9.159999999999997},{"date":"2025-08-13T14:00Z","s":80.45674784609677,"t":78.9193629613522,"price":85.48,"gain":-5.480000000000004},{"date":"2025-08-17T06:00Z","s":73.19925419444266,"t":81.31279043809727,"price":75.09,"gain":-4.909999999999997},{"date":"2025-08-22T07:00Z","s":82.0272662679184,"t":79.54614281489228,"price":91.91,"gain":-11.909999999999997},{"date":"2025-08-25T14:00Z","s":82.60233221945897,"t":79.64513321923808,"price":70.75,"gain":9.25},{"date":"2025-09-01T13:00Z","s":80.37811187516436,"t":79.00982907436948,"price":76.29,"gain":3.7099999999999937},{"date":"2025-09-03T13:00Z","s":77.68783059002926,"t":82.13446311516279,"price":100.72,"gain":20.72},{"date":"2025-09-04T13:00Z","s":76.93869082244754,"t":86.34216261068808,"price":83.67,"gain":3.6700000000000017},{"date":"2025-09-07T06:00Z","s":76.45414818166692,"t":80.29254840424068,"price":85.6,"gain":5.599999999999994},{"date":"2025-09-08T13:00Z","s":80.0968167638974,"t":79.4532524729991,"price":96.2,"gain":-16.200000000000003},{"date":"2025-09-28T05:00Z","s":82.03817298788755,"t":79.78863926565812,"price":105.2,"gain":-25.200000000000003}],"fee":1.703176536111111,"net":83.16682346388916,"gross":84.86999999999999,"paid":79.97966774166707},"100":{"events":[{"date":"2025-07-02T22:00Z","s":100.54810689144426,"t":99.28807435423283,"price":118.51,"gain":-18.510000000000005},{"date":"2025-07-05T21:00Z","s":100.04039694996384,"t":99.010777131188,"price":107.79,"gain":-7.790000000000006},{"date":"2025-07-06T21:00Z","s":100.90373657359551,"t":99.90737972513085,"price":110.78,"gain":-10.780000000000001},{"date":"2025-07-10T22:00Z","s":100.3400794014002,"t":99.7121461061762,"price":101.31,"gain":-1.3100000000000023},{"date":"2025-07-14T22:00Z","s":100.15322461377835,"t":99.84521216778472,"price":113.59,"gain":-13.590000000000003},{"date":"2025-07-17T22:00Z","s":100.68007981031707,"t":99.81192529679676,"price":111.05,"gain":-11.049999999999997},{"date":"2025-07-20T22:00Z","s":99.95135505917958,"t":100.94520640151322,"price":105.44,"gain":5.439999999999998},{"date":"2025-07-26T22:00Z","s":99.84368902475093,"t":100.25571292329317,"price":102.71,"gain":2.7099999999999937},{"date":"2025-08-02T22:00Z","s":99.2203311212136,"t":100.71273927382182,"price":87.9,"gain":-12.099999999999994},{"date":"2025-08-03T04:00Z","s":99.13390718737337,"t":102.22912149352373,"price":75.99,"gain":-24.010000000000005},{"date":"2025-08-03T22:00Z","s":99.16040317625922,"t":101.03355300324725,"price":82.54,"gain":-17.459999999999994},{"date":"2025-08-04T07:00Z","s":98.90702895008309,"t":101.3034895091527,"price":102.96,"gain":2.9599999999999937},{"date":"2025-08-07T03:00Z","s":99.32158200127918,"t":100.30895757408062,"price":95.38,"gain":-4.6200000000000045},{"date":"2025-08-09T04:00Z","s":99.37485235164807,"t":100.7509095582841,"price":99.73,"gain":-0.269999999999996},{"date":"2025-08-10T21:00Z","s":99.83759965017776,"t":100.53581678994834,"price":99.19,"gain":-0.8100000000000023},{"date":"2025-08-16T03:00Z","s":99.02269782451474,"t":100.00295490334153,"price":87.46,"gain":-12.540000000000006},{"date":"2025-08-17T04:00Z","s":99.96835917819473,"t":102.90158399325514,"price":88.93,"gain":-11.069999999999993},{"date":"2025-08-20T03:00Z","s":100.34587201575445,"t":99.52509441160845,"price":98.84,"gain":1.1599999999999966},{"date":"2025-08-26T22:00Z","s":100.14895682142878,"t":99.63673320302637,"price":103.1,"gain":-3.0999999999999943},{"date":"2025-08-27T03:00Z","s":100.12249726718503,"t":99.5610252065529,"price":98.53,"gain":1.4699999999999989},{"date":"2025-08-29T03:00Z","s":99.71743581091519,"t":100.38063783501543,"price":94.52,"gain":-5.480000000000004},{"date":"2025-08-30T21:00Z","s":99.98691968817906,"t":101.11530799116511,"price":94.83,"gain":-5.170000000000002},{"date":"2025-08-31T04:00Z","s":99.60472708121335,"t":102.1664914331368,"price":103.38,"gain":3.3799999999999955},{"date":"2025-09-03T07:00Z","s":97.77551303962446,"t":101.3162797161428,"price":100.25,"gain":0.25},{"date":"2025-09-04T07:00Z","s":97.25303987262357,"t":100.08115061463774,"price":85.33,"gain":-14.670000000000002},{"date":"2025-09-05T22:00Z","s":99.84860485861378,"t":100.48070390658317,"price":101.53,"gain":1.5300000000000011},{"date":"2025-09-07T21:00Z","s":99.37711920872138,"t":100.60110366330187,"price":104.96,"gain":4.959999999999994},{"date":"2025-09-10T21:00Z","s":100.76143108979726,"t":99.76112185622421,"price":104.43,"gain":-4.430000000000007},{"date":"2025-09-13T05:00Z","s":99.52653922392514,"t":101.05170851886234,"price":103.29,"gain":3.2900000000000063},{"date":"2025-09-15T07:00Z","s":102.22381621775791,"t":99.76856412435174,"price":108.65,"gain":-8.650000000000006},{"date":"2025-09-16T21:00Z","s":100.08694683888083,"t":99.39776303864424,"price":74.16,"gain":25.840000000000003}],"fee":1.703176536111111,"net":-136.1231765361117,"gross":-134.42000000000004,"paid":-139.3103322583338}},"table":{"PL":[5.746823,184.256823,263.876823,51.996823,83.166823,-136.123177,-117.533177,-50.523177],"FR":[-54.923177,-155.313177,-267.293177,-32.773177,15.356823,-1.703177,-1.703177,-1.703177],"ES":[-1.703177,-77.703177,-266.793177,153.826823,-109.373177,-27.863177,-1.703177,-1.703177],"IT_NORD":[-1.703177,-1.703177,-1.703177,-15.173177,59.626823,-45.803177,-74.633177,24.796823],"EE":[5.310393,-302.739607,194.920393,61.290393,-134.769607,210.800393,89.410393,-74.119607],"FI":[32.750393,-311.119607,199.790393,-231.389607,-277.389607,-1.739607,-1.739607,-1.739607],"LT":[250.090393,-140.399607,52.350393,192.820393,-127.249607,-205.419607,-338.059607,37.540393],"LV":[250.980393,-86.359607,-14.959607,66.110393,-44.089607,219.100393,-81.769607,160.140393]},"example":{"date":"2025-07-20T05:00Z","s":79.18606180391626,"t":84.64266125099269,"price":107.65,"gain":27.650000000000006}}</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),put=(id,str)=>el(id).textContent=str;
+const study=JSON.parse(el("data").textContent),vals=[0,20,40,60,80,100,120,150];
+const countries=[["Polen","Poland"],["Frankreich","France"],["Spanien","Spain"],["Norditalien","N. Italy"],["Estland","Estonia"],["Finnland","Finland"],["Litauen","Lithuania"],["Lettland","Latvia"]];
+let german=false,value=80,ix=0;
+const words=(de,en)=>german?de:en;
+const money=(n,d=2)=>new Intl.NumberFormat(words("de-DE","en-IE"),{style:"currency",currency:"EUR",minimumFractionDigits:d,maximumFractionDigits:d}).format(n).replaceAll("\u00a0"," ").replace("-","−");
+const signed=n=>(n>0?"+":"")+money(n);
+const stamp=e=>new Intl.DateTimeFormat(words("de-DE","en-GB"),{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:"UTC"}).format(new Date(e.date))+" UTC";
+const order=n=>n<value?words("an","run"):words("aus","stop");
+const nice=n=>money(n,Math.round(n*100)===value*100?3:2);
+function paintHour(){
+ const events=study.cases[value].events,e=events[ix];
+ Array.from(el("bars").children).forEach((b,i)=>b.setAttribute("aria-pressed",i===ix));
+ put("when",(ix+1)+" / "+events.length+" · "+stamp(e));
+ for(const [id,title,disabled] of [["prev",words("Vorige Stunde","Previous hour"),ix===0],["next",words("Nächste Stunde","Next hour"),ix===events.length-1]]){
+  el(id).disabled=disabled;el(id).setAttribute("aria-label",title);
+ }
+ const run=e.s<value?"Standard":"Thinking",profit=value-e.price;
+ put("why",words("Standard schätzte "+nice(e.s)+", Thinking "+nice(e.t)+". Nur mit "+run+" wäre die Maschine gelaufen. Der Strom kostete "+money(e.price)+". Das ergibt "+money(Math.abs(profit))+(profit<0?" Verlust.":" Gewinn."),
+ "Standard estimated "+nice(e.s)+" and Thinking "+nice(e.t)+". Only "+run+" would run the machine. Power cost "+money(e.price)+", for a "+money(Math.abs(profit))+(profit<0?" loss.":" profit.")));
+}
+function grid(){
+ const root=el("grid");root.replaceChildren();root.setAttribute("role","table");
+ root.setAttribute("aria-label",words("Besserer Modus je Markt und Erlös","Better mode by market and production value"));
+ function row(){
+  const box=document.createElement("div");box.setAttribute("role","row");box.style.display="contents";root.append(box);return box;
+ }
+ function label(container,content,cls,role){
+  const node=document.createElement(role==="cell"?"b":"span");
+  node.textContent=content;node.className=cls;node.setAttribute("role",role);container.append(node);return node;
+ }
+ const header=row();label(header,"€","", "columnheader");for(const v of vals)label(header,v,"v","columnheader");
+ Object.entries(study.table).forEach(([key,ds],i)=>{
+  const r=row();label(r,words(...countries[i]),"","rowheader");
+  ds.forEach((d,j)=>{
+   const cls=(d>0?"t":"s")+(key==="PL"&&vals[j]===value?" picked":"");
+   const b=label(r,d>0?"T":"S",cls,"cell");
+   b.title=words(...countries[i])+" · "+money(vals[j],0)+" · Thinking "+signed(d);
+   b.setAttribute("aria-label",b.title);
+  });
+ });
+}
+function render(){
+ document.documentElement.lang=german?"de":"en";
+ const c=study.cases[value],e=study.example,on=e.t<value,n=c.events.length,positive=c.net>0;
+ for(const [id,pressed] of [["en",!german],["de",german],["v80",value===80],["v100",value===100]])el(id).setAttribute("aria-pressed",pressed);
+ put("v80",money(80,0));put("v100",money(100,0));
+ put("delta",money(Math.abs(c.net))+(positive?words(" mehr"," more"):words(" weniger"," less")));
+ el("delta").className="price-output "+(positive?"gain":"loss");
+ document.querySelector(".machine").dataset.on=on;
+ put("power","Thinking · "+order(e.t));put("std",money(e.s)+" → "+order(e.s));
+ put("think",money(e.t)+" → "+order(e.t));put("actual",money(e.price));
+ const loss=money(e.price-value);
+ put("after-pilot",words("Die Rechnung oben vergleicht den direkten Kauf. Bezahlt die Fabrik in Polen auch den Vorversuch, bleiben bei "+money(value,0)+" pro Stunde "+money(Math.abs(c.paid))+(c.paid>0?" mehr":" weniger")+" als mit Standard.",
+ "The comparison above buys each mode directly. If the Polish factory also pays for the pilot, the difference at "+money(value,0)+" per hour becomes "+signed(c.paid)+" compared with Standard."));
+ put("one",on?words("Beide würden einschalten und je "+loss+" verlieren. Der Unterschied über 13 Wochen entsteht in anderen Stunden und durch die Modellkosten.",
+ "Both would run the machine and lose "+loss+". The 13-week difference comes from other hours and the model fees."):
+ words("Standard würde einschalten. Thinking lässt die Maschine aus und verhindert in dieser Stunde "+loss+" Verlust.",
+ "Standard would run the machine. Thinking leaves it off and avoids a "+loss+" loss this hour."));
+ put("changed",words("Nur "+n+" Stunden entscheiden den Vergleich.","Only "+n+" hours make a difference."));
+ const k=c.events.filter(x=>x.gain>0).length;
+ put("agreement",words("In "+(2184-n).toLocaleString("de-DE")+" von 2.184 Stunden treffen beide dieselbe Entscheidung. Von den übrigen "+n+" gewinnt Thinking "+k+" und Standard "+(n-k)+".",
+ "The two modes agree in "+(2184-n).toLocaleString("en-GB")+" of 2,184 hours. Of the remaining "+n+", Thinking wins "+k+" and Standard wins "+(n-k)+"."));
+ put("gross",signed(c.gross));put("fee",money(-c.fee));put("net",signed(c.net));
+ const bars=el("bars");bars.replaceChildren();
+ c.events.forEach((item,index)=>{
+  const b=document.createElement("button"),mark=document.createElement("i");
+  b.className=item.gain>0?"gain":"loss";b.type="button";
+  b.title=stamp(item)+" · Thinking "+signed(item.gain);b.setAttribute("aria-label",b.title);
+  mark.style.height=(50*Math.abs(item.gain)/30)+"%";b.append(mark);
+  b.addEventListener("click",()=>{ix=index;paintHour()});bars.append(b);
+ });
+ grid();paintHour();
+}
+function select(v,l){
+ if(v!==value)ix=0;
+ value=v;german=l;
+ const hash="#"+(l?"de":"en")+"-"+v;
+ if(location.hash!==hash)location.hash=hash;
+ render();
+}
+function restore(){
+ const m=/^#(en|de)-(80|100)$/.exec(location.hash);
+ const choice=m?Number(m[2]):80;
+ if(value!==choice)ix=0;
+ german=m?m[1]==="de":document.documentElement.dataset.start==="de";value=choice;render();
+}
+el("prev").onclick=()=>{ix--;paintHour()};
+el("next").onclick=()=>{ix++;paintHour()};
+el("v80").onclick=()=>select(80,german);el("v100").onclick=()=>select(100,german);
+el("de").onclick=()=>select(value,true);el("en").onclick=()=>select(value,false);
+window.addEventListener("hashchange",restore);restore();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+[project]
+name = "shift-tabpfn"
+version = "1.0.0"
+description = "Reprice paired TabPFN-4 forecasts and audit the cost of Thinking."
+requires-python = ">=3.13"
+readme = "README.md"
+license = "Apache-2.0"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/R-a3muni/shift-tabpfn"

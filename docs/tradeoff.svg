@@ -1,0 +1,396 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1590" width="1440" height="1590" role="img">
+  <title>TabPFN-4 forecast error versus total time in four electricity markets</title>
+  <desc>Standard was fastest in all four markets. Thinking reduced root mean squared error in France, Nord Pool and PJM ComEd and increased it in Belgium.</desc>
+  <rect width="1440" height="1590" fill="#f8f6ee" />
+  <g transform="translate(44 30) scale(.147)">
+    <path d="M71 0H232Q242 0 242 10V53Q242 62 233 62H86C73 62 73 81 86 81H170C215 81 245 110 245 152S214 224 171 224H9Q0 224 0 215V169Q0 160 9 160H158C171 160 171 141 158 141H71C27 141 0 111 0 70Q0 6 71 0Z" fill="#511929" />
+    <rect x="257" width="77" height="224" rx="4" fill="#511929" />
+    <rect x="420" width="78" height="224" rx="4" fill="#511929" />
+    <rect x="515" width="78" height="224" rx="4" fill="#511929" />
+    <path d="M615 0H812Q816 0 816 4V56Q816 60 812 60H688V87H797V146H688V220Q688 224 684 224H615Q610 224 610 220V4Q610 0 615 0Z" fill="#511929" />
+    <path d="M831 0H1040Q1044 0 1044 4V56Q1044 60 1040 60H975V220Q975 224 971 224H900Q896 224 896 220V60H831Q827 60 827 56V4Q827 0 831 0Z" fill="#511929" />
+    <path fill="#EDAE12" d="M257 108H354L374 65H498V110H402L382 153H257Z" />
+  </g>
+  <text x="1396" y="55" font-size="21" font-weight="700" text-anchor="end" letter-spacing="1.6" fill="#511929" font-family="Segoe UI, Arial, sans-serif">TABPFN-4     /     DIRECT MARKET FORECASTS</text>
+  <text x="44" y="120" font-size="47" font-weight="700" text-anchor="start" letter-spacing="-1.05" fill="#511929" font-family="Georgia, serif">Thinking cut forecast error in three of four markets.</text>
+  <text x="44" y="163" font-size="23" font-weight="400" text-anchor="start" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">Lower means less error. Farther left means less time. Error scales vary by market. All time axes span 300 seconds.</text>
+  <rect x="44" y="184" width="26" height="20" fill="#fbe8ae" stroke="#F5B91F" stroke-width="2" />
+  <text x="84" y="202" font-size="23" font-weight="400" text-anchor="start" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">Gold rows mark the Pareto frontier. No faster mode matched or beat that error in the same market.</text>
+  <g transform="translate(0 229)">
+    <title>France · standard, medium on the time and error frontier</title>
+    <line x1="44" y1="0" x2="1396" y2="0" stroke="#511929" stroke-width="2" />
+    <text x="44" y="39" font-size="32" font-weight="700" text-anchor="start" letter-spacing="0" fill="#511929" font-family="Georgia, serif">France</text>
+    <text x="557" y="37" font-size="20" font-weight="600" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">2016   /   RMSE in EUR per MWh</text>
+    <line x1="128" y1="229.0" x2="557" y2="229.0" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="115" y="236.0" font-size="20" font-weight="400" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">37.010</text>
+    <line x1="128" y1="148.5" x2="557" y2="148.5" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="115" y="155.5" font-size="20" font-weight="400" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">37.045</text>
+    <line x1="128" y1="68.0" x2="557" y2="68.0" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="115" y="75.0" font-size="20" font-weight="400" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">37.080</text>
+    <line x1="128.0" y1="68" x2="128.0" y2="229" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="128.0" y="256" font-size="20" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">0 s</text>
+    <line x1="271.0" y1="68" x2="271.0" y2="229" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="271.0" y="256" font-size="20" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">100 s</text>
+    <line x1="414.0" y1="68" x2="414.0" y2="229" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="414.0" y="256" font-size="20" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">200 s</text>
+    <line x1="557.0" y1="68" x2="557.0" y2="229" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="557.0" y="256" font-size="20" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">300 s</text>
+    <line x1="128" y1="229" x2="557" y2="229" stroke="#554e48" stroke-width="1.6" />
+    <line x1="128" y1="68" x2="128" y2="229" stroke="#554e48" stroke-width="1.6" />
+    <g transform="translate(401.3908 192.9810)">
+      <path d="M-17 0L0 -17 17 0 0 17Z" fill="none" stroke="#511929" stroke-width="3" stroke-linejoin="round" />
+    </g>
+    <g transform="translate(436.9386 192.6975)">
+      <rect x="-9" y="-9" width="18" height="18" fill="none" stroke="#a33715" stroke-width="3" />
+    </g>
+    <g transform="translate(158.4126 109.9757)">
+      <circle r="9" fill="#F5B91F" stroke="#291f1b" stroke-width="3" />
+    </g>
+    <g transform="translate(532.1503 192.5093)">
+      <circle r="5.8" fill="#4d5a1f" stroke="white" stroke-width="1" />
+    </g>
+    <text x="44" y="294" font-size="21" font-weight="650" text-anchor="start" letter-spacing="0" fill="#4d5a1f" font-family="Segoe UI, Arial, sans-serif">Micro error was 0.10% below Standard.</text>
+    <text x="622" y="39" font-size="20" font-weight="700" text-anchor="start" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Mode</text>
+    <text x="893" y="39" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">RMSE</text>
+    <text x="987" y="39" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Fit (s)</text>
+    <text x="1097" y="39" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Predict (s)</text>
+    <text x="1200" y="39" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Total (s)</text>
+    <text x="1310" y="39" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Tokens</text>
+    <text x="1383" y="39" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Fee</text>
+    <rect x="612" y="55" width="784" height="48" fill="#fbe8ae" />
+    <rect x="612" y="55" width="6" height="48" fill="#F5B91F" />
+    <line x1="612" y1="55" x2="1396" y2="55" stroke="#d6cdb9" stroke-width="1.5" />
+    <g transform="translate(640.0000 79.0000)">
+      <circle r="9" fill="#F5B91F" stroke="#291f1b" stroke-width="3" />
+    </g>
+    <text x="668" y="87" font-size="22" font-weight="650" text-anchor="start" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">Standard</text>
+    <text x="893" y="87" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">37.061750</text>
+    <text x="987" y="87" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">3.44</text>
+    <text x="1097" y="87" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">17.83</text>
+    <text x="1200" y="87" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">21.27</text>
+    <text x="1310" y="87" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">156,000</text>
+    <text x="1383" y="87" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">1.62</text>
+    <line x1="612" y1="103" x2="1396" y2="103" stroke="#d6cdb9" stroke-width="1.5" />
+    <g transform="translate(640.0000 127.0000)">
+      <circle r="5.8" fill="#4d5a1f" stroke="white" stroke-width="1" />
+    </g>
+    <text x="668" y="135" font-size="22" font-weight="650" text-anchor="start" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">micro</text>
+    <text x="893" y="135" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">37.025866</text>
+    <text x="987" y="135" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">134.18</text>
+    <text x="1097" y="135" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">148.44</text>
+    <text x="1200" y="135" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">282.62</text>
+    <text x="1310" y="135" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">243,142</text>
+    <text x="1383" y="135" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">3.22</text>
+    <line x1="612" y1="151" x2="1396" y2="151" stroke="#d6cdb9" stroke-width="1.5" />
+    <g transform="translate(640.0000 175.0000)">
+      <rect x="-9" y="-9" width="18" height="18" fill="none" stroke="#a33715" stroke-width="3" />
+    </g>
+    <text x="668" y="183" font-size="22" font-weight="650" text-anchor="start" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">mini</text>
+    <text x="893" y="183" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">37.025784</text>
+    <text x="987" y="183" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">133.87</text>
+    <text x="1097" y="183" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">82.17</text>
+    <text x="1200" y="183" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">216.04</text>
+    <text x="1310" y="183" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">240,580</text>
+    <text x="1383" y="183" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">3.01</text>
+    <rect x="612" y="199" width="784" height="48" fill="#fbe8ae" />
+    <rect x="612" y="199" width="6" height="48" fill="#F5B91F" />
+    <line x1="612" y1="199" x2="1396" y2="199" stroke="#d6cdb9" stroke-width="1.5" />
+    <g transform="translate(640.0000 223.0000)">
+      <path d="M-17 0L0 -17 17 0 0 17Z" fill="none" stroke="#511929" stroke-width="3" stroke-linejoin="round" />
+    </g>
+    <text x="668" y="231" font-size="22" font-weight="650" text-anchor="start" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">medium</text>
+    <text x="893" y="231" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">37.025660</text>
+    <text x="987" y="231" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">104.17</text>
+    <text x="1097" y="231" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">87.01</text>
+    <text x="1200" y="231" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">191.18</text>
+    <text x="1310" y="231" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">227,165</text>
+    <text x="1383" y="231" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">2.80</text>
+    <line x1="612" y1="247" x2="1396" y2="247" stroke="#d6cdb9" stroke-width="1.5" />
+    <text x="612" y="294" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">Medium took 91.44 s less than micro. Their errors differ by only 0.000205.</text>
+  </g>
+  <g transform="translate(0 552)">
+    <title>Nord Pool · standard, micro, mini on the time and error frontier</title>
+    <line x1="44" y1="0" x2="1396" y2="0" stroke="#511929" stroke-width="2" />
+    <text x="44" y="39" font-size="32" font-weight="700" text-anchor="start" letter-spacing="0" fill="#511929" font-family="Georgia, serif">Nord Pool</text>
+    <text x="557" y="37" font-size="20" font-weight="600" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">2018   /   RMSE in EUR per MWh</text>
+    <line x1="128" y1="229.0" x2="557" y2="229.0" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="115" y="236.0" font-size="20" font-weight="400" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">10.960</text>
+    <line x1="128" y1="148.5" x2="557" y2="148.5" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="115" y="155.5" font-size="20" font-weight="400" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">11.300</text>
+    <line x1="128" y1="68.0" x2="557" y2="68.0" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="115" y="75.0" font-size="20" font-weight="400" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">11.640</text>
+    <line x1="128.0" y1="68" x2="128.0" y2="229" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="128.0" y="256" font-size="20" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">0 s</text>
+    <line x1="271.0" y1="68" x2="271.0" y2="229" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="271.0" y="256" font-size="20" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">100 s</text>
+    <line x1="414.0" y1="68" x2="414.0" y2="229" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="414.0" y="256" font-size="20" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">200 s</text>
+    <line x1="557.0" y1="68" x2="557.0" y2="229" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="557.0" y="256" font-size="20" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">300 s</text>
+    <line x1="128" y1="229" x2="557" y2="229" stroke="#554e48" stroke-width="1.6" />
+    <line x1="128" y1="68" x2="128" y2="229" stroke="#554e48" stroke-width="1.6" />
+    <g transform="translate(505.2250 205.8468)">
+      <path d="M-17 0L0 -17 17 0 0 17Z" fill="none" stroke="#511929" stroke-width="3" stroke-linejoin="round" />
+    </g>
+    <g transform="translate(437.0849 206.6591)">
+      <rect x="-9" y="-9" width="18" height="18" fill="none" stroke="#a33715" stroke-width="3" />
+    </g>
+    <g transform="translate(155.9531 90.2193)">
+      <circle r="9" fill="#F5B91F" stroke="#291f1b" stroke-width="3" />
+    </g>
+    <g transform="translate(401.3923 205.8468)">
+      <circle r="5.8" fill="#4d5a1f" stroke="white" stroke-width="1" />
+    </g>
+    <text x="44" y="294" font-size="21" font-weight="650" text-anchor="start" letter-spacing="0" fill="#4d5a1f" font-family="Segoe UI, Arial, sans-serif">Micro error was 4.23% below Standard.</text>
+    <text x="622" y="39" font-size="20" font-weight="700" text-anchor="start" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Mode</text>
+    <text x="893" y="39" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">RMSE</text>
+    <text x="987" y="39" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Fit (s)</text>
+    <text x="1097" y="39" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Predict (s)</text>
+    <text x="1200" y="39" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Total (s)</text>
+    <text x="1310" y="39" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Tokens</text>
+    <text x="1383" y="39" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Fee</text>
+    <rect x="612" y="55" width="784" height="48" fill="#fbe8ae" />
+    <rect x="612" y="55" width="6" height="48" fill="#F5B91F" />
+    <line x1="612" y1="55" x2="1396" y2="55" stroke="#d6cdb9" stroke-width="1.5" />
+    <g transform="translate(640.0000 79.0000)">
+      <circle r="9" fill="#F5B91F" stroke="#291f1b" stroke-width="3" />
+    </g>
+    <text x="668" y="87" font-size="22" font-weight="650" text-anchor="start" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">Standard</text>
+    <text x="893" y="87" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">11.546155</text>
+    <text x="987" y="87" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">2.64</text>
+    <text x="1097" y="87" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">16.91</text>
+    <text x="1200" y="87" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">19.55</text>
+    <text x="1310" y="87" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">156,000</text>
+    <text x="1383" y="87" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">1.61</text>
+    <rect x="612" y="103" width="784" height="48" fill="#fbe8ae" />
+    <rect x="612" y="103" width="6" height="48" fill="#F5B91F" />
+    <line x1="612" y1="103" x2="1396" y2="103" stroke="#d6cdb9" stroke-width="1.5" />
+    <g transform="translate(640.0000 127.0000)">
+      <circle r="5.8" fill="#4d5a1f" stroke="white" stroke-width="1" />
+    </g>
+    <text x="668" y="135" font-size="22" font-weight="650" text-anchor="start" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">micro</text>
+    <text x="893" y="135" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">11.057790</text>
+    <text x="987" y="135" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">103.95</text>
+    <text x="1097" y="135" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">87.23</text>
+    <text x="1200" y="135" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">191.18</text>
+    <text x="1310" y="135" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">227,940</text>
+    <text x="1383" y="135" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">2.81</text>
+    <rect x="612" y="151" width="784" height="48" fill="#fbe8ae" />
+    <rect x="612" y="151" width="6" height="48" fill="#F5B91F" />
+    <line x1="612" y1="151" x2="1396" y2="151" stroke="#d6cdb9" stroke-width="1.5" />
+    <g transform="translate(640.0000 175.0000)">
+      <rect x="-9" y="-9" width="18" height="18" fill="none" stroke="#a33715" stroke-width="3" />
+    </g>
+    <text x="668" y="183" font-size="22" font-weight="650" text-anchor="start" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">mini</text>
+    <text x="893" y="183" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">11.054359</text>
+    <text x="987" y="183" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">134.50</text>
+    <text x="1097" y="183" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">81.64</text>
+    <text x="1200" y="183" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">216.14</text>
+    <text x="1310" y="183" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">239,426</text>
+    <text x="1383" y="183" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">2.99</text>
+    <line x1="612" y1="199" x2="1396" y2="199" stroke="#d6cdb9" stroke-width="1.5" />
+    <g transform="translate(640.0000 223.0000)">
+      <path d="M-17 0L0 -17 17 0 0 17Z" fill="none" stroke="#511929" stroke-width="3" stroke-linejoin="round" />
+    </g>
+    <text x="668" y="231" font-size="22" font-weight="650" text-anchor="start" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">medium</text>
+    <text x="893" y="231" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">11.057790</text>
+    <text x="987" y="231" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">134.66</text>
+    <text x="1097" y="231" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">129.13</text>
+    <text x="1200" y="231" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">263.79</text>
+    <text x="1310" y="231" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">246,292</text>
+    <text x="1383" y="231" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">3.20</text>
+    <line x1="612" y1="247" x2="1396" y2="247" stroke="#d6cdb9" stroke-width="1.5" />
+    <text x="612" y="294" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">Mini had the lowest error. Medium took longer with no gain over micro.</text>
+  </g>
+  <g transform="translate(0 875)">
+    <title>Belgium · standard on the time and error frontier</title>
+    <line x1="44" y1="0" x2="1396" y2="0" stroke="#511929" stroke-width="2" />
+    <text x="44" y="39" font-size="32" font-weight="700" text-anchor="start" letter-spacing="0" fill="#511929" font-family="Georgia, serif">Belgium</text>
+    <text x="557" y="37" font-size="20" font-weight="600" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">2014   /   RMSE in EUR per MWh</text>
+    <line x1="128" y1="229.0" x2="557" y2="229.0" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="115" y="236.0" font-size="20" font-weight="400" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">7.720</text>
+    <line x1="128" y1="148.5" x2="557" y2="148.5" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="115" y="155.5" font-size="20" font-weight="400" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">7.920</text>
+    <line x1="128" y1="68.0" x2="557" y2="68.0" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="115" y="75.0" font-size="20" font-weight="400" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">8.120</text>
+    <line x1="128.0" y1="68" x2="128.0" y2="229" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="128.0" y="256" font-size="20" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">0 s</text>
+    <line x1="271.0" y1="68" x2="271.0" y2="229" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="271.0" y="256" font-size="20" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">100 s</text>
+    <line x1="414.0" y1="68" x2="414.0" y2="229" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="414.0" y="256" font-size="20" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">200 s</text>
+    <line x1="557.0" y1="68" x2="557.0" y2="229" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="557.0" y="256" font-size="20" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">300 s</text>
+    <line x1="128" y1="229" x2="557" y2="229" stroke="#554e48" stroke-width="1.6" />
+    <line x1="128" y1="68" x2="128" y2="229" stroke="#554e48" stroke-width="1.6" />
+    <g transform="translate(399.9204 97.7335)">
+      <path d="M-17 0L0 -17 17 0 0 17Z" fill="none" stroke="#511929" stroke-width="3" stroke-linejoin="round" />
+    </g>
+    <g transform="translate(405.9391 97.7335)">
+      <rect x="-9" y="-9" width="18" height="18" fill="none" stroke="#a33715" stroke-width="3" />
+    </g>
+    <g transform="translate(156.0265 198.4303)">
+      <circle r="9" fill="#F5B91F" stroke="#291f1b" stroke-width="3" />
+    </g>
+    <g transform="translate(405.1547 99.6528)">
+      <circle r="5.8" fill="#4d5a1f" stroke="white" stroke-width="1" />
+    </g>
+    <line x1="399.92039874999995" y1="119.73348338884142" x2="399.92039874999995" y2="152.73348338884142" stroke="#554e48" stroke-width="1.5" />
+    <text x="399.92039874999995" y="175.73348338884142" font-size="19" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">All three Thinking modes</text>
+    <text x="44" y="294" font-size="21" font-weight="650" text-anchor="start" letter-spacing="0" fill="#a33715" font-family="Segoe UI, Arial, sans-serif">Micro error was 3.15% above Standard.</text>
+    <text x="622" y="39" font-size="20" font-weight="700" text-anchor="start" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Mode</text>
+    <text x="893" y="39" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">RMSE</text>
+    <text x="987" y="39" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Fit (s)</text>
+    <text x="1097" y="39" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Predict (s)</text>
+    <text x="1200" y="39" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Total (s)</text>
+    <text x="1310" y="39" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Tokens</text>
+    <text x="1383" y="39" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Fee</text>
+    <rect x="612" y="55" width="784" height="48" fill="#fbe8ae" />
+    <rect x="612" y="55" width="6" height="48" fill="#F5B91F" />
+    <line x1="612" y1="55" x2="1396" y2="55" stroke="#d6cdb9" stroke-width="1.5" />
+    <g transform="translate(640.0000 79.0000)">
+      <circle r="9" fill="#F5B91F" stroke="#291f1b" stroke-width="3" />
+    </g>
+    <text x="668" y="87" font-size="22" font-weight="650" text-anchor="start" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">Standard</text>
+    <text x="893" y="87" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">7.795950</text>
+    <text x="987" y="87" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">2.08</text>
+    <text x="1097" y="87" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">17.52</text>
+    <text x="1200" y="87" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">19.60</text>
+    <text x="1310" y="87" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">156,000</text>
+    <text x="1383" y="87" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">1.61</text>
+    <line x1="612" y1="103" x2="1396" y2="103" stroke="#d6cdb9" stroke-width="1.5" />
+    <g transform="translate(640.0000 127.0000)">
+      <circle r="5.8" fill="#4d5a1f" stroke="white" stroke-width="1" />
+    </g>
+    <text x="668" y="135" font-size="22" font-weight="650" text-anchor="start" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">micro</text>
+    <text x="893" y="135" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">8.041360</text>
+    <text x="987" y="135" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">103.95</text>
+    <text x="1097" y="135" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">89.86</text>
+    <text x="1200" y="135" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">193.81</text>
+    <text x="1310" y="135" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">227,412</text>
+    <text x="1383" y="135" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">2.81</text>
+    <line x1="612" y1="151" x2="1396" y2="151" stroke="#d6cdb9" stroke-width="1.5" />
+    <g transform="translate(640.0000 175.0000)">
+      <rect x="-9" y="-9" width="18" height="18" fill="none" stroke="#a33715" stroke-width="3" />
+    </g>
+    <text x="668" y="183" font-size="22" font-weight="650" text-anchor="start" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">mini</text>
+    <text x="893" y="183" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">8.046128</text>
+    <text x="987" y="183" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">104.44</text>
+    <text x="1097" y="183" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">89.93</text>
+    <text x="1200" y="183" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">194.36</text>
+    <text x="1310" y="183" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">227,956</text>
+    <text x="1383" y="183" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">2.82</text>
+    <line x1="612" y1="199" x2="1396" y2="199" stroke="#d6cdb9" stroke-width="1.5" />
+    <g transform="translate(640.0000 223.0000)">
+      <path d="M-17 0L0 -17 17 0 0 17Z" fill="none" stroke="#511929" stroke-width="3" stroke-linejoin="round" />
+    </g>
+    <text x="668" y="231" font-size="22" font-weight="650" text-anchor="start" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">medium</text>
+    <text x="893" y="231" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">8.046128</text>
+    <text x="987" y="231" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">104.57</text>
+    <text x="1097" y="231" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">85.58</text>
+    <text x="1200" y="231" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">190.15</text>
+    <text x="1310" y="231" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">227,975</text>
+    <text x="1383" y="231" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">2.81</text>
+    <line x1="612" y1="247" x2="1396" y2="247" stroke="#d6cdb9" stroke-width="1.5" />
+    <text x="612" y="294" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">Standard was faster and more accurate than every Thinking mode.</text>
+  </g>
+  <g transform="translate(0 1198)">
+    <title>PJM ComEd · standard, micro, medium on the time and error frontier</title>
+    <line x1="44" y1="0" x2="1396" y2="0" stroke="#511929" stroke-width="2" />
+    <text x="44" y="39" font-size="32" font-weight="700" text-anchor="start" letter-spacing="0" fill="#511929" font-family="Georgia, serif">PJM ComEd</text>
+    <text x="557" y="37" font-size="20" font-weight="600" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">2015   /   RMSE in USD per MWh</text>
+    <line x1="128" y1="229.0" x2="557" y2="229.0" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="115" y="236.0" font-size="20" font-weight="400" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">6.400</text>
+    <line x1="128" y1="148.5" x2="557" y2="148.5" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="115" y="155.5" font-size="20" font-weight="400" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">6.620</text>
+    <line x1="128" y1="68.0" x2="557" y2="68.0" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="115" y="75.0" font-size="20" font-weight="400" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">6.840</text>
+    <line x1="128.0" y1="68" x2="128.0" y2="229" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="128.0" y="256" font-size="20" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">0 s</text>
+    <line x1="271.0" y1="68" x2="271.0" y2="229" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="271.0" y="256" font-size="20" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">100 s</text>
+    <line x1="414.0" y1="68" x2="414.0" y2="229" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="414.0" y="256" font-size="20" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">200 s</text>
+    <line x1="557.0" y1="68" x2="557.0" y2="229" stroke="#d4cfc3" stroke-width="1.5" />
+    <text x="557.0" y="256" font-size="20" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">300 s</text>
+    <line x1="128" y1="229" x2="557" y2="229" stroke="#554e48" stroke-width="1.6" />
+    <line x1="128" y1="68" x2="128" y2="229" stroke="#554e48" stroke-width="1.6" />
+    <g transform="translate(399.1150 191.8074)">
+      <path d="M-17 0L0 -17 17 0 0 17Z" fill="none" stroke="#511929" stroke-width="3" stroke-linejoin="round" />
+    </g>
+    <g transform="translate(403.0169 191.8504)">
+      <rect x="-9" y="-9" width="18" height="18" fill="none" stroke="#a33715" stroke-width="3" />
+    </g>
+    <g transform="translate(156.5883 93.5032)">
+      <circle r="9" fill="#F5B91F" stroke="#291f1b" stroke-width="3" />
+    </g>
+    <g transform="translate(401.1733 191.8504)">
+      <circle r="5.8" fill="#4d5a1f" stroke="white" stroke-width="1" />
+    </g>
+    <line x1="399.11504277" y1="169.80741073387304" x2="399.11504277" y2="136.80741073387304" stroke="#554e48" stroke-width="1.5" />
+    <text x="399.11504277" y="127.80741073387304" font-size="19" font-weight="600" text-anchor="middle" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">All three Thinking modes</text>
+    <text x="44" y="294" font-size="21" font-weight="650" text-anchor="start" letter-spacing="0" fill="#4d5a1f" font-family="Segoe UI, Arial, sans-serif">Micro error was 3.97% below Standard.</text>
+    <text x="622" y="39" font-size="20" font-weight="700" text-anchor="start" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Mode</text>
+    <text x="893" y="39" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">RMSE</text>
+    <text x="987" y="39" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Fit (s)</text>
+    <text x="1097" y="39" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Predict (s)</text>
+    <text x="1200" y="39" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Total (s)</text>
+    <text x="1310" y="39" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Tokens</text>
+    <text x="1383" y="39" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Fee</text>
+    <rect x="612" y="55" width="784" height="48" fill="#fbe8ae" />
+    <rect x="612" y="55" width="6" height="48" fill="#F5B91F" />
+    <line x1="612" y1="55" x2="1396" y2="55" stroke="#d6cdb9" stroke-width="1.5" />
+    <g transform="translate(640.0000 79.0000)">
+      <circle r="9" fill="#F5B91F" stroke="#291f1b" stroke-width="3" />
+    </g>
+    <text x="668" y="87" font-size="22" font-weight="650" text-anchor="start" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">Standard</text>
+    <text x="893" y="87" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">6.770302</text>
+    <text x="987" y="87" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">2.07</text>
+    <text x="1097" y="87" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">17.92</text>
+    <text x="1200" y="87" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">19.99</text>
+    <text x="1310" y="87" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">156,000</text>
+    <text x="1383" y="87" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">1.62</text>
+    <rect x="612" y="103" width="784" height="48" fill="#fbe8ae" />
+    <rect x="612" y="103" width="6" height="48" fill="#F5B91F" />
+    <line x1="612" y1="103" x2="1396" y2="103" stroke="#d6cdb9" stroke-width="1.5" />
+    <g transform="translate(640.0000 127.0000)">
+      <circle r="5.8" fill="#4d5a1f" stroke="white" stroke-width="1" />
+    </g>
+    <text x="668" y="135" font-size="22" font-weight="650" text-anchor="start" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">micro</text>
+    <text x="893" y="135" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">6.501527</text>
+    <text x="987" y="135" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">104.12</text>
+    <text x="1097" y="135" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">86.91</text>
+    <text x="1200" y="135" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">191.03</text>
+    <text x="1310" y="135" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">227,989</text>
+    <text x="1383" y="135" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">2.81</text>
+    <line x1="612" y1="151" x2="1396" y2="151" stroke="#d6cdb9" stroke-width="1.5" />
+    <g transform="translate(640.0000 175.0000)">
+      <rect x="-9" y="-9" width="18" height="18" fill="none" stroke="#a33715" stroke-width="3" />
+    </g>
+    <text x="668" y="183" font-size="22" font-weight="650" text-anchor="start" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">mini</text>
+    <text x="893" y="183" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">6.501527</text>
+    <text x="987" y="183" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">104.43</text>
+    <text x="1097" y="183" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">87.89</text>
+    <text x="1200" y="183" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">192.32</text>
+    <text x="1310" y="183" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">227,898</text>
+    <text x="1383" y="183" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">2.81</text>
+    <rect x="612" y="199" width="784" height="48" fill="#fbe8ae" />
+    <rect x="612" y="199" width="6" height="48" fill="#F5B91F" />
+    <line x1="612" y1="199" x2="1396" y2="199" stroke="#d6cdb9" stroke-width="1.5" />
+    <g transform="translate(640.0000 223.0000)">
+      <path d="M-17 0L0 -17 17 0 0 17Z" fill="none" stroke="#511929" stroke-width="3" stroke-linejoin="round" />
+    </g>
+    <text x="668" y="231" font-size="22" font-weight="650" text-anchor="start" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">medium</text>
+    <text x="893" y="231" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">6.501644</text>
+    <text x="987" y="231" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">104.78</text>
+    <text x="1097" y="231" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">84.81</text>
+    <text x="1200" y="231" font-size="22" font-weight="650" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">189.59</text>
+    <text x="1310" y="231" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">227,491</text>
+    <text x="1383" y="231" font-size="22" font-weight="400" text-anchor="end" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">2.80</text>
+    <line x1="612" y1="247" x2="1396" y2="247" stroke="#d6cdb9" stroke-width="1.5" />
+    <text x="612" y="294" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">The three Thinking points overlap. Their errors differ by less than 0.00012.</text>
+  </g>
+  <line x1="44" y1="1517" x2="1396" y2="1517" stroke="#511929" stroke-width="2" />
+  <text x="44" y="1547" font-size="21" font-weight="600" text-anchor="start" letter-spacing="0" fill="#291f1b" font-family="Segoe UI, Arial, sans-serif">RMSE is root mean squared price error. Each row covers one fit and 13 weekly requests for 2,184 hourly prices.</text>
+  <text x="44" y="1575" font-size="21" font-weight="400" text-anchor="start" letter-spacing="0" fill="#554e48" font-family="Segoe UI, Arial, sans-serif">Fees assume 10 EUR or USD per hour and per million tokens. Totals use unrounded times. Observed timings can vary.</text>
+</svg>

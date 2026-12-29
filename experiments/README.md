@@ -1,0 +1,55 @@
+# Repeat the four-market comparison
+
+Each market uses the same training rows and the same 13 forecast weeks across Standard, micro, mini and medium. You can verify every input locally before paying for a fit.
+
+## Check the data offline
+
+Use the [pinned benchmark files](https://github.com/jgitr/electricity_price_forecasting/tree/302c9018ee2c0acf2a96afa9e183f0a288c7385e/examples/datasets) under their applicable terms. See also the [original electricity price benchmark](https://zenodo.org/records/4624805). The CSV needs a header, a timestamp in column one and a price in column two. To replay the recorded forecasts against these files, follow the [hourly check](../shift/README.md#rebuild-from-hourly-prices).
+
+| File | First input day | Forecast days, inclusive | Unit | Fit order |
+|---|---|---|---|---|
+| FR.csv | 2015-08-24 | 2016-09-26 to 2016-12-25 | EUR/MWh | Standard, micro, mini, medium |
+| NP.csv | 2017-08-21 | 2018-09-24 to 2018-12-23 | EUR/MWh | medium, mini, micro, Standard |
+| BE.csv | 2013-08-26 | 2014-09-29 to 2014-12-28 | EUR/MWh | medium, Standard, micro, mini |
+| PJM.csv | 2014-08-25 | 2015-09-28 to 2015-12-27 | USD/MWh | medium, Standard, micro, mini |
+
+From this directory, use Python 3.11+ with only its standard library.
+
+```sh
+python -B test_paired.py -v
+python -B paired.py FR FR.csv
+python -B paired.py NP NP.csv
+python -B paired.py BE BE.csv
+python -B paired.py PJM PJM.csv
+```
+
+The checker verifies SHA-256 fingerprints of the 11,760 selected prices, the training table with targets and all 13 feature tables per market. Each day has 24 benchmark positions. Keep the original hour labels without timezone conversion.
+
+Four weeks supply lagged inputs, 52 weeks train the model (8,736 rows), one week separates training and evaluation. Every Monday-to-Sunday forecast uses prices available strictly before the preceding Saturday at 00:00. Later weeks can use prices realized since the fit. The model stays fixed.
+
+## Collect a new run with an authorized client
+
+This optional step uploads features and training labels and may incur charges. Use an existing approved environment with pandas and [the Prior Labs client](https://github.com/PriorLabs/tabpfn-client/blob/b6dc3c0b4f89bf535feb14afbe96deb20d1ae437/src/tabpfn_client/estimator.py) configured for [TabPFN-4 Thinking](https://docs.priorlabs.ai/capabilities/thinking-mode). Check permissions and quota for four fits and 52 predictions per market. Save this example as a separate script next to `paired.py` and review it before running.
+
+```python
+import json
+import pandas as pd
+from tabpfn_client import TabPFNRegressor
+from paired import run
+
+market = "FR"
+with open(f"{market}-new.jsonl", "x", encoding="utf-8") as out:
+    for event in run(market, f"{market}.csv", TabPFNRegressor, pd.DataFrame, pd.Series):
+        out.write(json.dumps(event, allow_nan=False) + "\n")
+        out.flush()
+```
+
+Change `market` for each file. Record client version and run date. The example uses the SDK against the same input tables as the historical study. Serialization, model revisions, server load and predictions can change. The offline tests exercise a stand-in estimator. They cannot verify current provider behavior.
+
+## Read the results
+
+Each mode starts with a fit (week 0), followed by 13 predictions. Each prediction contains 168 triples of hour, actual price and forecast, plus weekly MAE and RMSE. Pool squared hourly errors before taking the square root for a full-period RMSE. Elapsed seconds cover each SDK call, excluding table construction and metering. Server fit seconds appear when available.
+
+If your authorized environment exposes cumulative token usage, pass `meter=read_usage` to `run`. It must return two integers `(daily_used, monthly_used)` from an isolated account. The deltas must agree. Without this meter, tokens and fees remain unknown. Check usage before restarting after a failed call.
+
+For a one-MWh load, operate when the forecast is strictly below the contract value `v`. Sum `v - actual` over operating hours and subtract one fit fee plus all 13 prediction fees. The scenario values one million tokens and one hour at 10 local currency units each. These are assumptions. Evaluate each of 0, 20, 40, 60, 80, 100, 120 and 150 separately and keep EUR and USD apart.

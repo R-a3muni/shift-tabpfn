@@ -1,0 +1,96 @@
+![SHIFT. Would you pay for more thinking? One machine. Two orders. Two different winners.](docs/cover.svg)
+
+# When does TabPFN-4 Thinking pay for itself?
+
+**At €80 an hour, Thinking earned €83.17 more than Standard. At €100, it earned €136.12 less.** Same simulated machine, same real electricity prices, same forecasts. Only the value of an hour of production changed.
+
+[Watch the 99-second film](docs/SHIFT.mp4) · [One-page brief](docs/SHIFT.pdf) · [Deutsch](docs/SHIFT-DE.pdf) · [Check the numbers](shift/README.md)
+
+**Try it.** Download the repository with **Code → Download ZIP**, extract it and open [docs/Start.html](docs/Start.html) or [Start-DE.html](docs/Start-DE.html) in a browser. Switch from **€80** to **€100**. Select a bar to see what happened in that hour. The demo runs offline.
+
+## What changed on July 20?
+
+A simulated factory can run a 1 MW machine or leave it off. At 05:00 UTC, Standard forecast a power bill of **€79.19** for that hour. Thinking micro forecast **€84.64**. The actual bill was **€107.65**.
+
+| Production earns | Standard | Thinking micro | What happened that hour |
+|---|---|---|---|
+| €80 | Run | Stop | Thinking avoided a €27.65 loss. |
+| €100 | Run | Run | Both lost €7.65. |
+
+Across 13 weeks, just **23 of 2,184 hours** differed for the €80 order. Those hours earned an extra €84.87 before €1.70 of additional model costs. For the €100 order a different set of 31 hours decided the result.
+
+We picked this Polish example after scoring. Both forecasts came from the Germany–Luxembourg market and received the same adjustment using earlier Polish prices. The factory orders are simulated. The prices and TabPFN-4 measurements are historical. [All 64 orders in this transfer study](shift/data/contracts.csv) share the same 13 weeks.
+
+## How far apart do the orders have to be?
+
+**Sometimes just one cent.** We repriced every order from 0 to 150 in one-cent steps. In the direct French test the largest jump came at €65.81. Thinking micro switched on for one extra hour. Electricity that hour cost €874.01.
+
+| Hourly production value | Standard, 13 weeks | Micro, 13 weeks | Micro minus Standard |
+|---|---:|---:|---:|
+| €65.80 | €16,868.53 | €17,034.59 | **+€166.06** |
+| €65.81 | €16,889.74 | €16,247.48 | **−€642.26** |
+
+Open [the one-cent test](docs/Value.html) locally to replay the switch. Select **Nord Pool · direct**. Micro reduced forecast error by 4.23%, yet paid for itself at only 3,889 of 15,001 tested values.
+
+This follow-up extends the 96 scenarios in the film. The grid contains many versions of the same job. We selected the largest French jump after scoring.
+
+**Check the jump yourself.** Save [FR.csv](https://raw.githubusercontent.com/jgitr/electricity_price_forecasting/302c9018ee2c0acf2a96afa9e183f0a288c7385e/examples/datasets/FR.csv) in a folder named `prices` at the repository root. Run the command below with Python 3.13. It joins the recorded forecasts to the published prices and checks all 15,001 values without a model call.
+
+```sh
+python -B shift/hourly.py prices --only FR
+```
+
+[Repeat this check for all twelve comparisons](shift/README.md#rebuild-from-hourly-prices) · [Inspect the model forecasts](shift/forecasts.csv)
+
+## Could we pick the winner in advance?
+
+**Our rule failed.** It used 12 weeks of past results to choose a mode for each summer order. It chose correctly 35 times out of 64. Always picking Standard got 40 right. After charging for the trial, the rule earned **€18.69 less per order** than Standard on average. The uncertainty range includes zero.
+
+The winning mode changed with the order in all eight markets. Even knowing the outcomes, a buyer limited to one mode per market could get at most **44 of 64** right. A buyer able to choose separately for every order could add at most **€44.78 per order** over the best fixed mode. That is a ceiling on this history, not a forecast.
+
+## What if each market gets its own model?
+
+We also tested Standard, micro, mini and medium on the same training rows and forecast weeks within each of four electricity markets. Each time below includes one fit and 13 weekly predictions. In France, micro reduced the error by only 0.1%. At €60 an hour, **14 different decisions earned €174.77 more** than Standard after costs.
+
+| France | Error in €/MWh¹ | Fit | 13 forecasts | Tokens | Model cost² |
+|---|---:|---:|---:|---:|---:|
+| Standard | 37.062 | 3.44 s | 17.83 s | 156,000 | €1.62 |
+| micro | 37.026 | 134.18 s | 148.44 s | 243,142 | €3.22 |
+| mini | 37.026 | 133.87 s | 82.17 s | 240,580 | €3.01 |
+| medium | 37.026 | 104.17 s | 87.01 s | 227,165 | €2.80 |
+
+¹ Root mean squared error, lower is better. ² Scenario rates of €10 per million tokens and €10 per hour of waiting. These are illustrative costs. The PJM comparison uses dollars separately.
+
+**The larger budget finished sooner here.** In France, medium took 91.44 seconds less than micro overall. Its reported fit worker used 96.83 of 3,600 available seconds. None of the 12 Thinking fits exhausted its allowance. One timing per fit cannot establish which mode will finish first next time.
+
+![Error, elapsed time, token use and cost of 16 TabPFN-4 fits across France, Nord Pool, Belgium and PJM](docs/tradeoff.svg)
+
+The strongest check was cheap. A schedule based on past average prices for each hour beat all four modes after fees in **28 of 32 orders**. In 18 cases all five chose identical hours. The schedule saved the entire model bill. Only the French €60 order gave a Thinking mode the edge over Standard, the schedule, running continuously and staying off. [Inspect all 32 rows](shift/data/native.csv).
+
+## Before spending money on a switch
+
+1. Replay your last jobs using a simple schedule and Standard. If the schedule wins, keep it as a benchmark.
+2. On paired historical forecasts, mark the hours where Thinking changes the action. Add up what those changes earned or lost. Include model fees and waiting time.
+3. Check how much perfect advice could have earned. If the cost of choosing already exceeds that amount, even a perfect rule would have lost money on those jobs. Test any promising rule on later orders before relying on it.
+
+Run the calculator and the arithmetic checks from the repository root with Python 3.13. No installation, account or network is required.
+
+```sh
+python -B shift/before_budget.py --group zone
+python -B shift/verify.py
+python -B shift/test_verify.py
+python -B shift/test_value.py
+python -B experiments/test_paired.py
+```
+
+Look for `verified_rows` of `[64, 32]`. The field `transfer.passed` is deliberately reported as `false` when the purchasing rule fails its economic test.
+
+[Use hourly forecasts](shift/README.md#the-one-cent-test) · [Use past job totals](shift/README.md#try-your-own-purchasing-history) · [Methods and sources](shift/README.md#sources-and-scope-of-reproduction) · [Repeat the four-market experiment](experiments/README.md) · [Film and subtitles](docs/README.md)
+
+The quick check starts with weekly measurements. The full hourly check needs nine external price files and the 51,744 saved predictions included here. Neither check authenticates the original API calls. The separate SDK example requires authorized access and can incur charges. The historical tests assume an interruptible machine, no start-up costs and no minimum output.
+
+Polish price examples come from the ENTSO-E Transparency Platform. The French example comes from EPEX-FR via the ENTSO-E Transparency Platform and Lago et al. Reference prices come from Bundesnetzagentur | SMARD.de via Energy-Charts. [Sources, processing and licenses](shift/README.md#sources-and-scope-of-reproduction).
+
+## License
+
+SHIFT is an independent project for [Advent of TabPFN-4, Door 8](https://platform.priorlabs.ai/advent/day/8). The project code is available under [Apache 2.0](LICENSE), including commercial use. Source data and access to the TabPFN service have separate terms. For integration or a review of your own operating costs, contact [the maintainer](https://github.com/R-a3muni).

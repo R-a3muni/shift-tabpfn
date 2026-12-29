@@ -1,0 +1,131 @@
+1
+00:00:01,100 --> 00:00:03,600
+Would you pay a model to think longer?
+
+2
+00:00:03,700 --> 00:00:06,780
+For this machine, the answer
+changes with the order.
+
+3
+00:00:06,870 --> 00:00:11,280
+We tested TabPFN-4
+on real electricity prices.
+
+4
+00:00:11,380 --> 00:00:13,280
+The factory is simulated.
+
+5
+00:00:13,500 --> 00:00:15,500
+Take one hour in Poland.
+
+6
+00:00:15,620 --> 00:00:18,850
+Production earns €80 before power costs.
+
+7
+00:00:18,940 --> 00:00:20,400
+Standard says run.
+
+8
+00:00:20,500 --> 00:00:22,800
+Thinking micro says stop.
+
+9
+00:00:22,960 --> 00:00:26,900
+Electricity actually costs over €107.
+
+10
+00:00:27,030 --> 00:00:29,360
+Stopping saves almost €28.
+
+11
+00:00:29,610 --> 00:00:33,560
+Over 13 weeks, the models
+disagree just 23 times.
+
+12
+00:00:33,660 --> 00:00:37,340
+After costs, Thinking wins by €83.
+
+13
+00:00:37,800 --> 00:00:39,360
+Now change one thing.
+
+14
+00:00:39,480 --> 00:00:42,200
+The same machine earns €100 an hour.
+
+15
+00:00:42,300 --> 00:00:43,600
+Same forecasts.
+
+16
+00:00:43,700 --> 00:00:47,340
+This time, Thinking loses €136.
+
+17
+00:00:47,620 --> 00:00:50,000
+Could we pick the winner in advance?
+
+18
+00:00:50,100 --> 00:00:53,210
+Our rule got 35 out of 64 right.
+
+19
+00:00:53,310 --> 00:00:56,070
+Always choosing Standard got 40.
+
+20
+00:00:56,350 --> 00:01:00,950
+So we ran all four settings
+directly on four electricity markets.
+
+21
+00:01:01,180 --> 00:01:05,810
+In France, micro took 13 times
+as long as Standard.
+
+22
+00:01:05,910 --> 00:01:08,010
+The forecast error barely moved.
+
+23
+00:01:08,110 --> 00:01:10,340
+Yet at €60 an hour,
+
+24
+00:01:10,440 --> 00:01:15,780
+14 changes earned the factory
+an extra €175 after costs.
+
+25
+00:01:16,040 --> 00:01:20,460
+We also tried a schedule based on
+past prices for each hour of the day.
+
+26
+00:01:20,560 --> 00:01:24,490
+It beat every model in 28 of 32 cases.
+
+27
+00:01:24,590 --> 00:01:27,670
+In 18, they all chose
+the very same hours.
+
+28
+00:01:27,770 --> 00:01:30,840
+The schedule saved the entire model bill.
+
+29
+00:01:31,450 --> 00:01:33,480
+Before you pay for more thinking,
+
+30
+00:01:33,580 --> 00:01:35,730
+check which decisions would change.
+
+31
+00:01:35,830 --> 00:01:38,410
+Then put a price on each one.

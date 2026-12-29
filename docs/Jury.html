@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SHIFT · What is perfect mode selection worth?</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#511929;--muted:#68574e;--olive:#435818;--rust:#9e351b;--gold:#F5B91F;--line:#ded0ba;--paper:#fbf6ea;--white:#fffdf7;--plus:#e6ecd1;--minus:#fae3d6;--warm:#f6ecd7}
+body{margin:0;background:var(--paper);color:#362923;font:16px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure,dl,dd{margin:0}button,select{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,button,select{color:var(--ink)}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+main,header,footer{max-width:1230px;padding-inline:clamp(16px,4vw,48px);margin:auto}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{padding-block:17px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600}
+.brand{display:block;width:143px;flex-shrink:0}.brand svg{display:block;width:100%;height:auto}
+header .subtle{margin-right:auto;margin-left:12px;padding-left:22px;border-left:1px solid var(--line)}
+.home{display:flex;gap:20px;align-items:center}
+.home a{display:flex;align-items:center;min-height:42px;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:5px;color:var(--ink);font-size:14px;white-space:nowrap}
+.home a:hover{text-decoration-color:var(--ink)}
+.kicker,dt,.column{font:700 11px/1.4 "Segoe UI",Arial,sans-serif;text-transform:uppercase;letter-spacing:.105em}
+.kicker{color:var(--ink)}.subtle,dt,.column,small{color:var(--muted)}
+.intro{padding-block:clamp(22px,3vw,34px) 25px;display:grid;grid-template-columns:1.55fr 1fr;gap:30px;align-items:end}
+h1,h2,.big{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.04;letter-spacing:-.043em}
+h1{font-size:clamp(39px,4.35vw,62px);max-width:690px}em{font-weight:400;color:var(--ink)}
+h2{font-size:clamp(29px,3vw,40px)}h3{font-size:18px;line-height:1.3}
+.intro p{max-width:455px;line-height:1.5;font-size:clamp(15px,1.35vw,18px)}
+.digest{display:grid;grid-template-columns:1fr 1fr 1fr;padding-block:17px;border-block:1px solid var(--line);margin-bottom:20px}
+.digest>div{padding-inline:clamp(14px,2vw,26px);border-left:1px solid var(--line)}
+.digest>div:first-child{padding-left:0;border-left:none}.digest>div:last-child{padding-right:0}
+.digest b{display:block;color:var(--ink);font:500 27px/1.2 Georgia,serif;letter-spacing:-.02em}
+.loss,#verdict.loss{color:var(--rust)}.gain,#verdict.gain{color:var(--olive)}
+#direct-gain strong,#return span{white-space:nowrap}
+.digest span{display:block;font-size:14px;margin-top:3px}
+.controls{display:flex;gap:20px;align-items:end;margin:0 0 16px}
+.controls label{display:block;margin-bottom:6px;color:var(--ink)}
+select{border:1px solid var(--line);border-radius:6px;padding:8px 26px 8px 12px;background:var(--white);height:43px;min-width:195px;font-weight:600}
+.v-wrap{flex:auto}.options{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.options button{background:var(--white);border:1px solid var(--line);border-radius:5px;min-height:43px;font-weight:650}
+.options button:hover,.matrix button:hover{border-color:var(--ink)}
+.options button[aria-pressed=true]{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+#direct-gain{margin-bottom:13px;font-weight:600}
+.case{display:grid;grid-template-columns:31fr 69fr;border:1px solid var(--line);background:var(--white);border-radius:12px;overflow:hidden}
+aside,figure{padding:clamp(18px,2.1vw,27px);min-width:0}
+aside{background:var(--ink);color:var(--white)}
+aside .kicker{color:var(--gold)}aside p{font-size:14px;line-height:1.5;color:#faecdc}
+aside h3{margin-top:7px;color:var(--white)}aside .big{font-size:clamp(34px,3vw,43px);margin-block:10px 12px;color:var(--gold)}
+.folds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0}
+.folds span{color:var(--ink);padding:8px 2px;text-align:center;background:var(--paper);font-size:clamp(12px,1vw,15px);font-weight:650;border-radius:5px}
+.folds .won{background:var(--plus);color:var(--olive)}.folds .lost{background:var(--minus);color:var(--rust)}
+.folds small{color:inherit;display:block;font-size:11px;font-weight:500;margin-bottom:2px}
+aside hr{margin:16px 0;border:none;border-top:1px solid #885468}
+aside #decision{margin-top:9px;color:white}
+.note{font-size:13px;line-height:1.5;color:var(--muted)}
+figure h3{font-size:21px;margin:5px 0 15px}
+.chart{display:grid;row-gap:0;margin:9px 0 12px}
+.plot{display:grid;grid-template-columns:minmax(142px,1fr) 1.15fr 102px 94px;gap:10px;align-items:center;line-height:1.2;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.plot>:nth-child(3),.plot>:nth-child(4){text-align:right;white-space:nowrap}
+.plot>strong{font-weight:650}.plot>span{font-size:14px}
+.plot .column{font-size:10px;letter-spacing:.04em}
+.plot.head{padding-top:0;border-color:var(--line)}
+.track{height:15px;position:relative;border-radius:2px;background:var(--warm)}
+.track i,.track b{position:absolute;height:100%}.track b{width:1px;background:var(--ink);z-index:1;top:0}
+.track i{background:var(--olive);border-radius:2px}.track .down{background:var(--rust)}
+.bound .track i{background:repeating-linear-gradient(130deg,var(--olive) 0 3px,#d2ddb4 3px 6px)}
+.accent strong{color:var(--ink)}.plot span:last-child:not(.column){font-weight:650}
+.plot.bound{padding-bottom:13px;border-bottom:2px solid var(--line)}
+.summary{background:var(--warm);border-left:3px solid var(--gold);padding:11px 13px;font-size:15px}
+figcaption{margin-top:10px}
+.breakdown{margin-top:9px;border-top:1px solid transparent}
+summary{cursor:pointer;font-weight:650;color:var(--ink);font-size:14px}
+.breakdown dl{display:grid;grid-template-columns:1fr auto;gap:7px 16px;margin-block:12px;font-size:14px}
+.breakdown dt{letter-spacing:0;text-transform:none;font:inherit}.breakdown dd{text-align:right}
+.next{margin-top:34px}.next h2{margin-block:7px 9px}.next p{max-width:850px}
+.matrix{display:grid;grid-template-columns:minmax(115px,1.15fr) repeat(8,1fr);gap:4px;margin:17px 0 12px;align-items:stretch}
+.matrix>*{font-size:14px;text-align:center;align-content:center;min-width:0;padding:9px 3px}
+.matrix .zone{text-align:left;color:var(--ink);font-weight:600;padding-left:0}
+.matrix button{border:1px solid transparent;border-radius:4px;font-weight:600;background:var(--warm);color:var(--muted)}
+.matrix .above{color:var(--olive);background:var(--plus)}
+.matrix .below{color:var(--rust);background:var(--minus)}
+.matrix [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink);border-color:var(--ink)}
+.cell-cue{font-size:12px}.matrix .zone .small-name{display:none}
+.reading{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-top:22px;margin-top:30px;border-top:1px solid var(--line)}
+.reading h3{margin-bottom:8px}.reading p{font-size:15px;color:var(--muted);max-width:60ch}
+.reading .calc{display:block;font:normal 17px/1.6 Georgia,serif;color:var(--ink);margin:7px 0}
+footer{font-size:13px;padding-block:25px;margin-top:22px;border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:1000px){
+  .case{grid-template-columns:1fr}.intro{grid-template-columns:1.2fr 1fr}
+  aside{display:grid;grid-template-columns:1fr 1.2fr;gap:22px;align-items:center}
+  aside hr{display:none}.folds{margin:8px 0}.folds span{font-size:15px}
+  .matrix>*{font-size:12px;padding:10px 1px}.plot{grid-template-columns:1fr 1.2fr 110px 98px}
+}
+@media(max-width:760px){
+  header{padding-block:12px;gap:6px}header .subtle{display:none}.brand{width:115px}
+  .home{gap:15px}.home a{font-size:13px}.intro{display:block}.intro p{margin-top:14px}
+  .digest{grid-template-columns:1fr;gap:12px;padding-block:14px}
+  .digest>div{padding:0;border:none;display:grid;grid-template-columns:102px 1fr;gap:12px;align-items:center}
+  .digest b{font-size:22px}.digest span{margin:0;font-size:13px}.controls{gap:12px;flex-wrap:wrap}
+  .controls>div,select{width:100%}.matrix{gap:3px;grid-template-columns:52px repeat(8,minmax(0,1fr))}
+  .matrix .zone .small-name{display:block}.matrix .zone .full-name{display:none}
+  .matrix>*{font-size:11px}.matrix button{padding-inline:0}.cell-cue{font-size:11px}
+  .plot{grid-template-columns:1fr 1fr 94px 94px;font-size:13px;gap:6px}
+  .plot>span{font-size:13px}.reading{grid-template-columns:1fr}
+}
+@media(max-width:580px){
+  .options{grid-template-columns:repeat(4,1fr)}aside{display:block}aside hr{display:block}
+  header .brand{width:clamp(83px,26vw,114px)}.home{gap:12px}
+  main>.walk span{flex-basis:100%}main>.walk button{flex:1;min-height:44px}
+  .plot{grid-template-columns:minmax(0,1fr) 85px 77px;padding-block:9px;gap:6px}
+  .plot .track{grid-row:2;grid-column:1/-1;height:8px}.head>:nth-child(2){display:none}
+  .plot .column{font-size:9px}.plot strong,.plot span{font-size:12px}
+  .matrix{grid-template-columns:32px repeat(8,minmax(0,1fr));gap:2px}
+  .matrix button{min-height:39px;font-size:16px}.cell-cue{display:none}
+  .matrix .zone,.matrix>span{font-size:10px}.matrix .zone{overflow-wrap:anywhere}
+  footer{align-items:flex-start;flex-direction:column;gap:4px}
+}
+@media print{body{background:white}aside,button,.summary,.track{-webkit-print-color-adjust:exact;print-color-adjust:exact}.case,.next,.reading{break-inside:avoid}main{padding:0}.matrix>*{font-size:10px}}
+.walk{margin:0 0 15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.walk button{padding:6px 12px;border:1px solid var(--line);border-radius:4px;background:var(--white);font-weight:600}
+.walk button:hover{background:var(--warm);border-color:var(--ink)}
+.walk button[aria-pressed=true]{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.next .walk{margin:14px 0}
+#return{color:var(--gold);font-weight:600;margin-top:12px}
+.hour{background:var(--warm);padding:20px 24px;margin-top:16px;border-radius:8px}
+.hour h3{margin:6px 0 8px;font-size:20px}
+.hour p{max-width:92ch}.hour .note{margin-top:7px}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="Start.html" aria-label="SHIFT home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1044 224" role="img" aria-label="SHIFT">
+  <g fill="#511929">
+    <path d="M71 0H232Q242 0 242 10V53Q242 62 233 62H86C73 62 73 81 86 81H170C215 81 245 110 245 152S214 224 171 224H9Q0 224 0 215V169Q0 160 9 160H158C171 160 171 141 158 141H71C27 141 0 111 0 70Q0 6 71 0Z"/>
+    <rect x="257" width="77" height="224" rx="4"/>
+    <rect x="420" width="78" height="224" rx="4"/>
+    <rect x="515" width="78" height="224" rx="4"/>
+    <path d="M615 0H812Q816 0 816 4V56Q816 60 812 60H688V87H797V146H688V220Q688 224 684 224H615Q610 224 610 220V4Q610 0 615 0Z"/>
+    <path d="M831 0H1040Q1044 0 1044 4V56Q1044 60 1040 60H975V220Q975 224 971 224H900Q896 224 896 220V60H831Q827 60 827 56V4Q827 0 831 0Z"/>
+  </g>
+  <path fill="#EDAE12" d="M257 108H354L374 65H498V110H402L382 153H257Z"/>
+</svg></a>
+ <div class="subtle">TabPFN-4 · Door 08 &nbsp; / &nbsp; Summer 2025 replay</div>
+ <nav class="home" aria-label="Back to the introduction">
+  <a href="Start.html" hreflang="en">← Overview</a>
+  <a href="Start-DE.html" lang="de" hreflang="de">Zur Übersicht</a>
+ </nav>
+</header>
+<main>
+ <section class="intro">
+  <h1>Same forecasts. <em>Should you pay for Thinking?</em></h1>
+  <p>A factory can run or pause. Keep every forecast fixed and change only what production earns. <b>The winning mode changes in all eight markets.</b> Try Poland at €80, then €100. Watch what happens to micro compared with Standard after the same local price adjustment.</p>
+ </section>
+ <section class="digest" aria-label="All 64 scenarios">
+  <div><b id="verdict"></b><span>Primary test of the paid purchase rule across all 64 scenarios</span></div>
+  <div><b id="score"></b><span>Choices matching the better locally corrected mode before pilot fees</span></div>
+  <div><b id="limit"></b><span>Most correct choices possible if every factory in a market gets the same mode</span></div>
+ </section>
+ <section class="controls" aria-label="Explore a contract">
+  <div>
+   <label class="kicker" for="zone">Factory location</label>
+   <select id="zone"></select>
+  </div>
+  <div class="v-wrap">
+   <label class="kicker" id="value-label">What one hour of production earns before power costs</label>
+   <div class="options" id="values" role="group" aria-labelledby="value-label"></div>
+  </div>
+ </section>
+ <div class="walk"><span>Two purchases at €80. Try both.</span>
+  <button id="pl" type="button">Poland</button><button id="fi" type="button">Finland</button>
+  <span id="paid"></span>
+ </div>
+ <p id="direct-gain" aria-live="polite"></p>
+ <article class="case" id="case" aria-label="Selected purchase and outcome" aria-live="polite">
+  <aside>
+   <div>
+    <div class="kicker">01 &nbsp; / &nbsp; Before summer</div>
+    <h3 id="reference"></h3>
+    <div class="big" id="pick"></div>
+    <p>SHIFT buys micro only if it wins at least two of three spring tests and its total gain exceeds the extra pilot cost.</p>
+   </div>
+   <hr>
+   <div>
+    <p>Extra value of micro over Standard after local correction, before fees</p>
+    <div class="folds" id="folds"></div>
+    <p id="decision"></p>
+    <p id="pilot"></p>
+    <p id="return"></p>
+   </div>
+  </aside>
+  <figure>
+   <div class="kicker">02 &nbsp; / &nbsp; After 13 weeks</div>
+   <h3 id="chart-title"></h3>
+   <div class="chart" id="chart" role="table" aria-label="Net returns after power and model costs"></div>
+   <div class="summary" id="summary"></div>
+   <figcaption class="note" id="caption"></figcaption>
+   <details class="breakdown">
+    <summary>Forecast error, time, tokens and four more comparisons</summary>
+    <p class="note" id="errors" style="margin-top:10px"></p>
+    <dl id="meters"></dl>
+    <p class="note">Times cover one fit and 13 weekly requests, including waiting. The local adjustment needs no additional model call.</p>
+    <dl id="extra"></dl>
+    <p class="note">The second ceiling lets a buyer choose between the two <b>corrected</b> actions each hour. It also gives them advance knowledge of actual prices and waives all model fees.</p>
+   </details>
+  </figure>
+ </article>
+ <section class="hour" aria-live="polite">
+  <div class="kicker">03 &nbsp; / &nbsp; What neither raw forecast could change</div>
+  <h3 id="hour-title"></h3>
+  <p id="hour-detail"></p>
+  <p class="note" id="reconcile"></p>
+ </section>
+ <section class="next">
+  <div class="kicker">One purchase for all 13 weeks · retrospective check</div>
+  <h2>What could a better buying rule earn?</h2>
+  <p id="one-purchase"></p>
+  <p id="market-limit" style="margin-top:10px"></p>
+  <p id="mistakes" style="margin-top:10px"></p>
+  <p id="simple" class="note" style="margin-top:10px"></p>
+ </section>
+ <section class="next">
+  <div class="kicker">All eight locations × eight production values</div>
+  <h2 id="matrix-heading">Same forecasts. Different winners.</h2>
+  <div class="walk" role="group" aria-label="Comparison shown in the grid">
+   <button id="direct" type="button">Micro vs Standard</button>
+   <button id="ceiling" type="button">Local correction vs perfect raw selection</button>
+   <button id="paid-rule" type="button">Paid rule vs Standard</button>
+  </div>
+  <p id="matrix-info"></p>
+  <div class="matrix" id="matrix" role="group" aria-label="Choose a location and production value"></div>
+  <p class="note">Columns show production value in euros per hour. Signs use unrounded totals. <span class="cell-cue">Differences are rounded to whole euros. Small differences appear as &lt;1.</span></p>
+  <p id="geography" style="margin-top:14px"></p>
+  <p class="note">Select any cell to inspect its complete account above. The first comparison charges each mode for its own fit and summer forecasts. The paid rule also covers spring testing.</p>
+ </section>
+ <section class="reading">
+  <div>
+   <h3>Why perfect selection has a limit</h3>
+   <span class="calc" id="wins"></span>
+   <p>Each hour the factory uses 1 MWh or nothing. Switch on when the forecast is below the production value. If both forecasts say to run, even a perfect selector must run. A local correction can change that decision.</p>
+   <span class="calc">Hourly profit = production value − actual price if running, €0 if paused.</span>
+   <p>Add the larger of the two raw profits in each hour. No buyer restricted to those two actions can earn more, even with hindsight. The ceiling changes if the forecast, threshold or available actions change.</p>
+  </div>
+  <div>
+   <h3>What each comparison buys</h3>
+   <p>Raw modes use the reference market forecast directly. Corrected modes use the same local price adjustment, learned separately for each hour of the day from 12 spring weeks. Every fixed mode pays one fit and 13 forecasts. SHIFT pays for both spring trials and reuses the chosen fit.</p>
+   <span class="calc" id="averages"></span>
+   <p>Fees assume €10 per million tokens and €10 per hour of measured request time. These are simulated earnings. Each scenario is a separate customer.</p>
+  </div>
+  <div>
+   <h3>What was known before the purchase</h3>
+   <p>For each four-week spring test, the other eight weeks supplied the local adjustment. The final adjustment used all 12 weeks. Orders were recorded before checking local summer prices. A seven-day gap separated spring from the first summer delivery.</p>
+  </div>
+  <div>
+   <h3>What this test can establish</h3>
+   <p>The second study uses eight previously unscored local price series with existing TabPFN-4 reference forecasts. The first transfer rule had failed. Markets and weeks overlap, so 64 scenarios do not represent 64 independent tests. This is a historical replay with no new API fits.</p>
+   <p id="primary" style="margin-top:9px"></p>
+  </div>
+ </section>
+</main>
+<footer><span>SHIFT &nbsp; / &nbsp; TabPFN-4 Standard vs Thinking micro</span><span>30 June – 28 September 2025 · 2,184 hours per site · UTC</span></footer>
+<script type="application/json" id="study">{"rows":[{"standard":-84.46401935,"thinking":-90.72719588611112,"oracle":-79.46000000000001,"cal_s":-1.65401935,"cal_t":-3.357195886111111,"rule":-6.365194086111111,"cal_oracle":0.0,"local":0.0,"on":-146079.62,"off":0.0,"pilot":4.719240497222222,"zone":"ES","v":0,"ref":"DE-LU","choice":"standard","parts":{"agreement_wins":27,"recovered":95.91,"agreement_loss":15.94,"disagreement_loss":0.51,"fee":1.65401935,"example":{"hour":"2025-07-12 10:00 UTC","price":15.0,"s":-8.043198164850011,"t":-7.871641542237264,"cal_s":2.6250720041261477}},"gains":[0.0,0.0,-84.92],"extra":1.7240126472222224,"changed":12,"changed_cal":0},{"standard":2302.36598065,"thinking":2184.592804113889,"oracle":2465.63,"cal_s":-5271.90401935,"cal_t":-5349.607195886111,"rule":-5276.615194086111,"cal_oracle":-5261.37,"local":-5292.92,"on":-102399.62,"off":0.0,"pilot":4.719240497222222,"zone":"ES","v":20,"ref":"DE-LU","choice":"standard","parts":{"agreement_wins":290,"recovered":4617.5,"agreement_loss":12151.36,"disagreement_loss":202.02,"fee":1.65401935,"example":{"hour":"2025-07-06 06:00 UTC","price":52.0,"s":14.830419143931422,"t":12.749932646887842,"cal_s":20.772616662007927}},"gains":[0.0,0.0,15.75],"extra":1.7240126472222224,"changed":20,"changed_cal":6},{"standard":7875.48598065,"thinking":7381.912804113889,"oracle":8257.45,"cal_s":-2244.72401935,"cal_t":-2511.5171958861115,"rule":-2249.435194086111,"cal_oracle":-2168.15,"local":-1810.4599999999998,"on":-58719.619999999995,"off":0.0,"pilot":4.719240497222222,"zone":"ES","v":40,"ref":"DE-LU","choice":"standard","parts":{"agreement_wins":330,"recovered":8921.2,"agreement_loss":19213.53,"disagreement_loss":208.19,"fee":1.65401935,"example":{"hour":"2025-07-06 05:00 UTC","price":96.98,"s":34.763168344515584,"t":30.67639825887232,"cal_s":40.384159189493374}},"gains":[-29.1,39.99,-69.75],"extra":1.7240126472222224,"changed":49,"changed_cal":10},{"standard":21927.74598065,"thinking":21059.772804113887,"oracle":22228.17,"cal_s":2766.8959806499993,"cal_t":2920.7228041138887,"rule":2762.1848059138883,"cal_oracle":3352.74,"local":3026.4900000000002,"on":-15039.619999999999,"off":0.0,"pilot":4.719240497222222,"zone":"ES","v":60,"ref":"DE-LU","choice":"standard","parts":{"agreement_wins":345,"recovered":10689.57,"agreement_loss":29890.78,"disagreement_loss":258.40999999999997,"fee":1.65401935,"example":{"hour":"2025-08-03 15:00 UTC","price":-0.01,"s":63.33303592534543,"t":66.87525351782148,"cal_s":6.104906772656147}},"gains":[-32.05,226.99,-64.1],"extra":1.7240126472222224,"changed":42,"changed_cal":23},{"standard":40118.05598065,"thinking":39236.76280411389,"oracle":40739.770000000004,"cal_s":32506.13598065,"cal_t":32396.76280411389,"rule":32393.575648391667,"cal_oracle":32773.15,"local":32494.0,"on":28640.38,"off":0.0,"pilot":4.719240497222222,"zone":"ES","v":80,"ref":"DE-LU","choice":"thinking","parts":{"agreement_wins":309,"recovered":9349.01,"agreement_loss":16871.3,"disagreement_loss":709.69,"fee":1.65401935,"example":{"hour":"2025-07-27 16:00 UTC","price":0.0,"s":81.89131579912802,"t":86.35769671618938,"cal_s":14.092303897049122}},"gains":[25.58,128.68,55.64],"extra":1.7240126472222224,"changed":79,"changed_cal":10},{"standard":70456.19598065,"thinking":70335.22280411389,"oracle":70926.33,"cal_s":72475.64598065,"cal_t":72447.78280411389,"rule":72470.9348059139,"cal_oracle":72477.3,"local":72320.38,"on":72320.38,"off":0.0,"pilot":4.719240497222222,"zone":"ES","v":100,"ref":"DE-LU","choice":"standard","parts":{"agreement_wins":249,"recovered":7593.44,"agreement_loss":5824.23,"disagreement_loss":218.24,"fee":1.65401935,"example":{"hour":"2025-09-01 15:00 UTC","price":0.0,"s":106.04868168378798,"t":106.93539333057409,"cal_s":7.752774851874741}},"gains":[0.0,-18.9,0.0],"extra":1.7240126472222224,"changed":33,"changed_cal":1},{"standard":111123.15598065,"thinking":111181.00280411389,"oracle":111303.2,"cal_s":115998.72598065001,"cal_t":115997.02280411389,"rule":115994.0148059139,"cal_oracle":116000.38,"local":116000.38,"on":116000.38,"off":0.0,"pilot":4.719240497222222,"zone":"ES","v":120,"ref":"DE-LU","choice":"standard","parts":{"agreement_wins":188,"recovered":5816.49,"agreement_loss":1102.44,"disagreement_loss":16.870000000000005,"fee":1.65401935,"example":{"hour":"2025-09-01 16:00 UTC","price":3.52,"s":141.83071662290237,"t":142.5972675566673,"cal_s":14.582591014400421}},"gains":[0.0,0.0,0.0],"extra":1.7240126472222224,"changed":10,"changed_cal":0},{"standard":177834.18598064999,"thinking":177875.97280411387,"oracle":177903.38,"cal_s":181518.72598065,"cal_t":181517.02280411386,"rule":181514.0148059139,"cal_oracle":181520.38,"local":181520.38,"on":181520.38,"off":0.0,"pilot":4.719240497222222,"zone":"ES","v":150,"ref":"DE-LU","choice":"standard","parts":{"agreement_wins":67,"recovered":3667.79,"agreement_loss":50.78999999999999,"disagreement_loss":0.0,"fee":1.65401935,"example":{"hour":"2025-09-22 16:00 UTC","price":15.6,"s":163.76609428343056,"t":164.00404995059966,"cal_s":14.762016115976124}},"gains":[0.0,0.0,0.0],"extra":1.7240126472222224,"changed":4,"changed_cal":0},{"standard":55.085980649999996,"thinking":102.05280411388887,"oracle":116.57,"cal_s":-1.0540193500000032,"cal_t":-55.97719588611113,"rule":-59.164351608333355,"cal_oracle":0.6000000000000077,"local":-3555.53,"on":-108166.83,"off":0.0,"pilot":4.719240497222222,"zone":"FR","v":0,"ref":"DE-LU","choice":"thinking","parts":{"agreement_wins":15,"recovered":46.78,"agreement_loss":135.23,"disagreement_loss":27.52,"fee":1.65401935,"example":{"hour":"2025-09-07 13:00 UTC","price":-19.84,"s":8.718230400215234,"t":9.81143914219504,"cal_s":-3.224370823119234}},"gains":[0.0,9.63,20.29],"extra":1.7240126472222224,"changed":12,"changed_cal":10},{"standard":2756.92598065,"thinking":2589.182804113889,"oracle":2827.03,"cal_s":1106.9359806500001,"cal_t":951.6228041138892,"rule":948.435648391667,"cal_oracle":1262.7700000000002,"local":-784.6399999999999,"on":-64486.83,"off":0.0,"pilot":4.719240497222222,"zone":"FR","v":20,"ref":"DE-LU","choice":"thinking","parts":{"agreement_wins":223,"recovered":3445.29,"agreement_loss":5094.24,"disagreement_loss":69.49000000000001,"fee":1.65401935,"example":{"hour":"2025-08-05 11:00 UTC","price":-24.02,"s":34.93488769088668,"t":35.45667934646087,"cal_s":12.318463391883236}},"gains":[190.39,87.47,-42.05],"extra":1.7240126472222224,"changed":20,"changed_cal":29},{"standard":9438.95598065,"thinking":8838.522804113887,"oracle":9784.28,"cal_s":8928.69598065,"cal_t":8661.402804113888,"rule":8658.215648391666,"cal_oracle":8988.88,"local":6711.53,"on":-20806.83,"off":0.0,"pilot":4.719240497222222,"zone":"FR","v":40,"ref":"DE-LU","choice":"thinking","parts":{"agreement_wins":507,"recovered":12557.11,"agreement_loss":13191.98,"disagreement_loss":219.06,"fee":1.65401935,"example":{"hour":"2025-08-05 13:00 UTC","price":-14.94,"s":42.56005298842278,"t":41.99918302168886,"cal_s":10.749308849247292}},"gains":[-41.4,41.98,15.11],"extra":1.7240126472222224,"changed":49,"changed_cal":15},{"standard":24519.64598065,"thinking":23668.592804113887,"oracle":24802.71,"cal_s":33278.95598065,"cal_t":33246.182804113894,"rule":33274.244805913884,"cal_oracle":33686.13,"local":32726.05,"on":22873.170000000002,"off":0.0,"pilot":4.719240497222222,"zone":"FR","v":60,"ref":"DE-LU","choice":"standard","parts":{"agreement_wins":642,"recovered":20505.54,"agreement_loss":11899.18,"disagreement_loss":128.45999999999998,"fee":1.65401935,"example":{"hour":"2025-08-05 14:00 UTC","price":-14.44,"s":62.658390315482706,"t":62.91103015200796,"cal_s":8.085634960835703}},"gains":[-34.4,178.44,-224.57],"extra":1.7240126472222224,"changed":42,"changed_cal":29},{"standard":56535.78598065,"thinking":55428.22280411389,"oracle":57449.4,"cal_s":66597.36598065,"cal_t":66612.72280411389,"rule":66592.6548059139,"cal_oracle":66676.52,"local":66553.17,"on":66553.17,"off":0.0,"pilot":4.719240497222222,"zone":"FR","v":80,"ref":"DE-LU","choice":"standard","parts":{"agreement_wins":568,"recovered":19024.16,"agreement_loss":9815.21,"disagreement_loss":59.33,"fee":1.65401935,"example":{"hour":"2025-08-05 03:00 UTC","price":-0.11,"s":88.93017895767552,"t":89.5418584589958,"cal_s":27.123699674020923}},"gains":[0.0,199.5,0.0],"extra":1.7240126472222224,"changed":79,"changed_cal":4},{"standard":98021.47598065001,"thinking":98188.4528041139,"oracle":98667.39,"cal_s":110231.51598065,"cal_t":110229.81280411388,"rule":110226.8048059139,"cal_oracle":110233.17,"local":110233.17,"on":110233.17,"off":0.0,"pilot":4.719240497222222,"zone":"FR","v":100,"ref":"DE-LU","choice":"standard","parts":{"agreement_wins":378,"recovered":14490.1,"agreement_loss":2907.29,"disagreement_loss":17.03,"fee":1.65401935,"example":{"hour":"2025-09-22 15:00 UTC","price":-0.01,"s":102.16639453718378,"t":102.06608751630789,"cal_s":26.390450098456885}},"gains":[0.0,0.0,0.0],"extra":1.7240126472222224,"changed":33,"changed_cal":0},{"standard":144774.47598065,"thinking":144746.69280411387,"oracle":145035.81,"cal_s":153911.51598065,"cal_t":153909.81280411387,"rule":153906.8048059139,"cal_oracle":153913.17,"local":153913.17,"on":153913.17,"off":0.0,"pilot":4.719240497222222,"zone":"FR","v":120,"ref":"DE-LU","choice":"standard","parts":{"agreement_wins":216,"recovered":9602.43,"agreement_loss":666.13,"disagreement_loss":58.94,"fee":1.65401935,"example":{"hour":"2025-09-22 16:00 UTC","price":1.54,"s":163.76609428343056,"t":164.00404995059966,"cal_s":63.05339045101263}},"gains":[0.0,0.0,0.0],"extra":1.7240126472222224,"changed":10,"changed_cal":0},{"standard":214771.94598065,"thinking":214920.63280411388,"oracle":214948.04,"cal_s":219431.51598064997,"cal_t":219429.81280411387,"rule":219426.80480591388,"cal_oracle":219433.16999999998,"local":219433.16999999998,"on":219433.16999999998,"off":0.0,"pilot":4.719240497222222,"zone":"FR","v":150,"ref":"DE-LU","choice":"standard","parts":{"agreement_wins":67,"recovered":4640.17,"agreement_loss":155.04,"disagreement_loss":0.0,"fee":1.65401935,"example":{"hour":"2025-09-22 16:00 UTC","price":1.54,"s":163.76609428343056,"t":164.00404995059966,"cal_s":63.05339045101263}},"gains":[0.0,0.0,0.0],"extra":1.7240126472222224,"changed":4,"changed_cal":0},{"standard":-4744.26401935,"thinking":-4284.747195886111,"oracle":-4042.6299999999997,"cal_s":-1.65401935,"cal_t":-3.357195886111111,"rule":-6.365194086111111,"cal_oracle":0.0,"local":0.0,"on":-238700.54,"off":0.0,"pilot":4.719240497222222,"zone":"IT_NORD","v":0,"ref":"DE-LU","choice":"standard","parts":{"agreement_wins":58,"recovered":4042.63,"agreement_loss":0.0,"disagreement_loss":0.0,"fee":1.65401935,"example":{"hour":"2025-07-05 14:00 UTC","price":115.0,"s":-1.5584946405699895,"t":-7.231044851369226,"cal_s":73.28544000417054}},"gains":[0.0,0.0,0.0],"extra":1.7240126472222224,"changed":12,"changed_cal":0},{"standard":-9744.39401935,"thinking":-9337.287195886112,"oracle":-8845.01,"cal_s":-1.65401935,"cal_t":-3.357195886111111,"rule":-6.365194086111111,"cal_oracle":0.0,"local":0.0,"on":-195020.54,"off":0.0,"pilot":4.719240497222222,"zone":"IT_NORD","v":20,"ref":"DE-LU","choice":"standard","parts":{"agreement_wins":161,"recovered":8893.01,"agreement_loss":48.0,"disagreement_loss":0.0,"fee":1.65401935,"example":{"hour":"2025-07-19 08:00 UTC","price":117.99,"s":14.851135210942886,"t":16.145699450272595,"cal_s":82.477379179289}},"gains":[0.0,0.0,0.0],"extra":1.7240126472222224,"changed":20,"changed_cal":0},{"standard":-17005.20401935,"thinking":-15350.087195886112,"oracle":-14718.96,"cal_s":-1.65401935,"cal_t":-3.357195886111111,"rule":-6.365194086111111,"cal_oracle":0.0,"local":0.0,"on":-151340.54,"off":0.0,"pilot":4.719240497222222,"zone":"IT_NORD","v":40,"ref":"DE-LU","choice":"standard","parts":{"agreement_wins":301,"recovered":15160.7,"agreement_loss":441.74,"disagreement_loss":0.0,"fee":1.65401935,"example":{"hour":"2025-07-04 12:00 UTC","price":125.91,"s":22.287447961157916,"t":25.2636366783753,"cal_s":69.79640123983704}},"gains":[0.0,0.0,0.0],"extra":1.7240126472222224,"changed":49,"changed_cal":0},{"standard":-19269.34401935,"thinking":-19122.527195886112,"oracle":-18308.09,"cal_s":-276.87401934999997,"cal_t":-292.0471958861111,"rule":-281.58519408611113,"cal_oracle":-212.63,"local":-4873.7,"on":-107660.54000000001,"off":0.0,"pilot":4.719240497222222,"zone":"IT_NORD","v":60,"ref":"DE-LU","choice":"standard","parts":{"agreement_wins":483,"recovered":18953.25,"agreement_loss":920.38,"disagreement_loss":0.0,"fee":1.65401935,"example":{"hour":"2025-07-04 14:00 UTC","price":130.0,"s":41.68209586860611,"t":44.88177806360275,"cal_s":88.20055265431287}},"gains":[-55.0,-60.0,-63.8],"extra":1.7240126472222224,"changed":42,"changed_cal":8},{"standard":-20919.77401935,"thinking":-20518.977195886113,"oracle":-19672.55,"cal_s":-2268.9740193499997,"cal_t":-2209.347195886111,"rule":-2273.6851940861106,"cal_oracle":-2205.99,"local":-4528.9,"on":-63980.54,"off":0.0,"pilot":4.719240497222222,"zone":"IT_NORD","v":80,"ref":"DE-LU","choice":"standard","parts":{"agreement_wins":672,"recovered":17754.11,"agreement_loss":348.88,"disagreement_loss":0.0,"fee":1.65401935,"example":{"hour":"2025-07-11 15:00 UTC","price":131.41,"s":65.03369978806458,"t":67.70575253909828,"cal_s":100.89102147338178}},"gains":[-25.44,-74.99,-205.11],"extra":1.7240126472222224,"changed":79,"changed_cal":5},{"standard":-4855.89401935,"thinking":-5046.09719588611,"oracle":-4662.91,"cal_s":1976.7759806500005,"cal_t":1930.9728041138892,"rule":1927.7856483916669,"cal_oracle":2099.32,"local":527.9600000000005,"on":-20300.54,"off":0.0,"pilot":4.719240497222222,"zone":"IT_NORD","v":100,"ref":"DE-LU","choice":"thinking","parts":{"agreement_wins":486,"recovered":6893.55,"agreement_loss":252.21000000000004,"disagreement_loss":0.0,"fee":1.65401935,"example":{"hour":"2025-07-01 16:00 UTC","price":150.0,"s":90.52295820435268,"t":88.12009480295325,"cal_s":117.31339925851972}},"gains":[-61.51,107.33,1.34],"extra":1.7240126472222224,"changed":33,"changed_cal":31},{"standard":27010.59598065,"thinking":26958.792804113888,"oracle":27067.47,"cal_s":27709.735980650003,"cal_t":27635.10280411389,"rule":27631.915648391667,"cal_oracle":27711.39,"local":26729.28,"on":23379.46,"off":0.0,"pilot":4.719240497222222,"zone":"IT_NORD","v":120,"ref":"DE-LU","choice":"thinking","parts":{"agreement_wins":99,"recovered":1146.22,"agreement_loss":497.30000000000007,"disagreement_loss":5.0,"fee":1.65401935,"example":{"hour":"2025-07-01 17:00 UTC","price":223.54,"s":117.74395700473258,"t":114.45642095124714,"cal_s":134.97925363452373}},"gains":[1.74,7.86,63.45],"extra":1.7240126472222224,"changed":10,"changed_cal":7},{"standard":88278.23598065,"thinking":88275.87280411388,"oracle":88308.61,"cal_s":88807.12598065,"cal_t":88831.92280411388,"rule":88802.4148059139,"cal_oracle":88835.28,"local":88899.45999999999,"on":88899.45999999999,"off":0.0,"pilot":4.719240497222222,"zone":"IT_NORD","v":150,"ref":"DE-LU","choice":"standard","parts":{"agreement_wins":47,"recovered":769.15,"agreement_loss":260.66999999999996,"disagreement_loss":8.310000000000002,"fee":1.65401935,"example":{"hour":"2025-07-28 18:00 UTC","price":116.5,"s":151.53890214806518,"t":151.89063975620272,"cal_s":145.2420350493109}},"gains":[0.0,0.0,0.0],"extra":1.7240126472222224,"changed":4,"changed_cal":2},{"standard":-1473.10401935,"thinking":-1271.067195886111,"oracle":-1228.67,"cal_s":-21.66401935,"cal_t":-15.917195886111115,"rule":-26.375194086111108,"cal_oracle":-12.560000000000002,"local":0.0,"on":-216017.75,"off":0.0,"pilot":4.719240497222222,"zone":"PL","v":0,"ref":"DE-LU","choice":"standard","parts":{"agreement_wins":32,"recovered":1444.78,"agreement_loss":233.92000000000002,"disagreement_loss":2.1999999999999997,"fee":1.65401935,"example":{"hour":"2025-07-27 12:00 UTC","price":104.62,"s":-9.998042166078292,"t":-5.912746090412147,"cal_s":20.009031631339003}},"gains":[0.0,-74.09,0.0],"extra":1.7240126472222224,"changed":12,"changed_cal":1},{"standard":-4353.52401935,"thinking":-3825.347195886111,"oracle":-3594.5099999999998,"cal_s":97.51598064999999,"cal_t":281.7728041138889,"rule":92.80480591388888,"cal_oracle":342.92,"local":-4430.76,"on":-172337.75,"off":0.0,"pilot":4.719240497222222,"zone":"PL","v":20,"ref":"DE-LU","choice":"standard","parts":{"agreement_wins":77,"recovered":4598.32,"agreement_loss":816.96,"disagreement_loss":87.67999999999999,"fee":1.65401935,"example":{"hour":"2025-08-30 13:00 UTC","price":115.77,"s":10.966611193905678,"t":15.284867746386679,"cal_s":40.25827416662479}},"gains":[-264.55,-71.12,42.66],"extra":1.7240126472222224,"changed":20,"changed_cal":9},{"standard":-4218.544019350001,"thinking":-3508.6271958861107,"oracle":-2863.65,"cal_s":-528.67401935,"cal_t":-264.797195886111,"rule":-267.98435160833327,"cal_oracle":11.880000000000027,"local":-5583.06,"on":-128657.75,"off":0.0,"pilot":4.719240497222222,"zone":"PL","v":40,"ref":"DE-LU","choice":"thinking","parts":{"agreement_wins":83,"recovered":3690.74,"agreement_loss":1069.09,"disagreement_loss":285.02,"fee":1.65401935,"example":{"hour":"2025-09-13 13:00 UTC","price":144.13,"s":19.509106404247817,"t":26.17105904815998,"cal_s":46.74037671444103}},"gains":[111.32,134.59,-29.1],"extra":1.7240126472222224,"changed":49,"changed_cal":27},{"standard":853.87598065,"thinking":987.7128041138885,"oracle":1608.6899999999996,"cal_s":4005.5459806500003,"cal_t":4057.5428041138894,"rule":4054.3556483916673,"cal_oracle":4294.54,"local":525.7800000000001,"on":-84977.75,"off":0.0,"pilot":4.719240497222222,"zone":"PL","v":60,"ref":"DE-LU","choice":"thinking","parts":{"agreement_wins":93,"recovered":3149.88,"agreement_loss":669.66,"disagreement_loss":81.71000000000001,"fee":1.65401935,"example":{"hour":"2025-09-13 14:00 UTC","price":187.74,"s":40.96363438905703,"t":48.63499777292088,"cal_s":69.32173712372571}},"gains":[162.45,356.95,3.76],"extra":1.7240126472222224,"changed":42,"changed_cal":18},{"standard":7587.995980649999,"thinking":7637.192804113889,"oracle":8269.72,"cal_s":13820.83598065,"cal_t":13904.002804113888,"rule":13900.815648391666,"cal_oracle":14013.73,"local":12773.84,"on":-41297.75,"off":0.0,"pilot":4.719240497222222,"zone":"PL","v":80,"ref":"DE-LU","choice":"thinking","parts":{"agreement_wins":380,"recovered":6567.2699999999995,"agreement_loss":945.41,"disagreement_loss":69.08999999999999,"fee":1.65401935,"example":{"hour":"2025-08-31 15:00 UTC","price":160.96,"s":57.67335348177519,"t":63.996918609733704,"cal_s":94.59936731945933}},"gains":[12.01,46.04,-47.12],"extra":1.7240126472222224,"changed":79,"changed_cal":23},{"standard":28896.31598065,"thinking":28598.26280411389,"oracle":28992.57,"cal_s":31099.64598065,"cal_t":30963.522804113887,"rule":30960.335648391665,"cal_oracle":31154.29,"local":29015.28,"on":2382.2499999999995,"off":0.0,"pilot":4.719240497222222,"zone":"PL","v":100,"ref":"DE-LU","choice":"thinking","parts":{"agreement_wins":174,"recovered":2755.9500000000003,"agreement_loss":602.47,"disagreement_loss":44.75,"fee":1.65401935,"example":{"hour":"2025-07-02 16:00 UTC","price":193.93,"s":89.67597915778714,"t":87.69938799476624,"cal_s":123.55154340938542}},"gains":[64.58,26.2,-18.08],"extra":1.7240126472222224,"changed":33,"changed_cal":31},{"standard":60232.43598065,"thinking":60169.34280411389,"oracle":60306.09,"cal_s":62090.22598065,"cal_t":61972.69280411389,"rule":62085.51480591389,"cal_oracle":62193.65,"local":61357.81,"on":46062.25,"off":0.0,"pilot":4.719240497222222,"zone":"PL","v":120,"ref":"DE-LU","choice":"standard","parts":{"agreement_wins":107,"recovered":2742.0,"agreement_loss":914.4699999999999,"disagreement_loss":41.74000000000001,"fee":1.65401935,"example":{"hour":"2025-07-01 17:00 UTC","price":304.85,"s":117.74395700473258,"t":114.45642095124714,"cal_s":144.25705022863787}},"gains":[-49.92,9.29,-33.82],"extra":1.7240126472222224,"changed":10,"changed_cal":14},{"standard":117713.51598065,"thinking":117652.4328041139,"oracle":117794.3,"cal_s":118686.69598065001,"cal_t":118636.1728041139,"rule":118632.98564839168,"cal_oracle":118704.63,"local":114648.46,"on":111582.25,"off":0.0,"pilot":4.719240497222222,"zone":"PL","v":150,"ref":"DE-LU","choice":"thinking","parts":{"agreement_wins":49,"recovered":1978.04,"agreement_loss":1083.99,"disagreement_loss":0.0,"fee":1.65401935,"example":{"hour":"2025-07-01 19:00 UTC","price":399.83,"s":147.45497065395816,"t":144.95149973058702,"cal_s":158.2053658118917}},"gains":[-17.64,29.6,36.29],"extra":1.7240126472222224,"changed":4,"changed_cal":5},{"standard":-948.5990451805555,"thinking":-738.8786521000001,"oracle":-707.76,"cal_s":-79.92904518055556,"cal_t":-74.61865209999999,"rule":-84.660447675,"cal_oracle":-71.25999999999999,"local":0.0,"on":-139617.62,"off":0.0,"pilot":4.73717565,"zone":"EE","v":0,"ref":"DK2","choice":"standard","parts":{"agreement_wins":32,"recovered":629.45,"agreement_loss":0.0,"disagreement_loss":0.0,"fee":1.6190451805555557,"example":{"hour":"2025-08-31 12:00 UTC","price":100.95,"s":-9.468885478491998,"t":-4.131763227869984,"cal_s":2.2926349951480196}},"gains":[0.0,-0.02,-5.74],"extra":1.729967505555556,"changed":13,"changed_cal":2},{"standard":-167.97904518055574,"thinking":-524.1486521,"oracle":-166.36000000000013,"cal_s":257.5709548194444,"cal_t":-45.16865210000001,"rule":252.83955232499997,"cal_oracle":283.38999999999993,"local":-1963.3400000000001,"on":-95937.62,"off":0.0,"pilot":4.73717565,"zone":"EE","v":20,"ref":"DK2","choice":"standard","parts":{"agreement_wins":19,"recovered":948.74,"agreement_loss":448.22,"disagreement_loss":74.97,"fee":1.6190451805555557,"example":{"hour":"2025-08-22 12:00 UTC","price":199.9,"s":15.593186383951625,"t":13.305805186548735,"cal_s":21.402947263012642}},"gains":[-36.99,-16.37,-41.56],"extra":1.729967505555556,"changed":9,"changed_cal":6},{"standard":3741.150954819444,"thinking":3511.1913479,"oracle":4023.96,"cal_s":3487.3109548194443,"cal_t":3682.2313479,"rule":3482.579552325,"cal_oracle":3953.85,"local":1014.9100000000003,"on":-52257.62,"off":0.0,"pilot":4.73717565,"zone":"EE","v":40,"ref":"DK2","choice":"standard","parts":{"agreement_wins":36,"recovered":910.53,"agreement_loss":1108.04,"disagreement_loss":337.52,"fee":1.6190451805555557,"example":{"hour":"2025-08-23 15:00 UTC","price":97.05,"s":37.5590164935281,"t":33.02721880023369,"cal_s":49.09702963119871}},"gains":[125.44,-275.88,-225.42],"extra":1.729967505555556,"changed":24,"changed_cal":22},{"standard":17296.510954819445,"thinking":17636.251347899997,"oracle":19354.76,"cal_s":24046.500954819443,"cal_t":24107.791347899998,"rule":24041.769552325,"cal_oracle":24611.53,"local":21998.23,"on":-8577.619999999999,"off":0.0,"pilot":4.73717565,"zone":"EE","v":60,"ref":"DK2","choice":"standard","parts":{"agreement_wins":226,"recovered":10186.07,"agreement_loss":4169.41,"disagreement_loss":1323.3,"fee":1.6190451805555557,"example":{"hour":"2025-08-22 15:00 UTC","price":349.36,"s":53.82308516504081,"t":47.358204692281774,"cal_s":67.17905687220207}},"gains":[37.81,-434.88,-320.57],"extra":1.729967505555556,"changed":88,"changed_cal":22},{"standard":52659.70095481944,"thinking":52746.5713479,"oracle":53580.54,"cal_s":54356.190954819445,"cal_t":54221.4213479,"rule":54351.459552325,"cal_oracle":55003.29,"local":49400.26,"on":35102.38,"off":0.0,"pilot":4.73717565,"zone":"EE","v":80,"ref":"DK2","choice":"standard","parts":{"agreement_wins":92,"recovered":5049.65,"agreement_loss":3588.69,"disagreement_loss":683.69,"fee":1.6190451805555557,"example":{"hour":"2025-08-22 16:00 UTC","price":467.22,"s":77.12067947089284,"t":66.26091354405878,"cal_s":97.79128900651992}},"gains":[-41.91,-85.0,-109.89],"extra":1.729967505555556,"changed":42,"changed_cal":27},{"standard":88376.38095481944,"thinking":87413.8913479,"oracle":88854.51,"cal_s":88722.85095481944,"cal_t":88933.6513479,"rule":88930.46396050554,"cal_oracle":89270.18,"local":84586.22,"on":78782.38,"off":0.0,"pilot":4.73717565,"zone":"EE","v":100,"ref":"DK2","choice":"thinking","parts":{"agreement_wins":97,"recovered":4699.73,"agreement_loss":4260.63,"disagreement_loss":569.14,"fee":1.6190451805555557,"example":{"hour":"2025-08-28 16:00 UTC","price":450.0,"s":96.63531509190972,"t":97.48363414847846,"cal_s":118.47743593107354}},"gains":[166.09,-63.07,45.43],"extra":1.729967505555556,"changed":35,"changed_cal":19},{"standard":127494.49095481944,"thinking":127526.3913479,"oracle":127928.93,"cal_s":127573.09095481945,"cal_t":127662.5013479,"rule":127568.359552325,"cal_oracle":128154.53,"local":126520.16,"on":122462.38,"off":0.0,"pilot":4.73717565,"zone":"EE","v":120,"ref":"DK2","choice":"standard","parts":{"agreement_wins":64,"recovered":3403.3,"agreement_loss":3506.44,"disagreement_loss":251.07999999999998,"fee":1.6190451805555557,"example":{"hour":"2025-08-22 17:00 UTC","price":329.14,"s":106.10697352834976,"t":93.71992216157916,"cal_s":129.92615285657087}},"gains":[-110.12,107.62,-24.16],"extra":1.729967505555556,"changed":18,"changed_cal":16},{"standard":190221.28095481946,"thinking":189885.3413479,"oracle":190228.59,"cal_s":190269.58095481945,"cal_t":190195.46134789998,"rule":190264.849552325,"cal_oracle":190482.09,"local":187982.38,"on":187982.38,"off":0.0,"pilot":4.73717565,"zone":"EE","v":150,"ref":"DK2","choice":"standard","parts":{"agreement_wins":18,"recovered":998.19,"agreement_loss":710.03,"disagreement_loss":245.55,"fee":1.6190451805555557,"example":{"hour":"2025-09-12 17:00 UTC","price":300.0,"s":146.07384768314375,"t":146.83582135623698,"cal_s":168.54978762249658}},"gains":[-113.37,137.39,-137.34],"extra":1.729967505555556,"changed":7,"changed_cal":10},{"standard":-955.8690451805555,"thinking":-745.5886521,"oracle":-714.47,"cal_s":-119.18904518055557,"cal_t":-86.4386521,"rule":-123.920447675,"cal_oracle":-83.08,"local":0.0,"on":-86810.4,"off":0.0,"pilot":4.73717565,"zone":"FI","v":0,"ref":"DK2","choice":"standard","parts":{"agreement_wins":27,"recovered":596.9,"agreement_loss":0.0,"disagreement_loss":0.0,"fee":1.6190451805555557,"example":{"hour":"2025-08-31 12:00 UTC","price":100.95,"s":-9.468885478491998,"t":-4.131763227869984,"cal_s":0.5328909593107625}},"gains":[0.0,2.8,-6.46],"extra":1.729967505555556,"changed":13,"changed_cal":4},{"standard":-181.6090451805557,"thinking":-541.9386521,"oracle":-179.9900000000001,"cal_s":383.60095481944455,"cal_t":72.48134790000015,"rule":378.86955232500014,"cal_oracle":571.4399999999998,"local":-2154.93,"on":-43130.4,"off":0.0,"pilot":4.73717565,"zone":"FI","v":20,"ref":"DK2","choice":"standard","parts":{"agreement_wins":445,"recovered":6343.64,"agreement_loss":5482.31,"disagreement_loss":296.12,"fee":1.6190451805555557,"example":{"hour":"2025-08-22 10:00 UTC","price":175.86,"s":18.907824517379716,"t":15.50669860553369,"cal_s":26.36340553731513}},"gains":[-30.53,25.71,-38.6],"extra":1.729967505555556,"changed":9,"changed_cal":26},{"standard":4066.770954819444,"thinking":3778.9713478999997,"oracle":4321.95,"cal_s":16037.290954819444,"cal_t":16237.081347899999,"rule":16233.893960505555,"cal_oracle":16928.04,"local":14751.849999999999,"on":549.6,"off":0.0,"pilot":4.73717565,"zone":"FI","v":40,"ref":"DK2","choice":"thinking","parts":{"agreement_wins":768,"recovered":23031.89,"agreement_loss":10927.83,"disagreement_loss":387.1,"fee":1.6190451805555557,"example":{"hour":"2025-08-15 01:00 UTC","price":-6.32,"s":72.35810279533669,"t":73.48678640043737,"cal_s":13.853349319409359}},"gains":[357.44,391.98,-641.85],"extra":1.729967505555556,"changed":24,"changed_cal":50},{"standard":20326.040954819444,"thinking":21482.301347899996,"oracle":22956.29,"cal_s":47272.60095481944,"cal_t":47041.211347899996,"rule":47038.023960505554,"cal_oracle":47668.6,"local":43837.51,"on":44229.6,"off":0.0,"pilot":4.73717565,"zone":"FI","v":60,"ref":"DK2","choice":"thinking","parts":{"agreement_wins":875,"recovered":39472.94,"agreement_loss":14471.55,"disagreement_loss":683.46,"fee":1.6190451805555557,"example":{"hour":"2025-08-15 01:00 UTC","price":-6.32,"s":72.35810279533669,"t":73.48678640043737,"cal_s":13.853349319409359}},"gains":[363.99,107.97,-255.56],"extra":1.729967505555556,"changed":88,"changed_cal":22},{"standard":72088.71095481944,"thinking":72060.1413479,"oracle":73267.38,"cal_s":88063.73095481945,"cal_t":87786.3413479,"rule":87783.15396050554,"cal_oracle":88153.53,"local":87909.59999999999,"on":87909.59999999999,"off":0.0,"pilot":4.73717565,"zone":"FI","v":80,"ref":"DK2","choice":"thinking","parts":{"agreement_wins":477,"recovered":26163.29,"agreement_loss":11046.710000000001,"disagreement_loss":318.61,"fee":1.6190451805555557,"example":{"hour":"2025-08-15 21:00 UTC","price":-2.43,"s":87.47336350272988,"t":91.04245028984546,"cal_s":17.447050875807474}},"gains":[0.0,46.4,80.0],"extra":1.729967505555556,"changed":42,"changed_cal":7},{"standard":120640.36095481944,"thinking":119541.18134790001,"oracle":121411.94,"cal_s":131587.98095481945,"cal_t":131586.24134789998,"rule":131583.249552325,"cal_oracle":131589.6,"local":131589.6,"on":131589.6,"off":0.0,"pilot":4.73717565,"zone":"FI","v":100,"ref":"DK2","choice":"standard","parts":{"agreement_wins":240,"recovered":16017.77,"agreement_loss":5170.04,"disagreement_loss":670.0699999999999,"fee":1.6190451805555557,"example":{"hour":"2025-08-15 18:00 UTC","price":-1.01,"s":127.73507811017572,"t":132.68043545198432,"cal_s":42.67982505232883}},"gains":[0.0,0.0,0.0],"extra":1.729967505555556,"changed":35,"changed_cal":0},{"standard":169303.97095481947,"thinking":168149.2913479,"oracle":169603.98,"cal_s":175267.98095481945,"cal_t":175266.24134789998,"rule":175263.249552325,"cal_oracle":175269.6,"local":175269.6,"on":175269.6,"off":0.0,"pilot":4.73717565,"zone":"FI","v":120,"ref":"DK2","choice":"standard","parts":{"agreement_wins":103,"recovered":8000.43,"agreement_loss":2243.22,"disagreement_loss":91.59,"fee":1.6190451805555557,"example":{"hour":"2025-08-15 18:00 UTC","price":-1.01,"s":127.73507811017572,"t":132.68043545198432,"cal_s":42.67982505232883}},"gains":[0.0,0.0,0.0],"extra":1.729967505555556,"changed":18,"changed_cal":0},{"standard":238810.67095481945,"thinking":238395.5313479,"oracle":239005.35,"cal_s":240787.98095481945,"cal_t":240786.24134789998,"rule":240783.249552325,"cal_oracle":240789.6,"local":240789.6,"on":240789.6,"off":0.0,"pilot":4.73717565,"zone":"FI","v":150,"ref":"DK2","choice":"standard","parts":{"agreement_wins":27,"recovered":2453.95,"agreement_loss":669.7,"disagreement_loss":0.0,"fee":1.6190451805555557,"example":{"hour":"2025-09-03 17:00 UTC","price":1.56,"s":170.9436869841152,"t":174.99309788215172,"cal_s":72.94576224996102}},"gains":[0.0,0.0,0.0],"extra":1.729967505555556,"changed":7,"changed_cal":0},{"standard":-854.3790451805555,"thinking":-634.9586521,"oracle":-603.84,"cal_s":-464.34904518055555,"cal_t":-214.2586521,"rule":-469.08044767499996,"cal_oracle":-203.79,"local":0.0,"on":-150500.15,"off":0.0,"pilot":4.73717565,"zone":"LT","v":0,"ref":"DK2","choice":"standard","parts":{"agreement_wins":9,"recovered":141.11,"agreement_loss":0.0,"disagreement_loss":0.0,"fee":1.6190451805555557,"example":{"hour":"2025-08-24 09:00 UTC","price":70.9,"s":-3.181906774554804,"t":-2.187042558609508,"cal_s":4.470960986059879}},"gains":[0.0,25.81,-44.19],"extra":1.729967505555556,"changed":13,"changed_cal":13},{"standard":76.2009548194443,"thinking":-149.81865210000015,"oracle":90.93999999999988,"cal_s":459.93095481944437,"cal_t":319.53134789999996,"rule":455.19955232499996,"cal_oracle":497.11999999999995,"local":-1860.69,"on":-106820.15,"off":0.0,"pilot":4.73717565,"zone":"LT","v":20,"ref":"DK2","choice":"standard","parts":{"agreement_wins":20,"recovered":699.55,"agreement_loss":259.65,"disagreement_loss":69.29,"fee":1.6190451805555557,"example":{"hour":"2025-08-22 12:00 UTC","price":123.94,"s":15.593186383951625,"t":13.305805186548735,"cal_s":24.370288507868118}},"gains":[-27.22,-0.65,-105.27],"extra":1.729967505555556,"changed":9,"changed_cal":13},{"standard":4033.3909548194447,"thinking":3820.5713479,"oracle":4302.18,"cal_s":3456.3709548194443,"cal_t":3508.7213479,"rule":3505.5339605055556,"cal_oracle":4017.1699999999996,"local":916.4299999999998,"on":-63140.15,"off":0.0,"pilot":4.73717565,"zone":"LT","v":40,"ref":"DK2","choice":"thinking","parts":{"agreement_wins":36,"recovered":760.69,"agreement_loss":1242.04,"disagreement_loss":362.84000000000003,"fee":1.6190451805555557,"example":{"hour":"2025-08-08 11:00 UTC","price":84.92,"s":35.61498908130108,"t":39.66130452038533,"cal_s":43.39581697062303}},"gains":[290.7,35.22,-101.59],"extra":1.729967505555556,"changed":24,"changed_cal":39},{"standard":16528.610954819444,"thinking":16867.361347899998,"oracle":18097.54,"cal_s":19744.430954819443,"cal_t":19937.251347899997,"rule":19739.699552325,"cal_oracle":20641.7,"local":16333.59,"on":-19460.15,"off":0.0,"pilot":4.73717565,"zone":"LT","v":60,"ref":"DK2","choice":"standard","parts":{"agreement_wins":172,"recovered":6406.97,"agreement_loss":3711.91,"disagreement_loss":1046.55,"fee":1.6190451805555557,"example":{"hour":"2025-09-26 03:00 UTC","price":234.83,"s":57.90598699145967,"t":50.274025047630076,"cal_s":72.80506435420239}},"gains":[-341.9,-185.53,-267.12],"extra":1.729967505555556,"changed":88,"changed_cal":45},{"standard":45358.440954819445,"thinking":45472.4713479,"oracle":46088.159999999996,"cal_s":46876.650954819444,"cal_t":46749.4013479,"rule":46871.919552325,"cal_oracle":47546.9,"local":42209.72,"on":24219.85,"off":0.0,"pilot":4.73717565,"zone":"LT","v":80,"ref":"DK2","choice":"standard","parts":{"agreement_wins":83,"recovered":4090.08,"agreement_loss":2733.16,"disagreement_loss":566.8100000000001,"fee":1.6190451805555557,"example":{"hour":"2025-08-22 16:00 UTC","price":386.7,"s":77.12067947089284,"t":66.26091354405878,"cal_s":98.05968766775833}},"gains":[-261.45,-79.79,44.84],"extra":1.729967505555556,"changed":42,"changed_cal":31},{"standard":78746.73095481945,"thinking":78147.9713479,"oracle":79197.29,"cal_s":79966.51095481945,"cal_t":79761.0913479,"rule":79961.779552325,"cal_oracle":80305.18,"local":76122.86,"on":67899.84999999999,"off":0.0,"pilot":4.73717565,"zone":"LT","v":100,"ref":"DK2","choice":"standard","parts":{"agreement_wins":94,"recovered":4321.48,"agreement_loss":3050.29,"disagreement_loss":500.35,"fee":1.6190451805555557,"example":{"hour":"2025-08-28 16:00 UTC","price":450.0,"s":96.63531509190972,"t":97.48363414847846,"cal_s":118.466037099101}},"gains":[-125.57,55.61,-232.04],"extra":1.729967505555556,"changed":35,"changed_cal":19},{"standard":116956.42095481943,"thinking":116985.1713479,"oracle":117387.70999999999,"cal_s":117395.79095481944,"cal_t":117057.7313479,"rule":117054.54396050554,"cal_oracle":117470.23,"local":115841.08,"on":111579.85,"off":0.0,"pilot":4.73717565,"zone":"LT","v":120,"ref":"DK2","choice":"thinking","parts":{"agreement_wins":58,"recovered":2738.4300000000003,"agreement_loss":2480.8,"disagreement_loss":247.93,"fee":1.6190451805555557,"example":{"hour":"2025-09-27 16:00 UTC","price":299.99,"s":106.4232722925576,"t":99.52979727840419,"cal_s":128.7012512601246}},"gains":[22.12,156.38,-43.86],"extra":1.729967505555556,"changed":18,"changed_cal":12},{"standard":179405.84095481946,"thinking":179069.90134789998,"oracle":179413.15,"cal_s":179046.90095481946,"cal_t":179084.4413479,"rule":179081.25396050556,"cal_oracle":179101.6,"local":177099.85,"on":177099.85,"off":0.0,"pilot":4.73717565,"zone":"LT","v":150,"ref":"DK2","choice":"thinking","parts":{"agreement_wins":20,"recovered":1013.55,"agreement_loss":1132.63,"disagreement_loss":245.55,"fee":1.6190451805555557,"example":{"hour":"2025-09-12 17:00 UTC","price":300.0,"s":146.07384768314375,"t":146.83582135623698,"cal_s":170.2762666592683}},"gains":[65.03,55.35,14.67],"extra":1.729967505555556,"changed":7,"changed_cal":4},{"standard":-937.6490451805555,"thinking":-718.2286521,"oracle":-687.11,"cal_s":-402.7590451805556,"cal_t":-151.77865210000002,"rule":-407.490447675,"cal_oracle":-148.42,"local":0.0,"on":-150628.8,"off":0.0,"pilot":4.73717565,"zone":"LV","v":0,"ref":"DK2","choice":"standard","parts":{"agreement_wins":22,"recovered":285.97,"agreement_loss":0.0,"disagreement_loss":0.0,"fee":1.6190451805555557,"example":{"hour":"2025-08-24 09:00 UTC","price":70.9,"s":-3.181906774554804,"t":-2.187042558609508,"cal_s":5.949781617524719}},"gains":[0.0,6.73,-3.43],"extra":1.729967505555556,"changed":13,"changed_cal":6},{"standard":-72.59904518055562,"thinking":-298.6186521000001,"oracle":-57.86000000000005,"cal_s":204.0209548194444,"cal_t":117.66134789999997,"rule":199.28955232499993,"cal_oracle":243.39999999999998,"local":-892.36,"on":-106948.8,"off":0.0,"pilot":4.73717565,"zone":"LV","v":20,"ref":"DK2","choice":"standard","parts":{"agreement_wins":27,"recovered":767.67,"agreement_loss":434.88,"disagreement_loss":69.29,"fee":1.6190451805555557,"example":{"hour":"2025-08-22 12:00 UTC","price":123.94,"s":15.593186383951625,"t":13.305805186548735,"cal_s":27.883004505607325}},"gains":[-69.79,49.36,-40.54],"extra":1.729967505555556,"changed":9,"changed_cal":8},{"standard":3880.2109548194444,"thinking":3667.3913479000003,"oracle":4149.0,"cal_s":3540.680954819444,"cal_t":3525.7213479,"rule":3535.949552325,"cal_oracle":4042.3599999999997,"local":607.6099999999996,"on":-63268.8,"off":0.0,"pilot":4.73717565,"zone":"LV","v":40,"ref":"DK2","choice":"standard","parts":{"agreement_wins":42,"recovered":1058.72,"agreement_loss":1302.58,"disagreement_loss":362.84000000000003,"fee":1.6190451805555557,"example":{"hour":"2025-08-21 13:00 UTC","price":115.51,"s":34.163829001653816,"t":34.7979379975358,"cal_s":41.35602332263566}},"gains":[153.44,-67.78,-305.88],"extra":1.729967505555556,"changed":24,"changed_cal":37},{"standard":16281.180954819445,"thinking":16644.341347899997,"oracle":17874.52,"cal_s":19370.480954819443,"cal_t":19436.591347899997,"rule":19365.749552325,"cal_oracle":20268.04,"local":16048.07,"on":-19588.8,"off":0.0,"pilot":4.73717565,"zone":"LV","v":60,"ref":"DK2","choice":"standard","parts":{"agreement_wins":169,"recovered":6319.97,"agreement_loss":3785.36,"disagreement_loss":1037.03,"fee":1.6190451805555557,"example":{"hour":"2025-09-26 03:00 UTC","price":234.83,"s":57.90598699145967,"t":50.274025047630076,"cal_s":72.80506435420239}},"gains":[65.4,-200.57,-331.04],"extra":1.729967505555556,"changed":88,"changed_cal":45},{"standard":45222.41095481944,"thinking":45347.1613479,"oracle":45962.85,"cal_s":46465.720954819444,"cal_t":46421.631347899995,"rule":46460.989552325,"cal_oracle":47171.78,"local":42048.97,"on":24091.2,"off":0.0,"pilot":4.73717565,"zone":"LV","v":80,"ref":"DK2","choice":"standard","parts":{"agreement_wins":76,"recovered":3816.09,"agreement_loss":2685.02,"disagreement_loss":626.58,"fee":1.6190451805555557,"example":{"hour":"2025-08-22 16:00 UTC","price":386.7,"s":77.12067947089284,"t":66.26091354405878,"cal_s":98.15987030933223}},"gains":[-259.75,-160.77,194.58],"extra":1.729967505555556,"changed":42,"changed_cal":33},{"standard":78618.08095481944,"thinking":78019.32134790001,"oracle":79068.64,"cal_s":79549.91095481944,"cal_t":79769.0113479,"rule":79545.17955232499,"cal_oracle":80117.26,"local":75973.9,"on":67771.2,"off":0.0,"pilot":4.73717565,"zone":"LV","v":100,"ref":"DK2","choice":"standard","parts":{"agreement_wins":92,"recovered":4169.0199999999995,"agreement_loss":3135.57,"disagreement_loss":550.5600000000001,"fee":1.6190451805555557,"example":{"hour":"2025-08-28 16:00 UTC","price":450.0,"s":96.63531509190972,"t":97.48363414847846,"cal_s":118.6149631630767}},"gains":[-520.18,55.61,-117.49],"extra":1.729967505555556,"changed":35,"changed_cal":21},{"standard":116827.77095481944,"thinking":116856.52134790001,"oracle":117259.06,"cal_s":117059.19095481944,"cal_t":116977.4213479,"rule":116974.23396050555,"cal_oracle":117296.42,"local":115712.43,"on":111451.2,"off":0.0,"pilot":4.73717565,"zone":"LV","v":120,"ref":"DK2","choice":"thinking","parts":{"agreement_wins":54,"recovered":2528.31,"agreement_loss":2478.63,"disagreement_loss":247.93,"fee":1.6190451805555557,"example":{"hour":"2025-09-27 16:00 UTC","price":299.99,"s":106.4232722925576,"t":99.52979727840419,"cal_s":128.87462556600178}},"gains":[87.79,156.38,14.16],"extra":1.729967505555556,"changed":18,"changed_cal":14},{"standard":179277.19095481947,"thinking":178941.2513479,"oracle":179284.5,"cal_s":178850.87095481946,"cal_t":179011.0113479,"rule":178846.139552325,"cal_oracle":179014.37,"local":176971.2,"on":176971.2,"off":0.0,"pilot":4.73717565,"zone":"LV","v":150,"ref":"DK2","choice":"standard","parts":{"agreement_wins":21,"recovered":1030.27,"agreement_loss":1216.73,"disagreement_loss":245.55,"fee":1.6190451805555557,"example":{"hour":"2025-09-12 17:00 UTC","price":300.0,"s":146.07384768314375,"t":146.83582135623698,"cal_s":171.71667714482027}},"gains":[86.22,-95.11,0.0],"extra":1.729967505555556,"changed":7,"changed_cal":3}],"means":{"standard":50133.371748984726,"thinking":50051.18785725694,"oracle":50646.6015625,"cal_s":53366.589873984725,"cal_t":53351.65004475694,"rule":53347.900531192885,"cal_oracle":53590.2428125,"local":51768.9703125,"on":1044.7862500000006,"off":0.0},"zones":["FR","ES","IT_NORD","PL","EE","FI","LT","LV"],"values":[0,20,40,60,80,100,120,150],"wins":49,"bought":19,"paidWins":7,"correct":35,"passed":false,"usage":{"DE-LU":{"standard":{"training":{"seconds":2.903674,"tokens":0.0},"predictions":{"seconds":30.943292,"tokens":156000.0}},"thinking":{"training":{"seconds":164.197719,"tokens":107598.0},"predictions":{"seconds":107.608,"tokens":152620.0}}},"DK2":{"standard":{"training":{"seconds":2.078336,"tokens":0.0},"predictions":{"seconds":19.177929,"tokens":156000.0}},"thinking":{"training":{"seconds":163.777772,"tokens":109485.0},"predictions":{"seconds":101.758984,"tokens":152620.0}}}},"errors":{"FR":{"standard":44.48371185693056,"thinking":44.75612305969475,"cal_s":32.88534440370561,"cal_t":32.94080016969314},"ES":{"standard":36.831367827310594,"thinking":37.25052545031046,"cal_s":43.693038328673055,"cal_t":43.700686693791816},"IT_NORD":{"standard":41.73860360192564,"thinking":41.590950010992565,"cal_s":17.649375166494394,"cal_t":17.711536636403824},"PL":{"standard":39.01362692780459,"thinking":38.945960766544665,"cal_s":31.881245333735745,"cal_t":31.804311658878422},"EE":{"standard":52.65680939150408,"thinking":52.70662412724268,"cal_s":50.77561572740437,"cal_t":50.88078851117697},"FI":{"standard":59.88804291198021,"thinking":60.14634773250507,"cal_s":46.79446033712021,"cal_t":47.094529418230344},"LT":{"standard":45.977376684424215,"thinking":45.897810323747244,"cal_s":44.586019020046194,"cal_t":44.59370049690693},"LV":{"standard":46.09670969892214,"thinking":46.0116030732336,"cal_s":44.70381051113453,"cal_t":44.71726004475591}}}</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const study = JSON.parse(el("study").textContent);
+const names = {FR:"France",ES:"Spain",IT_NORD:"Northern Italy",PL:"Poland",EE:"Estonia",FI:"Finland",LT:"Lithuania",LV:"Latvia"};
+const regions = {"DE-LU":"Germany–Luxembourg",DK2:"Eastern Denmark"};
+const modes = {standard:"Standard",thinking:"Thinking micro"};
+const euros = new Intl.NumberFormat("en-IE",{style:"currency",currency:"EUR",minimumFractionDigits:2});
+const amount = x => euros.format(Math.abs(x)<0.005?0:x).replace("-","−");
+const signed = x => x===0?"€0.00":(x>0?"+":"−")+(Math.abs(x)<0.005?"<€0.01":amount(Math.abs(x)));
+const signClass = x => x>0?"gain":x<0?"loss":"";
+const count = n => n.toLocaleString("en-IE");
+const scenario = (zone,v) => study.rows.find(r=>r.zone===zone && r.v===v);
+const tag = (name,txt,cls) => {const node=document.createElement(name);node.textContent=txt;if(cls)node.className=cls;return node};
+const text = (id,txt) => el(id).textContent=txt;
+let current = 80;
+const chartRows = [
+ ["standard","Raw Standard",""],["thinking","Raw micro",""],
+ ["oracle","Perfect raw chooser","bound"],["cal_s","Corrected Standard","accent"],
+ ["cal_t","Corrected micro",""],["rule","SHIFT incl. pilot","accent"]
+];
+function plot(r){
+ const root=el("chart");
+ const head=tag("div","","plot head");
+ head.setAttribute("role","row");
+ for(const name of ["Approach","vs raw Standard","Net euros","Difference"]){
+  const label=tag("span",name,"column");label.setAttribute("role","columnheader");head.append(label);
+ }
+ root.replaceChildren(head);
+ const values=chartRows.map(([key])=>r[key]-r.standard);
+ const left=Math.min(0,...values),right=Math.max(0,...values),scale=100/(right-left||1);
+ const base=-left*scale;
+ for(const [key,title,kind] of chartRows){
+  const d=r[key]-r.standard, row=tag("div","","plot "+kind);
+  row.setAttribute("role","row");
+  const track=tag("div","","track"),bar=tag("i","",d<0?"down":"");
+  const axis=tag("b","");
+  axis.style.left=base+"%";bar.style.left=(base+Math.min(0,d)*scale)+"%";
+  bar.style.width=Math.abs(d)*scale+"%";
+  track.append(axis,bar);
+  row.append(tag("strong",title),track,tag("span",amount(r[key])),tag("span",key==="standard"?"baseline":signed(d),signClass(d)));
+  for(const node of row.children)node.setAttribute("role","cell");
+  root.append(row);
+ }
+}
+function show(){
+ const zone=el("zone").value,r=scenario(zone,current);
+ for(const b of el("values").children)b.setAttribute("aria-pressed",Number(b.value)===current);
+ for(const b of el("matrix").querySelectorAll("button"))b.setAttribute("aria-pressed",b.dataset.zone===zone&&Number(b.value)===current);
+ text("reference",regions[r.ref]+" forecast");
+ text("pick",modes[r.choice]);
+ const direct=r.cal_t-r.cal_s;
+ el("direct-gain").replaceChildren(names[zone]+" at €"+current+" per running hour. Buying micro directly instead of Standard would change earnings by ",
+  tag("strong",signed(direct),signClass(direct))," over 13 weeks. Both prices include the same local adjustment and each mode’s own fees.");
+ const gains=r.gains.reduce((a,b)=>a+b,0),won=r.gains.filter(g=>g>0).length;
+ el("folds").replaceChildren(...r.gains.map((g,i)=>{
+  const cell=tag("span",signed(g),g>0?"won":g<0?"lost":"");
+  cell.prepend(tag("small","Test "+(i+1)));return cell;
+ }));
+ text("decision",won+" of 3 tests won. Total gain "+signed(gains)+" against "+amount(r.extra)+" extra cost.");
+ text("pilot","Full spring bill for both modes "+amount(r.pilot)+".");
+ el("return").replaceChildren("Including both pilot bills, SHIFT earned ",tag("span",signed(r.rule-r.cal_s))," relative to buying corrected Standard directly.");
+ const g=r.parts,e=g.example;
+ text("hour-title",e?e.hour+" · "+names[zone]:"No positive example for this contract");
+ text("hour-detail",e?"The largest hourly recovery came when Standard predicted "+amount(e.s)+" and micro "+amount(e.t)+". Both would "+(e.s<current?"run":"pause")+". The local correction moved Standard to "+amount(e.cal_s)+", so the factory would "+(e.cal_s<current?"run":"pause")+". At the actual price of "+amount(e.price)+", this one decision was worth "+amount(Math.abs(current-e.price))+".":"There was no hour in which changing a shared decision produced a gain.");
+ text("reconcile","Across all 2,184 hours, corrected Standard recovered "+amount(g.recovered)+" in "+g.agreement_wins+" hours where the raw models agreed. It lost "+amount(g.agreement_loss)+" on other agreements and "+amount(g.disagreement_loss)+" where they disagreed. Subtract "+amount(g.fee)+" in model fees. Net difference from the free chooser "+signed(r.cal_s-r.oracle)+".");
+ text("chart-title",names[zone]+" · €"+current+" per running hour");
+ plot(r);
+ const gap=r.cal_s-r.oracle;
+ const outcome=gap===0?"ties the ceiling":(Math.abs(gap)<0.005?"less than €0.01":amount(Math.abs(gap)))+(gap>0?" above the ceiling":" below the ceiling");
+ const relation=gap===0?"Corrected Standard ":"Corrected Standard finishes ";
+ el("summary").replaceChildren(tag("b",relation+outcome+".",signClass(gap)),
+  document.createTextNode(" A perfect, fee-free chooser could earn "+amount(r.oracle-r.standard)+" more than paid raw Standard."));
+ text("caption","The two raw modes disagree in "+count(r.changed)+" of 2,184 hours. After correction they disagree in "+count(r.changed_cal)+". Bars show the change from raw Standard. Higher net earnings are better.");
+ const error=study.errors[zone],use=study.usage[r.ref];
+ text("errors","Root mean squared price error in euros per MWh. Standard moves from "+error.standard.toFixed(2)+" to "+error.cal_s.toFixed(2)+" after correction. Micro moves from "+error.thinking.toFixed(2)+" to "+error.cal_t.toFixed(2)+".");
+ el("meters").replaceChildren();
+ for(const [key,label] of [["standard","Standard"],["thinking","Micro"]]){
+  for(const [stage,title] of [["training","fit"],["predictions","forecasts"]]){
+   const log=use[key][stage];
+   el("meters").append(tag("dt",label+" "+title),tag("dd",log.seconds.toFixed(1)+" s · "+count(log.tokens)+" tokens"));
+  }
+ }
+ el("extra").replaceChildren();
+ for(const [key,label] of [["local","Spring average for each local hour"],["on","Run every hour"],["off","Never run"],["cal_oracle","Perfect chooser after correction"]]){
+  el("extra").append(tag("dt",label),tag("dd",amount(r[key])));
+ }
+}
+function setup(){
+ text("verdict",study.passed?"Passed":"Failed");
+ el("verdict").className=study.passed?"gain":"loss";
+ text("score",study.correct+" / 64");text("wins","Corrected Standard beat even perfect selection of the raw actions in "+study.wins+" of 64 cases.");
+ const m=study.means;
+ const perfect=study.rows.reduce((s,r)=>s+Math.max(0,r.cal_t-r.cal_s),0)/study.rows.length;
+ const margins=study.zones.map(z=>study.rows.filter(r=>r.zone===z).map(r=>r.cal_t-r.cal_s));
+ const uniform=margins.reduce((s,g)=>s+Math.max(0,g.reduce((t,x)=>t+x,0)),0)/study.rows.length;
+ const limit=margins.reduce((s,g)=>s+Math.max(g.filter(x=>x>=0).length,g.filter(x=>x<=0).length),0);
+ text("limit",limit+" / 64");
+ text("market-limit","Now hide the production value. Even with hindsight, assigning one mode per market across all eight contracts could add only "+amount(uniform)+" per contract over corrected Standard. That leaves "+amount(perfect-uniform)+" of the theoretical opportunity out of reach. The upper bound applies to these contracts and equal weights.");
+ const better=study.rows.filter(r=>r.cal_t>r.cal_s);
+ const missed=better.filter(r=>r.choice==="standard").length;
+ text("one-purchase","Suppose the buyer knew the entire summer in advance and could buy the better corrected mode once for each contract. They would earn at most "+amount(perfect)+" more per contract than corrected Standard, after model fees but without paying for a pilot. Our rule earned "+signed(m.rule-m.cal_s)+" including the pilot.");
+ text("mistakes","Corrected micro won "+better.length+" of 64 comparisons. The rule missed "+missed+" wins. Choosing Standard every time would have matched the better mode in "+(64-better.length)+" cases. Changing the mode every hour, with perfect knowledge and no fees, would raise the maximum gain to "+amount(m.cal_oracle-m.cal_s)+".");
+ text("simple","An extra check without TabPFN. The local spring average for each hour beat the free raw chooser by "+amount(m.local-m.oracle)+" on average. Corrected Standard earned another "+amount(m.cal_s-m.local)+" over that simple rule.");
+ text("averages","Mean net earnings per scenario were "+amount(m.rule)+" for SHIFT, "+amount(m.cal_s)+" for corrected Standard and "+amount(m.cal_t)+" for corrected micro.");
+ text("primary","The rule had to beat both raw and both corrected modes, a local average, always running and staying off. The test also required purchases and refusals, positive lower bounds against both corrected modes and stability when removing a location or week.");
+ for(const z of study.zones)el("zone").add(new Option(names[z],z));
+ el("zone").value="PL";
+ text("paid",study.paidWins+" of "+study.bought+" micro purchases beat corrected Standard after pilot fees.");
+ for (const id of ["pl","fi"]) el(id).addEventListener("click",()=>{current=80;el("zone").value=id.toUpperCase();show()});
+ el("zone").addEventListener("change",show);
+ el("matrix").append(tag("span","Site","zone"));
+ for(const v of study.values){
+  const button=tag("button","€"+v);
+  button.value=v;button.addEventListener("click",()=>{current=v;show()});
+  el("values").append(button);el("matrix").append(tag("span","€"+v));
+ }
+ for(const z of study.zones){
+  const label=tag("span","","zone");
+  label.append(tag("span",names[z],"full-name"),tag("span",z==="IT_NORD"?"IT-N":z,"small-name"));
+  el("matrix").append(label);
+  for(const v of study.values){
+   const b=tag("button","");
+   b.dataset.zone=z;b.value=v;
+   b.addEventListener("click",()=>{
+    current=v;el("zone").value=z;show();el("zone").focus({preventScroll:true});
+    document.querySelector(".controls").scrollIntoView({block:"start"});
+   });
+   el("matrix").append(b);
+  }
+ }
+ for(const id of ["direct","ceiling","paid-rule"])el(id).addEventListener("click",()=>drawGrid(id));
+ drawGrid("direct");show();
+}
+function drawGrid(id){
+ const options={
+  "direct":["cal_t","cal_s","Same forecasts. Different winners.","corrected micro minus corrected Standard"],
+  "ceiling":["cal_s","oracle","Can a local correction beat the ceiling?","corrected Standard minus the free raw chooser"],
+  "paid-rule":["rule","cal_s","Did the pilot pay for itself?","paid rule minus corrected Standard"]
+ };
+ const [a,b,title,label]=options[id],diff=r=>r[a]-r[b];
+ for(const key of Object.keys(options))el(key).setAttribute("aria-pressed",key===id);
+ text("matrix-heading",title);
+ text("matrix-info","Each cell shows "+label+" in euros over the summer. A plus means the first option earned more.");
+ const groups=study.zones.map(z=>study.rows.filter(r=>r.zone===z).map(diff));
+ const sites=groups.map(g=>g.reduce((s,x)=>s+x,0)/g.length);
+ const weakest=study.zones[sites.indexOf(Math.min(...sites))];
+ const flips=groups.filter(g=>Math.min(...g)<0 && Math.max(...g)>0).length;
+ const pl=v=>signed(diff(scenario("PL",v)));
+ const mean=study.means[a]-study.means[b];
+ const wins=study.rows.filter(r=>diff(r)>0).length;
+ const m=study.errors.PL;
+ let detail="The lowest regional average was "+signed(Math.min(...sites))+" in "+names[weakest]+".";
+ if(id==="direct")detail="The winner changed in "+flips+" of 8 markets when only the value of production changed. In Poland the price error (RMSE) stayed at "+m.cal_s.toFixed(2)+" for Standard and "+m.cal_t.toFixed(2)+" for micro. The gain from micro went from "+pl(80)+" at €80 to "+pl(100)+" at €100.";
+ text("geography",wins+" of 64 positive. Mean "+signed(mean)+" per contract. "+detail);
+ for(const node of el("matrix").querySelectorAll("button")){
+  const z=node.dataset.zone,v=Number(node.value),d=diff(scenario(z,v));
+  node.className=d>0?"above":d<0?"below":"";
+  node.textContent=d>0?"+":d<0?"−":"=";
+  if(d!==0)node.append(tag("span",Math.abs(d)<1?"<1":count(Math.round(Math.abs(d))),"cell-cue"));
+  node.title=names[z]+", €"+v+" per hour, "+label+" "+signed(d);
+  node.setAttribute("aria-label",node.title);
+ }
+}
+setup();
+</script>
+</body>
+</html>

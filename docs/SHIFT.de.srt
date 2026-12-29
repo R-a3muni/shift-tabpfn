@@ -1,0 +1,138 @@
+1
+00:00:01,100 --> 00:00:03,600
+Mehr zahlen, damit KI länger nachdenkt?
+
+2
+00:00:03,700 --> 00:00:06,780
+Bei dieser Maschine
+kommt es auf den Auftrag an.
+
+3
+00:00:06,870 --> 00:00:11,280
+Wir testeten TabPFN-4
+mit echten Strompreisen.
+
+4
+00:00:11,380 --> 00:00:13,280
+Die Fabrik ist simuliert.
+
+5
+00:00:13,500 --> 00:00:15,500
+Eine Stunde in Polen.
+
+6
+00:00:15,620 --> 00:00:18,850
+Vor Abzug der Stromkosten
+bringt die Produktion 80 €.
+
+7
+00:00:18,940 --> 00:00:20,400
+Standard rät zum Start.
+
+8
+00:00:20,500 --> 00:00:22,800
+Thinking micro rät zum Stopp.
+
+9
+00:00:22,960 --> 00:00:26,900
+Der Strom kostet tatsächlich über 107 €.
+
+10
+00:00:27,030 --> 00:00:29,360
+Abschalten spart fast 28 €.
+
+11
+00:00:29,610 --> 00:00:33,560
+In 13 Wochen entscheiden die Modelle
+nur 23-mal unterschiedlich.
+
+12
+00:00:33,660 --> 00:00:37,340
+Nach Abzug der Kosten
+liegt Thinking 83 € vorn.
+
+13
+00:00:37,800 --> 00:00:39,360
+Ändern wir nur eine Zahl.
+
+14
+00:00:39,480 --> 00:00:42,200
+Dieselbe Maschine,
+jetzt 100 € pro Stunde.
+
+15
+00:00:42,300 --> 00:00:43,600
+Gleiche Prognosen.
+
+16
+00:00:43,700 --> 00:00:47,340
+Diesmal liegt Thinking 136 € hinten.
+
+17
+00:00:47,620 --> 00:00:50,000
+Konnten wir den Sieger vorhersagen?
+
+18
+00:00:50,100 --> 00:00:53,210
+Unsere Regel lag
+in 35 von 64 Fällen richtig.
+
+19
+00:00:53,310 --> 00:00:56,070
+Immer Standard zu wählen
+brachte 40 Treffer.
+
+20
+00:00:56,350 --> 00:01:00,950
+Wir testeten alle vier Einstellungen
+direkt an vier Strommärkten.
+
+21
+00:01:01,180 --> 00:01:05,810
+In Frankreich brauchte micro
+13-mal so lange wie Standard.
+
+22
+00:01:05,910 --> 00:01:08,010
+Der Fehler blieb fast gleich.
+
+23
+00:01:08,110 --> 00:01:10,340
+Doch bei 60 € pro Stunde
+
+24
+00:01:10,440 --> 00:01:15,780
+brachten 14 andere Entscheidungen
+der Fabrik nach Kosten 175 € mehr.
+
+25
+00:01:16,040 --> 00:01:20,460
+Wir testeten einen Plan mit früheren
+Strompreisen für jede Tagesstunde.
+
+26
+00:01:20,560 --> 00:01:24,490
+In 28 von 32 Fällen
+schlug er alle Modelle.
+
+27
+00:01:24,590 --> 00:01:27,670
+In 18 davon wählten alle
+dieselben Stunden.
+
+28
+00:01:27,770 --> 00:01:30,840
+Mit dem Plan entfielen
+sämtliche Modellkosten.
+
+29
+00:01:31,450 --> 00:01:33,480
+Prüfen Sie vor dem Kauf,
+
+30
+00:01:33,580 --> 00:01:35,730
+wo Thinking Ihre Wahl ändern würde.
+
+31
+00:01:35,830 --> 00:01:38,410
+Was wäre jede Änderung wert?
