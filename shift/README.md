@@ -180,6 +180,92 @@ got 33 of 64 right and lost €29.66 per order against adjusted Standard.
 This tests nine weeks instead of twelve and changes the amount of calibration
 data. Neither check was planned before scoring. The hourly replay runs both.
 
+## The time arms
+
+The four direct fits never marked a column as time. On the last day we ran
+the three missing arms on the same 8,736 training rows and 13 forecast weeks.
+All get one extra column that counts the hours since the first training
+hour. [The plan](../experiments/CLOCK.md) fixed the arms, the market order,
+a 1% margin and the verdicts before the first call. Its
+[hash and time](data/clock-plan.txt) are local records.
+
+| RMSE over 2,184 hours | France | Nord Pool | Belgium | PJM |
+|---|---:|---:|---:|---:|
+| Standard | 37.062 | 11.546 | 7.796 | 6.770 |
+| Thinking micro | 37.026 | 11.058 | 8.041 | 6.502 |
+| Standard + hour counter | 37.404 | 8.603 | 7.285 | 6.356 |
+| Thinking micro + hour counter | 37.290 | **8.598** | **7.208** | 6.168 |
+| Thinking micro with `time_col` | **36.967** | 8.629 | 7.420 | **5.885** |
+| Verdict by the plan | NO CHANGE | THE COLUMN EXPLAINS IT | THE COLUMN EXPLAINS IT | CAN'T TELL |
+
+| One fit and 13 forecasts | France | Nord Pool | Belgium | PJM |
+|---|---:|---:|---:|---:|
+| Standard + hour counter, tokens | 156,000 | 156,000 | 156,000 | 156,000 |
+| Standard + hour counter, seconds | 34.9 | 12.0 | 10.7 | 23.4 |
+| Thinking + hour counter, tokens | 240,145 | 228,618 | 228,585 | 240,706 |
+| Thinking + hour counter, seconds | 211.4 | 212.6 | 213.1 | 206.7 |
+| Thinking with `time_col`, tokens | 246,350 | 243,425 | 228,329 | 240,912 |
+| Thinking with `time_col`, seconds | 248.1 | 236.4 | 210.5 | 206.6 |
+
+Daily and monthly token counters agreed for all 168 calls. The counter used
+no extra tokens. Standard without it took 21.3, 19.5, 19.6 and 20.0 seconds,
+so the column was faster in two markets and slower in two. One run each.
+
+**PJM is the one market where Thinking and its time instruction did real
+work.** The plain counter cut Standard's error by 6.1%. Thinking with the
+same counter reached 8.9%. Marking the counter as `time_col` reached 13.1%.
+The plan still says CAN'T TELL. It also asked for more income than
+Standard in five of eight orders and got two: +$445.38 at $20 and +$435.96
+at $40. In the other six orders every arm ran the machine at the same hours
+and Thinking only added $1.37 to the bill.
+
+**Elsewhere the column did the work.** Given the same counter, Thinking was
+0.3% below Standard in France, 0.1% in Nord Pool and 1.1% in Belgium. In
+Belgium the instruction hurt: `time_col` was about 3% above Thinking with the
+plain counter. In France every arm stayed within 1% of bare Standard.
+
+| Income after fees against Standard, summed over eight orders | France | Nord Pool | Belgium | PJM |
+|---|---:|---:|---:|---:|
+| Thinking micro | +207.32 | +758.20 | −253.36 | +249.44 |
+| Standard + hour counter | −603.97 | +5,645.08 | +559.33 | +670.19 |
+| Thinking micro + hour counter | −410.20 | +5,512.33 | +632.81 | +749.72 |
+| Thinking micro with `time_col` | +232.18 | +5,596.19 | +505.27 | +873.13 |
+
+**The column has a bad order too.** At €60 in France it earned
+€1,549.31 less than Standard with an error only 0.9% higher. At €40 in Nord
+Pool it turned a loss of €5,367.12 into a gain of €135.18. After fees the
+plain counter under Standard earned more than Thinking micro in 31 of 32
+orders. In 19 of the 32 both ran the machine at exactly the same hours and
+only the bills differed. Against Standard with the counter, Thinking earned
+more in five orders with the plain counter and in six with `time_col`. The
+hourly schedule still beat all seven model variants in 25 of 32 orders.
+
+**What the markets looked like.** Against the training year, the mean price
+of the test quarter was 85% higher in France, 18% higher in Nord Pool, 13%
+higher in Belgium and 17% lower in PJM. The counter helped in the three
+markets with the smaller shifts. France had single hours up to €874.01 and
+nothing helped there. Four markets cannot establish a rule.
+
+**The third arm ran later.** Thinking with the counter as an ordinary column
+ran about half an hour after the other two, the same evening. Their results
+were known by then. The plan and its margin were not changed.
+
+**Limits.** One fit per arm. The test weeks had been studied before, so this
+is a missing control on known data. The counter runs past its training range
+in every forecast week. It can extend a trend that does not continue.
+
+```sh
+python -B shift/time_arms.py prices
+python -B shift/test_time_arms.py
+```
+
+The first command needs FR.csv, NP.csv, BE.csv and PJM.csv in `prices`, as
+below. It joins the [26,208 forecasts](data/time_forecasts.csv) and the
+[168 metered calls](data/time_meter.csv) to the published prices, recomputes
+every figure above and compares it with [time.csv](data/time.csv). It also
+confirms that the recorded Standard and micro income equals gross income
+minus the recorded bills.
+
 ## Rebuild from hourly prices
 
 The [forecast file](forecasts.csv) contains 34,944 predictions for four

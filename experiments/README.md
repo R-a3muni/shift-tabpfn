@@ -69,6 +69,18 @@ with open(f"{market}-new.jsonl", "x", encoding="utf-8") as out:
 
 Change `market` for each file. Record client version and run date. The example uses the SDK against the same input tables as the historical study. Serialization, model revisions, server load and predictions can change. The offline tests exercise a stand-in estimator. They cannot verify current provider behavior.
 
+## Run the two time arms
+
+[clock.py](clock.py) repeats each market with one extra column that counts the hours. Standard receives it as an ordinary column. Thinking micro receives it as `time_col`. With `--third`, Thinking micro also receives it as an ordinary column. Read [the plan](CLOCK.md) first. One market spends about 400,000 tokens and five minutes, or about 640,000 and nine with the third arm. The runner stops before an arm that the daily limit cannot cover and skips finished arms on restart.
+
+```sh
+python -B clock.py KEYFILE PRICES_DIR run.jsonl --third
+python -B ../shift/time_arms.py --collect run.jsonl
+python -B ../shift/time_arms.py PRICES_DIR --write --chart ../docs/time.svg
+```
+
+`KEYFILE` is a text file holding your token. The last two commands replace the recorded forecasts, meter and chart, so work in a copy. [Results and limits](../shift/README.md#the-time-arms).
+
 ## Read the results
 
 Each mode starts with a fit (week 0), followed by 13 direct or 25 reference predictions. Each reference market uses two fits and 50 predictions. Each prediction contains 168 triples of hour, actual price and forecast, plus weekly MAE and RMSE. Pool squared hourly errors before taking the square root for a full-period RMSE. Elapsed seconds cover each SDK call, excluding table construction and metering. Server fit seconds appear when available.

@@ -2,6 +2,23 @@
 
 # When does TabPFN-4 Thinking pay for itself?
 
+**Before you pay for Thinking, add a column.** We gave Standard one extra column that counts the hours. Its forecast error fell by 25.5% in Nord Pool, 6.6% in Belgium and 6.1% in PJM. It used the same 156,000 tokens and finished in 11 to 35 seconds, against 20 to 21 without the column. Thinking micro on the original table changed the error by −4.2%, +3.1% and −4.0% and took 191 to 194 seconds. In France nothing moved the error by 1%.
+
+| Forecast error against Standard | France | Nord Pool | Belgium | PJM | Tokens | Fit + 13 forecasts |
+|---|---:|---:|---:|---:|---:|---:|
+| Thinking micro | −0.1% | −4.2% | +3.1% | −4.0% | 227,412–243,142 | 191–283 s |
+| **Standard + hour counter** | +0.9% | **−25.5%** | −6.6% | −6.1% | **156,000** | **11–35 s** |
+| Thinking micro + hour counter | +0.6% | **−25.5%** | **−7.5%** | −8.9% | 228,585–240,706 | 207–213 s |
+| Thinking micro, told which column is time | −0.3% | −25.3% | −4.8% | **−13.1%** | 228,329–246,350 | 207–248 s |
+
+![Change in forecast error against total request time in four electricity markets. The hour counter beats Thinking micro in Nord Pool, Belgium and PJM.](docs/time.svg)
+
+**Why we ran this on the last day.** Our four-market study never told Thinking that the rows are ordered in time. `time_col` exists for exactly that and works only with Thinking. So we ran the three missing arms on the same rows and weeks, with [the rule fixed before the first call](experiments/CLOCK.md). Given the same column, Thinking stayed within 1.1% of Standard in France, Nord Pool and Belgium. In Belgium, marking the column as time made Thinking about 3% worse. **PJM is where Thinking did real work.** With the column it was 3.0% better than Standard with the column, and marking it as time added another 4.6%. Even there, the better forecast changed income in two of eight orders. In the other six every mode ran the machine at the same hours. One fit per cell. [All numbers, verdicts and limits](shift/README.md#the-time-arms)
+
+[The Skipped Beat](https://github.com/tmacleod/tabpfn_advent_day8) found the same pattern for person IDs. This is the version for time.
+
+## Does a better forecast change the decision?
+
 **At €80 an hour, Thinking micro earned €83.17 more than Standard. At €100, it earned €136.12 less.** Same simulated machine in Poland, same real electricity prices, same forecasts. Only the value of an hour of production changed.
 
 We chose Poland to show a reversal. Across all 64 transfer scenarios, **micro won 24 times and the median result was a €1.70 loss** against Standard. In 12 cases they ran the machine at exactly the same hours. Only the cost of the model changed.
@@ -92,7 +109,7 @@ The median weekly prediction took **6.48 seconds for micro and 6.81 for medium**
 
 ![Error, elapsed time, token use and cost of 16 TabPFN-4 fits across France, Nord Pool, Belgium and PJM](docs/tradeoff.svg)
 
-A schedule based on past average prices for each hour beat all four modes after fees in **28 of 32 orders**. It earned more before fees in nine. In the other 19, it tied the best gross result and saved the model bill. In 18 cases all five chose identical hours.
+A schedule based on past average prices for each hour beat all four modes after fees in **28 of 32 orders**. It earned more before fees in nine. In the other 19, it tied the best gross result and saved the model bill. In 18 cases all five chose identical hours. With the three [time arms](shift/README.md#the-time-arms) added, the schedule still beat all seven in 25.
 
 Only the French €60 order gave a Thinking mode the edge over Standard, the schedule, running continuously and staying off. All three Thinking modes earned the same gross amount there. Medium had the lowest bill of the three and finished €175.19 ahead of Standard. [Inspect all 32 rows](shift/data/native.csv).
 
@@ -100,9 +117,10 @@ Only the French €60 order gave a Thinking mode the edge over Standard, the sch
 
 ## Before spending money on a switch
 
-1. Replay your last jobs using a simple schedule and Standard. If the schedule wins, keep it as a benchmark.
-2. If you already have paired historical forecasts, mark the hours where Thinking changes the action. Add up what those changes earned or lost. Include model fees and waiting time. Without pairs, price a small trial first. Collecting both sets of forecasts can cost more than the switch saves.
-3. Check how much perfect advice could have earned. If the cost of choosing already exceeds that amount, even a perfect rule would have lost money on those jobs. Test any promising rule on later orders before relying on it.
+1. Give Standard what you would tell Thinking. If your rows are ordered in time, add a counter as a plain column and run Standard again. It used no extra tokens here. Compare Thinking with `time_col` against that, and not against the bare table.
+2. Replay your last jobs using a simple schedule and Standard. If the schedule wins, keep it as a benchmark.
+3. If you already have paired historical forecasts, mark the hours where Thinking changes the action. Add up what those changes earned or lost. Include model fees and waiting time. Without pairs, price a small trial first. Collecting both sets of forecasts can cost more than the switch saves.
+4. Check how much perfect advice could have earned. If the cost of choosing already exceeds that amount, even a perfect rule would have lost money on those jobs. Test any promising rule on later orders before relying on it.
 
 Run the calculator and the arithmetic checks from the repository root with Python 3.13. No installation, account or network is required.
 
@@ -114,13 +132,14 @@ python -B shift/test_value.py
 python -B shift/skip.py
 python -B shift/test_skip.py
 python -B experiments/test_paired.py
+python -B shift/test_time_arms.py
 ```
 
 Look for `verified_rows` of `[64, 32]`. The field `transfer.passed` is deliberately reported as `false` when the purchasing rule fails its economic test.
 
 [Use hourly forecasts](shift/README.md#the-one-cent-test) · [Use past job totals](shift/README.md#try-your-own-purchasing-history) · [Methods and sources](shift/README.md#sources-and-scope-of-reproduction) · [Repeat the four-market experiment](experiments/README.md) · [Film and subtitles](docs/README.md)
 
-The quick check starts with weekly measurements. The full hourly check needs nine external price files and the 51,744 saved predictions included here. Neither check authenticates the original API calls. The separate SDK example requires authorized access and can incur charges. The historical tests assume an interruptible machine, no start-up costs and no minimum output.
+The quick check starts with weekly measurements. The full hourly check needs nine external price files and the 51,744 saved predictions included here. With the four benchmark files in `prices`, `python -B shift/time_arms.py prices` rescores the 26,208 forecasts of the time arms. Neither check authenticates the original API calls. The separate SDK example requires authorized access and can incur charges. The historical tests assume an interruptible machine, no start-up costs and no minimum output.
 
 Hourly prices shown here and in the film are selected from [Bundesnetzagentur | SMARD.de](https://www.smard.de/home/datennutzung), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). SHIFT converted timestamps to UTC and calculated the factory bills. [Price sources and reuse](SOURCES.md).
 

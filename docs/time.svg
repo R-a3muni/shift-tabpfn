@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 640" width="1440" height="640" role="img">
+<title>Forecast error against total request time when Thinking is told the time</title>
+<desc>Each panel is one electricity market. Lower is better. The dashed line marks the one percent margin named before the runs.</desc>
+<rect width="1440" height="640" fill="#f8f6ee" />
+<text x="70" y="62" font-size="34" font-weight="700" fill="#511929" font-family="Segoe UI, Arial, sans-serif">One extra column or ten times the wait?</text>
+<text x="70" y="100" font-size="20" fill="#3b3b3b" font-family="Segoe UI, Arial, sans-serif">Change in forecast error against Standard (up is better) and seconds for one fit plus 13 weekly forecasts. Each panel has its own scale.</text>
+<g transform="translate(70 150)">
+<rect width="300" height="330" fill="#ffffff" stroke="#d8d2c2" />
+<line x1="0" x2="300" y1="165.0" y2="165.0" stroke="#511929" />
+<line x1="0" x2="300" y1="99.0" y2="99.0" stroke="#888" stroke-dasharray="6 6" />
+<text x="8" y="93.0" font-size="13" fill="#666" font-family="Segoe UI, Arial, sans-serif">1% better</text>
+<text x="0" y="-12" font-size="22" font-weight="700" fill="#511929" font-family="Segoe UI, Arial, sans-serif">FR</text>
+<text x="0.0" y="352" font-size="14" fill="#666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">1 s</text>
+<text x="100.0" y="352" font-size="14" fill="#666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">10 s</text>
+<text x="200.0" y="352" font-size="14" fill="#666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">100 s</text>
+<text x="300.0" y="352" font-size="14" fill="#666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">1000 s</text>
+<circle cx="132.8" cy="165.0" r="8" fill="#511929" stroke="#511929" stroke-width="3" />
+<circle cx="245.1" cy="158.6" r="8" fill="#B8860B" stroke="#B8860B" stroke-width="3" />
+<circle cx="154.3" cy="225.9" r="8" fill="#ffffff" stroke="#511929" stroke-width="3" />
+<path d="M239.5 137.1l11 11l-11 11l-11-11z" fill="#C0392B" />
+<circle cx="232.5" cy="205.6" r="8" fill="#ffffff" stroke="#B8860B" stroke-width="3" />
+<text x="254.5" y="153.1" font-size="15" font-weight="700" fill="#C0392B" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">-0.3%</text>
+<text x="260.1" y="171.1" font-size="15" font-weight="700" fill="#B8860B" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">-0.1%</text>
+<text x="247.5" y="210.6" font-size="15" font-weight="700" fill="#B8860B" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">+0.6%</text>
+<text x="139.3" y="230.9" font-size="15" font-weight="700" fill="#511929" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">+0.9%</text>
+</g>
+<g transform="translate(416 150)">
+<rect width="300" height="330" fill="#ffffff" stroke="#d8d2c2" />
+<line x1="0" x2="300" y1="165.0" y2="165.0" stroke="#511929" />
+<line x1="0" x2="300" y1="159.8" y2="159.8" stroke="#888" stroke-dasharray="6 6" />
+<text x="8" y="153.8" font-size="13" fill="#666" font-family="Segoe UI, Arial, sans-serif">1% better</text>
+<text x="0" y="-12" font-size="22" font-weight="700" fill="#511929" font-family="Segoe UI, Arial, sans-serif">NP</text>
+<text x="0.0" y="352" font-size="14" fill="#666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">1 s</text>
+<text x="100.0" y="352" font-size="14" fill="#666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">10 s</text>
+<text x="200.0" y="352" font-size="14" fill="#666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">100 s</text>
+<text x="300.0" y="352" font-size="14" fill="#666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">1000 s</text>
+<circle cx="129.1" cy="165.0" r="8" fill="#511929" stroke="#511929" stroke-width="3" />
+<circle cx="228.1" cy="143.1" r="8" fill="#B8860B" stroke="#B8860B" stroke-width="3" />
+<circle cx="107.9" cy="33.2" r="8" fill="#ffffff" stroke="#511929" stroke-width="3" />
+<path d="M237.4 23.4l11 11l-11 11l-11-11z" fill="#C0392B" />
+<circle cx="232.8" cy="33.0" r="8" fill="#ffffff" stroke="#B8860B" stroke-width="3" />
+<text x="247.8" y="38.0" font-size="15" font-weight="700" fill="#B8860B" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">-25.5%</text>
+<text x="92.9" y="38.2" font-size="15" font-weight="700" fill="#511929" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">-25.5%</text>
+<text x="252.4" y="56.0" font-size="15" font-weight="700" fill="#C0392B" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">-25.3%</text>
+<text x="243.1" y="148.1" font-size="15" font-weight="700" fill="#B8860B" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">-4.2%</text>
+</g>
+<g transform="translate(762 150)">
+<rect width="300" height="330" fill="#ffffff" stroke="#d8d2c2" />
+<line x1="0" x2="300" y1="165.0" y2="165.0" stroke="#511929" />
+<line x1="0" x2="300" y1="147.5" y2="147.5" stroke="#888" stroke-dasharray="6 6" />
+<text x="8" y="141.5" font-size="13" fill="#666" font-family="Segoe UI, Arial, sans-serif">1% better</text>
+<text x="0" y="-12" font-size="22" font-weight="700" fill="#511929" font-family="Segoe UI, Arial, sans-serif">BE</text>
+<text x="0.0" y="352" font-size="14" fill="#666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">1 s</text>
+<text x="100.0" y="352" font-size="14" fill="#666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">10 s</text>
+<text x="200.0" y="352" font-size="14" fill="#666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">100 s</text>
+<text x="300.0" y="352" font-size="14" fill="#666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">1000 s</text>
+<circle cx="129.2" cy="165.0" r="8" fill="#511929" stroke="#511929" stroke-width="3" />
+<circle cx="228.7" cy="220.1" r="8" fill="#B8860B" stroke="#B8860B" stroke-width="3" />
+<circle cx="103.1" cy="50.4" r="8" fill="#ffffff" stroke="#511929" stroke-width="3" />
+<path d="M232.3 69.7l11 11l-11 11l-11-11z" fill="#C0392B" />
+<circle cx="232.9" cy="33.0" r="8" fill="#ffffff" stroke="#B8860B" stroke-width="3" />
+<text x="247.9" y="38.0" font-size="15" font-weight="700" fill="#B8860B" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">-7.5%</text>
+<text x="88.1" y="55.4" font-size="15" font-weight="700" fill="#511929" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">-6.6%</text>
+<text x="247.3" y="85.7" font-size="15" font-weight="700" fill="#C0392B" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">-4.8%</text>
+<text x="243.7" y="225.1" font-size="15" font-weight="700" fill="#B8860B" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">+3.1%</text>
+</g>
+<g transform="translate(1108 150)">
+<rect width="300" height="330" fill="#ffffff" stroke="#d8d2c2" />
+<line x1="0" x2="300" y1="165.0" y2="165.0" stroke="#511929" />
+<line x1="0" x2="300" y1="154.9" y2="154.9" stroke="#888" stroke-dasharray="6 6" />
+<text x="8" y="148.9" font-size="13" fill="#666" font-family="Segoe UI, Arial, sans-serif">1% better</text>
+<text x="0" y="-12" font-size="22" font-weight="700" fill="#511929" font-family="Segoe UI, Arial, sans-serif">PJM</text>
+<text x="0.0" y="352" font-size="14" fill="#666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">1 s</text>
+<text x="100.0" y="352" font-size="14" fill="#666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">10 s</text>
+<text x="200.0" y="352" font-size="14" fill="#666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">100 s</text>
+<text x="300.0" y="352" font-size="14" fill="#666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">1000 s</text>
+<circle cx="130.1" cy="165.0" r="8" fill="#511929" stroke="#511929" stroke-width="3" />
+<circle cx="228.1" cy="124.9" r="8" fill="#B8860B" stroke="#B8860B" stroke-width="3" />
+<circle cx="136.8" cy="103.3" r="8" fill="#ffffff" stroke="#511929" stroke-width="3" />
+<path d="M231.5 22.0l11 11l-11 11l-11-11z" fill="#C0392B" />
+<circle cx="231.5" cy="75.2" r="8" fill="#ffffff" stroke="#B8860B" stroke-width="3" />
+<text x="246.5" y="38.0" font-size="15" font-weight="700" fill="#C0392B" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">-13.1%</text>
+<text x="246.5" y="80.2" font-size="15" font-weight="700" fill="#B8860B" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">-8.9%</text>
+<text x="121.8" y="108.3" font-size="15" font-weight="700" fill="#511929" text-anchor="end" font-family="Segoe UI, Arial, sans-serif">-6.1%</text>
+<text x="243.1" y="129.9" font-size="15" font-weight="700" fill="#B8860B" text-anchor="start" font-family="Segoe UI, Arial, sans-serif">-4.0%</text>
+</g>
+<circle cx="79" cy="560" r="8" fill="#511929" stroke="#511929" stroke-width="3" />
+<text x="98" y="566" font-size="18" fill="#3b3b3b" font-family="Segoe UI, Arial, sans-serif">Standard</text>
+<circle cx="209.0" cy="560" r="8" fill="#ffffff" stroke="#511929" stroke-width="3" />
+<text x="228.0" y="566" font-size="18" fill="#3b3b3b" font-family="Segoe UI, Arial, sans-serif">Standard + hour counter</text>
+<circle cx="496.5" cy="560" r="8" fill="#B8860B" stroke="#B8860B" stroke-width="3" />
+<text x="515.5" y="566" font-size="18" fill="#3b3b3b" font-family="Segoe UI, Arial, sans-serif">Thinking micro</text>
+<circle cx="689.5" cy="560" r="8" fill="#ffffff" stroke="#B8860B" stroke-width="3" />
+<text x="708.5" y="566" font-size="18" fill="#3b3b3b" font-family="Segoe UI, Arial, sans-serif">Thinking + hour counter</text>
+<path d="M977.0 549l11 11l-11 11l-11-11z" fill="#C0392B" />
+<text x="996.0" y="566" font-size="18" fill="#3b3b3b" font-family="Segoe UI, Arial, sans-serif">Thinking, told the time</text>
+<text x="70" y="612" font-size="15" fill="#666" font-family="Segoe UI, Arial, sans-serif">Root mean squared error over 2,184 forecast hours per market. One fit per point. Request times include the network. PJM is priced in dollars.</text>
+</svg>

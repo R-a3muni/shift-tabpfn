@@ -16,7 +16,7 @@ The original [experiment sources](shift/README.md#sources-and-scope-of-reproduct
 
 ## Forecasts, software and media
 
-The 51,744 hourly predictions are outputs of the hosted TabPFN-4 service. [Prior Labs, section 8](https://priorlabs.ai/general-terms-and-conditions) covers use of service results. The model weights, client package, credentials and service receipts are not included. Running the optional live procedure requires separate authorized service access.
+The 51,744 hourly predictions and the 26,208 added for the time arms are outputs of the hosted TabPFN-4 service. [Prior Labs, section 8](https://priorlabs.ai/general-terms-and-conditions) covers use of service results. The model weights, client package, credentials and service receipts are not included. Running the optional live procedure requires separate authorized service access.
 
 The opening eight seconds depict a fictional factory press. We used an AI-generated project illustration and Google's video and speech tools for the opening and English voice. The operating controls, charts and calculations come from SHIFT. The film is a demonstration of historical results. It shows no real factory or customer.
 
