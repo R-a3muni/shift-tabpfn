@@ -112,6 +112,19 @@ footer{padding-block:21px 34px;border-top:1px solid var(--line);gap:16px;flex-wr
 @media(max-width:370px){.wordmark{font-size:19px}.language a{display:none}.matrix .v{font-size:10px}.matrix span{font-size:10px}.example .line{font-size:13px}.machine{padding:12px}.example{padding:12px}}
 @media print{body{font-size:12pt;background:white}nav,.walk,.links,footer,.switch button[aria-pressed=false]{display:none}
  .hero,.split,.panel,.matrix,section{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+.switch.arms{width:min(100%,440px)}
+.arms button{font-size:15px;padding:8px 4px;white-space:nowrap}
+.arm{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.5fr) 76px;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0;font-size:16px}
+.arm small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.arm .track{position:relative;height:14px;background:linear-gradient(to right,transparent calc(50% - .5px),#bca98c calc(50% - .5px),#bca98c calc(50% + .5px),transparent calc(50% + .5px))}
+.arm .track i{position:absolute;top:0;height:100%;border-radius:2px;min-width:2px}
+.arm .better i{left:50%;background:var(--green)}
+.arm .worse i{right:50%;background:var(--rust)}
+.arm strong{text-align:right;white-space:nowrap}
+.arm.lead b{border-bottom:3px solid var(--mint)}
+#arm-base{margin-top:6px}
+#arm-note{margin-top:14px;font-weight:650}
 </style>
 </head>
 <body>
@@ -315,6 +328,19 @@ footer{padding-block:21px 34px;border-top:1px solid var(--line);gap:16px;flex-wr
     <p class="small"><span lang="de">Diesen Fall haben wir erst im Rückblick erkannt.</span><span lang="en">We identified that case in hindsight.</span> <a href="../shift/data/native.csv" download><span lang="de">Alle 32 Fälle</span><span lang="en">All 32 cases</span> ↓</a></p>
    </div>
   </div>
+  <div class="split check" id="time-arms">
+   <div><div class="over"><span lang="de">Nachtrag · dieselben vier Preisreihen</span><span lang="en">Added check · the same four price series</span></div>
+    <h2><span lang="de">Erst eine Spalte, dann Thinking?</span><span lang="en">Try a column before Thinking?</span></h2></div>
+   <div>
+    <p><span lang="de">Keine der vier Varianten wusste, dass die Zeilen zeitlich geordnet sind. Wir haben eine Spalte ergänzt, die die Stunden zählt, und drei weitere Varianten auf denselben Zeilen und Wochen gemessen. Die Regel stand vor dem ersten Aufruf fest.</span><span lang="en">None of the four modes was told that the rows are ordered in time. We added one column that counts the hours and ran three more variants on the same rows and weeks. The rule was fixed before the first call.</span></p>
+    <p class="choose" id="arm-choice"><span lang="de">Welcher Markt?</span><span lang="en">Which market?</span></p>
+    <div class="switch arms" role="group" aria-labelledby="arm-choice"><button id="m-FR" type="button"><span lang="de">Frankreich</span><span lang="en">France</span></button><button id="m-NP" type="button">Nord Pool</button><button id="m-BE" type="button"><span lang="de">Belgien</span><span lang="en">Belgium</span></button><button id="m-PJM" type="button">PJM</button></div>
+    <p class="small" id="arm-base"></p>
+    <div id="arm-rows" aria-live="polite"></div>
+    <p id="arm-note"></p>
+    <p class="small"><span lang="de">Balken nach rechts bedeuten einen kleineren Prognosefehler als Standard. Ein Training je Variante. Die Wochen waren bereits ausgewertet.</span><span lang="en">Bars to the right mean a smaller forecast error than Standard. One fit per variant. These weeks had been studied before.</span> <a href="../shift/data/time.csv" download><span lang="de">Alle Werte</span><span lang="en">All figures</span> ↓</a> · <a href="../shift/README.md"><span lang="de">Urteile und Grenzen</span><span lang="en">Verdicts and limits</span></a></p>
+   </div>
+  </div>
   <details>
    <summary><span lang="de">Woher kommen die Preise, und wie sicher ist das Ergebnis?</span><span lang="en">Where did the prices come from, and how certain is the result?</span></summary>
    <div class="story">
@@ -448,6 +474,42 @@ el("reset-hour").onclick=()=>showHour(study.example);
 el("v80").onclick=()=>select(80,german);el("v100").onclick=()=>select(100,german);
 el("de").onclick=()=>select(value,true);el("en").onclick=()=>select(value,false);
 window.addEventListener("hashchange",restore);restore();
+</script>
+<script type="application/json" id="arms">{"FR":{"standard":[37.062,156000,21.3],"micro":[-0.1,243142,282.6],"S+clock":[0.9,156000,34.9],"T+clock":[0.6,240145,211.4],"T+time":[-0.3,246350,248.1]},"NP":{"standard":[11.546,156000,19.5],"micro":[-4.2,227940,191.2],"S+clock":[-25.5,156000,12.0],"T+clock":[-25.5,228618,212.6],"T+time":[-25.3,243425,236.4]},"BE":{"standard":[7.796,156000,19.6],"micro":[3.1,227412,193.8],"S+clock":[-6.6,156000,10.7],"T+clock":[-7.5,228585,213.1],"T+time":[-4.8,228329,210.5]},"PJM":{"standard":[6.77,156000,20.0],"micro":[-4.0,227989,191.0],"S+clock":[-6.1,156000,23.4],"T+clock":[-8.9,240706,206.7],"T+time":[-13.1,240912,206.6]}}</script>
+<script>
+"use strict";
+(()=>{
+ const arms=JSON.parse(document.getElementById("arms").textContent);
+ const names={micro:["Thinking micro","Thinking micro"],"S+clock":["Standard + Stundenzähler","Standard + hour counter"],
+  "T+clock":["Thinking + Stundenzähler","Thinking + hour counter"],"T+time":["Thinking mit Zeitangabe","Thinking, told the time"]};
+ const notes={
+  FR:["Nichts änderte den Fehler um 1 %. In Frankreich kosteten einzelne Stunden bis zu 874 €.","Nothing moved the error by 1%. France had single hours up to €874."],
+  NP:["Die Spalte machte die Arbeit. Standard mit Zähler war so genau wie Thinking und brauchte 12 statt über 200 Sekunden.","The column did the work. Standard with the counter matched Thinking and took 12 seconds instead of more than 200."],
+  BE:["Die Spalte machte die Arbeit. Thinking allein verschlechterte die Prognose. In Thinking war die Zeitangabe etwa 3 % schlechter als die normale Spalte.","The column did the work. Thinking alone made the forecast worse. Inside Thinking, marking the column as time was about 3% worse than the plain column."],
+  PJM:["Hier brachte Thinking wirklich etwas, die Zeitangabe noch mehr. Der Ertrag lag trotzdem nur in zwei von acht Aufträgen vor Standard.","Here Thinking did real work, and marking the column as time added more. Yet income beat Standard in only two of eight orders."]};
+ const num=(n,l,d)=>new Intl.NumberFormat(l?"en-GB":"de-DE",{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
+ const pct=(n,l)=>(n>0?"+":n<0?"−":"")+num(Math.abs(n),l,1)+(l?"%":" %");
+ const two=(de,en)=>{const f=document.createDocumentFragment();[["de",de],["en",en]].forEach(([l,t])=>{const s=document.createElement("span");s.lang=l;s.textContent=t;f.append(s)});return f};
+ const bill=(a,l)=>num(a[1],l,0)+(l?" tokens · ":" Tokens · ")+num(a[2],l,1)+" s";
+ function show(m){
+  ["FR","NP","BE","PJM"].forEach(k=>document.getElementById("m-"+k).setAttribute("aria-pressed",String(k===m)));
+  const d=arms[m],s=d.standard,box=document.getElementById("arm-rows");
+  document.getElementById("arm-base").replaceChildren(two("Standard ohne die Spalte: RMSE "+num(s[0],0,3)+" · "+bill(s,0),"Standard without the column: RMSE "+num(s[0],1,3)+" · "+bill(s,1)));
+  const top=Math.max(2,...Object.keys(names).map(k=>Math.abs(d[k][0])));
+  box.replaceChildren();
+  Object.keys(names).forEach(k=>{
+   const a=d[k],row=document.createElement("div"),label=document.createElement("div"),b=document.createElement("b"),small=document.createElement("small"),
+    track=document.createElement("div"),bar=document.createElement("i"),value=document.createElement("strong");
+   row.className="arm"+(k==="S+clock"?" lead":"");
+   b.append(two(names[k][0],names[k][1]));small.append(two(bill(a,0),bill(a,1)));label.append(b,small);
+   track.className="track "+(a[0]<0?"better":"worse");bar.style.width=(50*Math.abs(a[0])/top)+"%";track.append(bar);
+   value.append(two(pct(a[0],0),pct(a[0],1)));row.append(label,track,value);box.append(row);
+  });
+  document.getElementById("arm-note").replaceChildren(two(notes[m][0],notes[m][1]));
+ }
+ ["FR","NP","BE","PJM"].forEach(k=>document.getElementById("m-"+k).onclick=()=>show(k));
+ show("NP");
+})();
 </script>
 </body>
 </html>
