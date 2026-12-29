@@ -8,9 +8,24 @@ We chose Poland to show a reversal. Across all 64 transfer scenarios, **micro wo
 
 https://github.com/user-attachments/assets/6e30956b-d27e-4bb9-81c7-06a4664632a8
 
-[Download in 1080p (99 s, 15 MB)](https://github.com/R-a3muni/shift-tabpfn/raw/refs/heads/main/docs/SHIFT.mp4) · [Subtitles](docs/README.md) · [One-page brief](docs/SHIFT.pdf) · [Deutsch](docs/SHIFT-DE.pdf) · [Check the numbers](shift/README.md)
+[Download in 1080p (99 s, 15 MB)](https://github.com/R-a3muni/shift-tabpfn/raw/refs/heads/main/docs/SHIFT.mp4) · [English subtitles](docs/SHIFT.en.srt) · [Deutsche Untertitel](docs/SHIFT.de.srt) · [One-page brief](docs/SHIFT.pdf) · [Deutsch](docs/SHIFT-DE.pdf) · [Check the numbers](shift/README.md)
 
-The opening press and voice are AI-generated. The controls and results come from the working demo.
+**At 0:56 the experiment changes.** First we adapted forecasts to eight markets (8 × 8 orders = 64). Then we fitted four modes directly in four markets (4 × 8 = 32). In France, three distinct Thinking errors round to 37.026. Each fit ran once. The five-market check below came later. [Film notes and sources](docs/README.md). The opening press and voice are AI-generated.
+
+## Can skipping Thinking cost more?
+
+**Yes. Check what it costs to decide.** We tried running Standard first each week. We asked for Thinking only in week one or when a price was close enough to change a decision, based on past differences between the models.
+
+| One order at a time | Weekly micro forecasts skipped | Decisions that differed from always using micro |
+|---|---:|---:|
+| Four markets where we developed the rule | 278 of 416 | 0 of 69,888 |
+| Five new markets, [plan fixed before download](experiments/TRANSFER.md) | 17 of 520 | 0 of 87,360 |
+
+Both counts include eight possible orders per market on the same hours. In the five new markets the rule preserved all 961 occasions when micro would have changed Standard's decision. Yet we paid for both fits and almost every forecast. We lost **€74.24 per order against Standard** and **€1.59 against micro** at the assumed rates. These are historical simulations using new local prices and existing German–Luxembourg predictions.
+
+**The surprise was on the meter.** In all 156 paired weekly comparisons in the four direct markets, Thinking used **508–523 fewer prediction tokens** than Standard and took longer. Its initial fit made the 13-week total more expensive. Even skipping 12 of 13 Thinking predictions would still spend at least 18,096 extra tokens per order if you bought Standard solely for this check.
+
+Before building a switch, compare the cost of the Standard calls you would add with the Thinking calls you could avoid. If Standard already runs for another purpose, the arithmetic changes. [Inspect the bills, the counterexample and the code](experiments/WEEKS.md) · [All 40 new orders](shift/data/transfer.csv)
 
 **Try it.** Download the repository with **Code → Download ZIP**, extract it and open [docs/Start.html](docs/Start.html) or [Start-DE.html](docs/Start-DE.html) in a browser. Switch from **€80** to **€100**. Select a bar to see what happened in that hour. The demo runs offline.
 
@@ -94,6 +109,8 @@ python -B shift/before_budget.py --group zone
 python -B shift/verify.py
 python -B shift/test_verify.py
 python -B shift/test_value.py
+python -B shift/skip.py
+python -B shift/test_skip.py
 python -B experiments/test_paired.py
 ```
 

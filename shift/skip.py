@@ -202,6 +202,24 @@ def _market(name, site, arm, s, t, values, actual=None, clock=None):
     return summary, details
 
 
+def compare_requests(bills, arm):
+    """Positive token differences mean that Standard used more tokens."""
+    normal = bills["standard"]
+    extra = bills[arm]
+    paired = list(zip(normal["predict"], extra["predict"], strict=True))
+    if len(paired) != 13:
+        raise ValueError("Expected 13 paired weeks")
+    tokens = [s["tokens"]-t["tokens"] for s,t in paired]
+    seconds = [t["seconds"]-s["seconds"] for s,t in paired]
+    least_extra = normal["fit"]["tokens"] + sum(s["tokens"] for s,_ in paired)
+    least_extra -= sum(t["tokens"] for _,t in paired[1:])
+    return dict(pairs=len(paired), fewer_tokens_and_slower=sum(
+        x > 0 and y > 0 for x,y in zip(tokens, seconds, strict=True)),
+        prediction_tokens_saved=[min(tokens),max(tokens)],
+        prediction_seconds_added=[min(seconds),max(seconds)],
+        min_extra_tokens_with_standard=least_extra)
+
+
 def replay(folder=None):
     """CLI replay. Monetary results are kept separate for every market."""
     from hourly import ARMS, MARKETS, VALUES, checked, load, match, prices
@@ -231,7 +249,7 @@ def replay(folder=None):
             signal = match(rows, stamps, ("standard", mode))
             counts, details = _market(name, direct[name], mode, signal["standard"],
                                       signal[mode], values, actual, clock)
-            markets[name] = dict(**counts, **details)
+            markets[name] = dict(**counts, **details, meter=compare_requests(direct[name]["bills"], mode))
             for key, count in counts.items():
                 totals[key] = totals.get(key, 0) + count
         n = totals["orders"]

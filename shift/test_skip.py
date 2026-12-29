@@ -71,6 +71,11 @@ class PurchaseTest(unittest.TestCase):
 
     def test_replay_and_full_billing(self):
         result = replay()
+        meters = [r["meter"] for group in result.values() for r in group["markets"].values()]
+        self.assertEqual(sum(m["fewer_tokens_and_slower"] for m in meters), 156)
+        self.assertEqual(min(m["min_extra_tokens_with_standard"] for m in meters), 18096)
+        self.assertEqual(min(m["prediction_tokens_saved"][0] for m in meters), 508)
+        self.assertEqual(max(m["prediction_tokens_saved"][1] for m in meters), 523)
         for arm, expected in (("micro", 305), ("mini", 307), ("medium", 306)):
             totals = result[arm]["totals"]
             self.assertEqual(totals["changed_hours"], expected)
