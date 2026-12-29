@@ -6,7 +6,7 @@
 
 We chose Poland to show a reversal. Across all 64 transfer scenarios, **micro won 24 times and the median result was a €1.70 loss** against Standard. In 12 cases they ran the machine at exactly the same hours. Only the cost of the model changed.
 
-[Watch the 99-second film](docs/SHIFT.mp4) · [One-page brief](docs/SHIFT.pdf) · [Deutsch](docs/SHIFT-DE.pdf) · [Check the numbers](shift/README.md)
+[Download the 99-second film (MP4, 14 MB)](https://github.com/R-a3muni/shift-tabpfn/raw/refs/heads/main/docs/SHIFT.mp4) · [One-page brief](docs/SHIFT.pdf) · [Deutsch](docs/SHIFT-DE.pdf) · [Check the numbers](shift/README.md)
 
 **Try it.** Download the repository with **Code → Download ZIP**, extract it and open [docs/Start.html](docs/Start.html) or [Start-DE.html](docs/Start-DE.html) in a browser. Switch from **€80** to **€100**. Select a bar to see what happened in that hour. The demo runs offline.
 

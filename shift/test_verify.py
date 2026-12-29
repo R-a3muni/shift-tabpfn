@@ -185,7 +185,7 @@ class AuditTests(unittest.TestCase):
             page, links, data = self.page(name, "data")
             self.assertIn(f'<html lang="{lang}"', page)
             self.assertEqual('data-start="de"' in page, lang == "de")
-            self.assertTrue({"Jury.html", "../shift/data/native.csv", "../shift/data/contracts.csv",
+            self.assertTrue({"Jury.html", "SHIFT.mp4", "Value.html", "../shift/data/native.csv", "../shift/data/contracts.csv",
                              "../shift/README.md", "tradeoff.svg"} <= links)
             for control in ("v80", "v100", "en", "de", "next", "prev"):
                 self.assertIn(f'<button id="{control}"', page)
